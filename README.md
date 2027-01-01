@@ -36,16 +36,19 @@ Pack-пакеты собраны из upstream-релиза `pack-2026.12.14` к
 pack-esp32 только с `esp32dev`, `esp32-s3` и `esp32-c3`, pack-esp8266 целиком.
 Во всех релизах на GitHub и GitVerse ESP32-архив разбит на две части
 `.tgz.part-aa` и `.tgz.part-ab`: так удобнее скачивать, и каждый файл укладывается
-в лимит GitVerse 100 МБ. Перед распаковкой скачайте обе части в одну папку и склейте
-их (пример для `v0.1.0-editor`; для `v0.1.0` имена без `-editor`):
+в лимит GitVerse 100 МБ. На GitVerse из-за фильтра разрешённых расширений эти же
+файлы называются `.tgz.part-aa.txt` и `.tgz.part-ab.txt`, а manifest —
+`release-manifest.json.txt`. Перед распаковкой скачайте обе части в одну папку и склейте
+их (пример для GitVerse и `v0.1.0-editor`; на GitHub имена без `.txt`, для `v0.1.0` — без
+`-editor`):
 
 ```sh
-cat prorab228-arduino-wasm-pack-esp32-0.1.0-editor.tgz.part-aa \
-    prorab228-arduino-wasm-pack-esp32-0.1.0-editor.tgz.part-ab \
+cat prorab228-arduino-wasm-pack-esp32-0.1.0-editor.tgz.part-aa.txt \
+    prorab228-arduino-wasm-pack-esp32-0.1.0-editor.tgz.part-ab.txt \
     > prorab228-arduino-wasm-pack-esp32-0.1.0-editor.tgz
 ```
 
-В `cmd.exe` то же самое: `copy /b part-aa + part-ab full.tgz`. Затем распакуйте
+В `cmd.exe` то же самое: `copy /b part-aa.txt + part-ab.txt full.tgz`. Затем распакуйте
 полученный `prorab228-arduino-wasm-pack-esp32-0.1.0-editor.tgz` как обычный архив.
 
 Компиляция Arduino-скетчей для AVR (Uno, Nano, Nano-old, Mega 2560, Leonardo), ESP32 с Arduino-ESP32 3.x (esp32, esp32-s3, esp32-c3, esp32-c6, Arduino Nano ESP32) и ESP8266 (NodeMCU, D1 mini) полностью в браузере — GCC и binutils скомпилированы в WebAssembly, сервер сборки не нужен. Результат побайтово совпадает с нативной сборкой PlatformIO с той же конфигурацией (AVR собирается без LTO).
