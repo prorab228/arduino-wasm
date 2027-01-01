@@ -1,5 +1,28 @@
 # arduino-wasm
 
+This is a personal fork (`prorab228/arduino-wasm`) of
+[hfg-protolab/arduino-wasm](https://github.com/hfg-protolab/arduino-wasm)
+at commit `563b6bb`. The runtime source stays under the MIT license (see `LICENSE`).
+
+## Packages in this fork
+
+- `@prorab228/arduino-wasm` — this root package: TypeScript runtime, compiler driver,
+  pack loading and worker pool. No prebuilt toolchain data.
+- `@prorab228/arduino-wasm-pack-avr` — `packages/pack-avr`: Uno, Nano, Nano-old,
+  Mega 2560, Leonardo.
+- `@prorab228/arduino-wasm-pack-esp32` — `packages/pack-esp32`: ESP32 DevKit,
+  ESP32-S3, ESP32-C3, ESP32-C6, Arduino Nano ESP32.
+- `@prorab228/arduino-wasm-pack-esp8266` — `packages/pack-esp8266`: NodeMCU,
+  WeMos D1 mini.
+
+The pack packages are generated from upstream release `pack-2026.12.14` by
+`node scripts/split-pack.mjs <unpacked-pack-dir> --out packages`. Only files reachable
+from each family's board manifests are included. Every pack has its own `index.json`,
+`boards/`, `files/` and `licenses.json`; point `packBaseUrl` at that directory.
+The pack data contains prebuilt GCC/binutils and Arduino/ESP-IDF components under
+their own licenses (see each `licenses.json`) — the MIT license covers the runtime
+source, not those third-party binaries.
+
 Compile Arduino sketches for AVR (Uno, Nano, Mega 2560, Leonardo), ESP32 with Arduino-ESP32 3.x (esp32, esp32-s3, esp32-c3, esp32-c6, Arduino Nano ESP32) and ESP8266 (NodeMCU, D1 mini) entirely in the browser — GCC and binutils compiled to WebAssembly, no build server. The output is byte-identical to a native PlatformIO build of the same configuration (AVR built without LTO).
 
 Status: phase 1 (pack builder) and phase 2 (runtime) work end to end in Node/Bun and headless Chrome for all twelve boards (`uno`, `nano`, `nano-old`, `mega`, `leonardo`, `esp32dev`, `esp32-s3`, `esp32-c3`, `esp32-c6`, `nano-esp32`, `nodemcu`, `d1-mini`). ESP32 boards use pioarduino 55.03.39 (Arduino-ESP32 3.3.9, ESP-IDF 5.5.4, GCC 14.2), ESP8266 boards espressif8266@4.2.1 (Arduino ESP8266 3.1.2, GCC 10.3). The pack builder skips boards whose WebAssembly toolchain is missing from `.build/toolchains/`.
@@ -13,7 +36,7 @@ Status: phase 1 (pack builder) and phase 2 (runtime) work end to end in Node/Bun
 ## Using it
 
 ```ts
-import { compileFirmware, prewarm } from "arduino-wasm";
+import { compileFirmware, prewarm } from "@prorab228/arduino-wasm";
 
 const packBaseUrl = "https://static.example/arduino-wasm/2026.11.18-1/";
 
@@ -31,7 +54,7 @@ else show(res.errors);        // [{ file: "Blink.ino", line: 5, column: 3, messa
 In a page, run it off the main thread: bundle `src/worker.ts` (e.g. `bun build src/worker.ts --target browser`) and use
 
 ```ts
-import { createCompilerWorker } from "arduino-wasm/pool";
+import { createCompilerWorker } from "@prorab228/arduino-wasm/pool";
 const compiler = createCompilerWorker("/worker.js");
 const res = await compiler.compile(request, { packBaseUrl, onProgress });
 ```

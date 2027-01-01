@@ -1,0 +1,4413 @@
+{
+ "format": 1,
+ "packVersion": "2026.12.14",
+ "id": "d1-mini",
+ "name": "WeMos D1 mini",
+ "arch": "esp8266",
+ "chip": "esp8266",
+ "platform": "espressif8266@4.2.1",
+ "board": "d1_mini",
+ "framework": "arduino",
+ "env": "d1-mini",
+ "tools": {
+  "cc1plus": {
+   "js": {
+    "file": "files/a3521090f6c9004ba4aeaa56154e11ba.js",
+    "size": 133896,
+    "sha256": "a3521090f6c9004ba4aeaa56154e11ba20796dcf0c5b84fd9a6db7daa12ba2c5"
+   },
+   "wasm": {
+    "file": "files/89e4e934d79f4fd8f813b1baccdf5a8e.wasm",
+    "size": 13874777,
+    "sha256": "89e4e934d79f4fd8f813b1baccdf5a8eb8f531611471b84335c37e1168003882"
+   },
+   "thisProgram": "/opt/pio/packages/toolchain-xtensa/bin/../libexec/gcc/xtensa-lx106-elf/10.3.0/cc1plus"
+  },
+  "cc1": {
+   "js": {
+    "file": "files/51b5a5a56fa4568b53f6114bd56cb59a.js",
+    "size": 132692,
+    "sha256": "51b5a5a56fa4568b53f6114bd56cb59a415b4d4172c346fd2d84f9a181cc3af7"
+   },
+   "wasm": {
+    "file": "files/53d73f583225979d1c237c281745e0d2.wasm",
+    "size": 12616320,
+    "sha256": "53d73f583225979d1c237c281745e0d287a195244ff013724cde23281f1ef0bc"
+   },
+   "thisProgram": "/opt/pio/packages/toolchain-xtensa/bin/../libexec/gcc/xtensa-lx106-elf/10.3.0/cc1"
+  },
+  "as": {
+   "js": {
+    "file": "files/84f35275cdbb425266198c488eac7fe0.js",
+    "size": 75093,
+    "sha256": "84f35275cdbb425266198c488eac7fe0b636e3c2a4607a8793f2e173c4f9e7b9"
+   },
+   "wasm": {
+    "file": "files/83d7d670b72b4c6baa08fa346a7388f6.wasm",
+    "size": 922867,
+    "sha256": "83d7d670b72b4c6baa08fa346a7388f6a18e58644e2a3f9a83c7c2ae8b5b2c40"
+   },
+   "thisProgram": "/opt/pio/packages/toolchain-xtensa/bin/../lib/gcc/xtensa-lx106-elf/10.3.0/../../../../xtensa-lx106-elf/bin/as"
+  },
+  "ld": {
+   "js": {
+    "file": "files/b8354aed954a44b0269b5d34566be1bb.js",
+    "size": 73780,
+    "sha256": "b8354aed954a44b0269b5d34566be1bb2c3fe0f28aed4dfbf28d50ac795a7837"
+   },
+   "wasm": {
+    "file": "files/4df8842fe555772eeff4475a7abed881.wasm",
+    "size": 1098113,
+    "sha256": "4df8842fe555772eeff4475a7abed881d3ffd2a34ffd8fc31798c292bdc30a6b"
+   },
+   "thisProgram": "/opt/pio/packages/toolchain-xtensa/xtensa-lx106-elf/bin/ld"
+  }
+ },
+ "fs": {
+  "cwd": "/work/project",
+  "srcDir": "/work/project/src",
+  "buildDir": ".pio/build/d1-mini",
+  "mkdirs": [
+   "/opt/pio/packages/toolchain-xtensa/bin"
+  ]
+ },
+ "compile": {
+  "cpp": {
+   "cc1plus": [
+    "-quiet",
+    "-I",
+    "src",
+    "${LIBINC}",
+    "-I",
+    "/opt/pio/packages/framework-arduinoespressif8266/tools/sdk/include",
+    "-I",
+    "/opt/pio/packages/framework-arduinoespressif8266/cores/esp8266",
+    "-I",
+    "/opt/pio/packages/toolchain-xtensa/include",
+    "-I",
+    "/opt/pio/packages/framework-arduinoespressif8266/tools/sdk/lwip2/include",
+    "-I",
+    "/opt/pio/packages/framework-arduinoespressif8266/variants/d1_mini",
+    "-iprefix",
+    "/opt/pio/packages/toolchain-xtensa/bin/../lib/gcc/xtensa-lx106-elf/10.3.0/",
+    "-U",
+    "__STRICT_ANSI__",
+    "-D",
+    "PLATFORMIO=60200",
+    "-D",
+    "ESP8266",
+    "-D",
+    "ARDUINO_ARCH_ESP8266",
+    "-D",
+    "ARDUINO_ESP8266_WEMOS_D1MINI",
+    "-D",
+    "F_CPU=80000000L",
+    "-D",
+    "__ets__",
+    "-D",
+    "ICACHE_FLASH",
+    "-D",
+    "_GNU_SOURCE",
+    "-D",
+    "ARDUINO=10805",
+    "-D",
+    "ARDUINO_BOARD=\"PLATFORMIO_D1_MINI\"",
+    "-D",
+    "ARDUINO_BOARD_ID=\"d1_mini\"",
+    "-D",
+    "FLASHMODE_DIO",
+    "-D",
+    "LWIP_OPEN_SRC",
+    "-D",
+    "NONOSDK22x_190703=1",
+    "-D",
+    "TCP_MSS=536",
+    "-D",
+    "LWIP_FEATURES=1",
+    "-D",
+    "LWIP_IPV6=0",
+    "-D",
+    "VTABLES_IN_FLASH",
+    "-D",
+    "MMU_IRAM_SIZE=0x8000",
+    "-D",
+    "MMU_ICACHE_SIZE=0x8000",
+    "${SRC}",
+    "-quiet",
+    "-dumpbase",
+    "${DUMPBASE}",
+    "-mlongcalls",
+    "-mtext-section-literals",
+    "-auxbase-strip",
+    "${OBJ}",
+    "-Os",
+    "-Wall",
+    "-Werror=return-type",
+    "-std=gnu++17",
+    "-fno-rtti",
+    "-fno-exceptions",
+    "-falign-functions=4",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-free",
+    "-fipa-pta",
+    "-o",
+    "${ASM}"
+   ],
+   "as": [
+    "--traditional-format",
+    "--text-section-literals",
+    "--longcalls",
+    "-o",
+    "${OBJ}",
+    "${ASM}"
+   ],
+   "flagPos": {
+    "i": 4,
+    "d": 26,
+    "post": {
+     "1": 62,
+     "3": 66,
+     "4": 67,
+     "6": 72
+    }
+   }
+  },
+  "c": {
+   "cc1": [
+    "-quiet",
+    "-I",
+    "src",
+    "${LIBINC}",
+    "-I",
+    "/opt/pio/packages/framework-arduinoespressif8266/tools/sdk/include",
+    "-I",
+    "/opt/pio/packages/framework-arduinoespressif8266/cores/esp8266",
+    "-I",
+    "/opt/pio/packages/toolchain-xtensa/include",
+    "-I",
+    "/opt/pio/packages/framework-arduinoespressif8266/tools/sdk/lwip2/include",
+    "-I",
+    "/opt/pio/packages/framework-arduinoespressif8266/variants/d1_mini",
+    "-iprefix",
+    "/opt/pio/packages/toolchain-xtensa/bin/../lib/gcc/xtensa-lx106-elf/10.3.0/",
+    "-U",
+    "__STRICT_ANSI__",
+    "-D",
+    "PLATFORMIO=60200",
+    "-D",
+    "ESP8266",
+    "-D",
+    "ARDUINO_ARCH_ESP8266",
+    "-D",
+    "ARDUINO_ESP8266_WEMOS_D1MINI",
+    "-D",
+    "F_CPU=80000000L",
+    "-D",
+    "__ets__",
+    "-D",
+    "ICACHE_FLASH",
+    "-D",
+    "_GNU_SOURCE",
+    "-D",
+    "ARDUINO=10805",
+    "-D",
+    "ARDUINO_BOARD=\"PLATFORMIO_D1_MINI\"",
+    "-D",
+    "ARDUINO_BOARD_ID=\"d1_mini\"",
+    "-D",
+    "FLASHMODE_DIO",
+    "-D",
+    "LWIP_OPEN_SRC",
+    "-D",
+    "NONOSDK22x_190703=1",
+    "-D",
+    "TCP_MSS=536",
+    "-D",
+    "LWIP_FEATURES=1",
+    "-D",
+    "LWIP_IPV6=0",
+    "-D",
+    "VTABLES_IN_FLASH",
+    "-D",
+    "MMU_IRAM_SIZE=0x8000",
+    "-D",
+    "MMU_ICACHE_SIZE=0x8000",
+    "${SRC}",
+    "-quiet",
+    "-dumpbase",
+    "${DUMPBASE}",
+    "-mlongcalls",
+    "-mtext-section-literals",
+    "-auxbase-strip",
+    "${OBJ}",
+    "-Os",
+    "-Wpointer-arith",
+    "-Wno-implicit-function-declaration",
+    "-Wall",
+    "-Werror=return-type",
+    "-std=gnu17",
+    "-fno-inline-functions",
+    "-falign-functions=4",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-free",
+    "-fipa-pta",
+    "-o",
+    "${ASM}"
+   ],
+   "as": [
+    "--traditional-format",
+    "--text-section-literals",
+    "--longcalls",
+    "-o",
+    "${OBJ}",
+    "${ASM}"
+   ],
+   "flagPos": {
+    "i": 4,
+    "d": 26,
+    "post": {
+     "1": 62,
+     "3": 66,
+     "4": 69,
+     "6": 73
+    }
+   }
+  }
+ },
+ "compileAsm": {
+  "S": {
+   "cc1": [
+    "-E",
+    "-lang-asm",
+    "-quiet",
+    "-I",
+    "src",
+    "${LIBINC}",
+    "-I",
+    "/opt/pio/packages/framework-arduinoespressif8266/tools/sdk/include",
+    "-I",
+    "/opt/pio/packages/framework-arduinoespressif8266/cores/esp8266",
+    "-I",
+    "/opt/pio/packages/toolchain-xtensa/include",
+    "-I",
+    "/opt/pio/packages/framework-arduinoespressif8266/tools/sdk/lwip2/include",
+    "-I",
+    "/opt/pio/packages/framework-arduinoespressif8266/variants/d1_mini",
+    "-iprefix",
+    "/opt/pio/packages/toolchain-xtensa/bin/../lib/gcc/xtensa-lx106-elf/10.3.0/",
+    "-D",
+    "PLATFORMIO=60200",
+    "-D",
+    "ESP8266",
+    "-D",
+    "ARDUINO_ARCH_ESP8266",
+    "-D",
+    "ARDUINO_ESP8266_WEMOS_D1MINI",
+    "-D",
+    "F_CPU=80000000L",
+    "-D",
+    "__ets__",
+    "-D",
+    "ICACHE_FLASH",
+    "-D",
+    "_GNU_SOURCE",
+    "-D",
+    "ARDUINO=10805",
+    "-D",
+    "ARDUINO_BOARD=\"PLATFORMIO_D1_MINI\"",
+    "-D",
+    "ARDUINO_BOARD_ID=\"d1_mini\"",
+    "-D",
+    "FLASHMODE_DIO",
+    "-D",
+    "LWIP_OPEN_SRC",
+    "-D",
+    "NONOSDK22x_190703=1",
+    "-D",
+    "TCP_MSS=536",
+    "-D",
+    "LWIP_FEATURES=1",
+    "-D",
+    "LWIP_IPV6=0",
+    "-D",
+    "VTABLES_IN_FLASH",
+    "-D",
+    "MMU_IRAM_SIZE=0x8000",
+    "-D",
+    "MMU_ICACHE_SIZE=0x8000",
+    "${SRC}",
+    "-mlongcalls",
+    "-mtext-section-literals",
+    "-fno-directives-only",
+    "-o",
+    "${ASM}"
+   ],
+   "as": [
+    "--traditional-format",
+    "--text-section-literals",
+    "--longcalls",
+    "-o",
+    "${OBJ}",
+    "${ASM}"
+   ],
+   "flagPos": {
+    "i": 6,
+    "d": 26
+   }
+  },
+  "s": {
+   "as": [
+    "-mlongcalls",
+    "-mtext-section-literals",
+    "-o",
+    "${OBJ}",
+    "${SRC}"
+   ]
+  }
+ },
+ "registry": {
+  "platform": "espressif8266",
+  "framework": "arduino",
+  "libArchive": true,
+  "builtinNames": [
+   "ArduinoOTA",
+   "BLE",
+   "BluetoothSerial",
+   "Console",
+   "DNSServer",
+   "EEPROM",
+   "ESP Insights",
+   "ESP RainMaker",
+   "ESP32",
+   "ESP32 Async UDP",
+   "ESP8266",
+   "ESP8266AVRISP",
+   "ESP8266HTTPClient",
+   "ESP8266HTTPUpdateServer",
+   "ESP8266LLMNR",
+   "ESP8266NetBIOS",
+   "ESP8266SSDP",
+   "ESP8266SdFat",
+   "ESP8266WebServer",
+   "ESP8266WiFi",
+   "ESP8266WiFiMesh",
+   "ESP8266httpUpdate",
+   "ESP8266mDNS",
+   "ESP_HostedOTA",
+   "ESP_I2S",
+   "ESP_NOW",
+   "ESP_SR",
+   "ESPmDNS",
+   "EspSoftwareSerial",
+   "Ethernet",
+   "FFat",
+   "FS",
+   "FSTools",
+   "GDBStub",
+   "HID",
+   "HTTPClient",
+   "HTTPUpdate",
+   "HTTPUpdateServer",
+   "Hash",
+   "I2S",
+   "LittleFS",
+   "Matter",
+   "NetBIOS",
+   "NetDump",
+   "NetworkClientSecure",
+   "Networking",
+   "OpenThread",
+   "PPP",
+   "Preferences",
+   "SD",
+   "SDFS",
+   "SD_MMC",
+   "SPI",
+   "SPIFFS",
+   "SPISlave",
+   "Servo",
+   "SimpleBLE",
+   "SoftwareSerial",
+   "TFT_Touch_Shield_V2",
+   "Ticker",
+   "USB",
+   "Update",
+   "WebServer",
+   "WiFi",
+   "WiFiProv",
+   "Wire",
+   "Zigbee",
+   "lwIP_Ethernet",
+   "lwIP_PPP",
+   "lwIP_enc28j60",
+   "lwIP_w5100",
+   "lwIP_w5500"
+  ],
+  "libdepsDir": ".pio/libdeps/d1-mini"
+ },
+ "headerIndex": {
+  "file": "files/363000bb493657557f52910c6d64629c.json",
+  "size": 174796,
+  "sha256": "363000bb493657557f52910c6d64629ce60e57289985cb6dce921fc3d00429d1"
+ },
+ "rebuild": {
+  "file": "files/742577789534747c05a20039a453dc8a.json",
+  "size": 3127810,
+  "sha256": "742577789534747c05a20039a453dc8a84e3b57c20df542c31dc3814b32ee864"
+ },
+ "sourceDateEpoch": 1795132800,
+ "libraries": [
+  {
+   "name": "Wire",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/Wire"
+   ],
+   "headers": [
+    "Wire.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib610/libWire.a",
+    "file": "files/d7f0ff8963c58a97bad382fce6985c20.a",
+    "size": 27766,
+    "sha256": "d7f0ff8963c58a97bad382fce6985c20cc32d9ab65871cae701f3d961aae6e44"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/Wire",
+    "files": {
+     "Wire.cpp": [
+      "\"Wire.h",
+      "\"twi.h",
+      "<inttypes.h",
+      "<stdlib.h",
+      "<string.h"
+     ],
+     "Wire.h": [
+      "\"Stream.h",
+      "<inttypes.h"
+     ]
+    },
+    "sources": [
+     "Wire.cpp"
+    ],
+    "order": 200030
+   }
+  },
+  {
+   "name": "SPI",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/SPI"
+   ],
+   "headers": [
+    "SPI.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib53c/libSPI.a",
+    "file": "files/1807adf6375013f9528ea1f257f6c261.a",
+    "size": 23446,
+    "sha256": "1807adf6375013f9528ea1f257f6c2617363f072284c369a669ca8237c729e49"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/SPI",
+    "files": {
+     "SPI.cpp": [
+      "\"HardwareSerial.h",
+      "\"SPI.h"
+     ],
+     "SPI.h": [
+      "<Arduino.h"
+     ]
+    },
+    "sources": [
+     "SPI.cpp"
+    ],
+    "order": 200024
+   }
+  },
+  {
+   "name": "Adafruit BusIO",
+   "version": "1.17.4",
+   "owner": "adafruit",
+   "origin": "allowed",
+   "includeDirs": [
+    "/opt/pio-libs/all/Adafruit BusIO"
+   ],
+   "headers": [
+    "Adafruit_BusIO_Register.h",
+    "Adafruit_I2CRegister.h",
+    "Adafruit_I2CDevice.h",
+    "Adafruit_SPIDevice.h",
+    "Adafruit_GenericDevice.h"
+   ],
+   "deps": [
+    "Wire",
+    "SPI"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/libb8c/libAdafruit BusIO.a",
+    "file": "files/871d5571e224d80a22a699805d30f4f8.a",
+    "size": 41504,
+    "sha256": "871d5571e224d80a22a699805d30f4f8bc920d3d396f5b40b1d478d947fea8de"
+   },
+   "scan": {
+    "root": "/opt/pio-libs/all/Adafruit BusIO",
+    "files": {
+     "Adafruit_BusIO_Register.cpp": [
+      "<Adafruit_BusIO_Register.h"
+     ],
+     "Adafruit_BusIO_Register.h": [
+      "<Adafruit_GenericDevice.h",
+      "<Adafruit_I2CDevice.h",
+      "<Adafruit_SPIDevice.h",
+      "<Arduino.h"
+     ],
+     "Adafruit_GenericDevice.cpp": [
+      "\"Adafruit_GenericDevice.h"
+     ],
+     "Adafruit_GenericDevice.h": [
+      "<Arduino.h"
+     ],
+     "Adafruit_I2CDevice.cpp": [
+      "\"Adafruit_I2CDevice.h"
+     ],
+     "Adafruit_I2CDevice.h": [
+      "<Arduino.h",
+      "<Wire.h"
+     ],
+     "Adafruit_I2CRegister.h": [
+      "<Adafruit_BusIO_Register.h",
+      "<Arduino.h"
+     ],
+     "Adafruit_SPIDevice.cpp": [
+      "\"Adafruit_SPIDevice.h"
+     ],
+     "Adafruit_SPIDevice.h": [
+      "<Arduino.h",
+      "<SPI.h"
+     ]
+    },
+    "sources": [
+     "Adafruit_BusIO_Register.cpp",
+     "Adafruit_GenericDevice.cpp",
+     "Adafruit_I2CDevice.cpp",
+     "Adafruit_SPIDevice.cpp"
+    ],
+    "order": 0
+   }
+  },
+  {
+   "name": "Adafruit GFX Library",
+   "version": "1.13.0",
+   "owner": "adafruit",
+   "origin": "allowed",
+   "includeDirs": [
+    "/opt/pio-libs/all/Adafruit GFX Library"
+   ],
+   "headers": [
+    "Adafruit_SPITFT.h",
+    "gfxfont.h",
+    "Adafruit_GrayOLED.h",
+    "Fonts/FreeMonoBold9pt7b.h",
+    "Fonts/Org_01.h",
+    "Fonts/FreeSans12pt7b.h",
+    "Fonts/FreeSerifBoldItalic9pt7b.h",
+    "Fonts/FreeSans24pt7b.h",
+    "Fonts/FreeSansBoldOblique9pt7b.h",
+    "Fonts/FreeSansBold18pt7b.h",
+    "Fonts/FreeMono24pt7b.h",
+    "Fonts/FreeSansOblique9pt7b.h",
+    "Fonts/Picopixel.h",
+    "Fonts/FreeSerifBoldItalic12pt7b.h",
+    "Fonts/FreeMonoOblique24pt7b.h",
+    "Fonts/FreeSerifBold12pt7b.h",
+    "Fonts/FreeMono12pt7b.h",
+    "Fonts/FreeSerifBold18pt7b.h",
+    "Fonts/FreeMonoBoldOblique12pt7b.h",
+    "Fonts/TomThumb.h",
+    "Fonts/FreeMono18pt7b.h",
+    "Fonts/FreeSansBoldOblique24pt7b.h",
+    "Fonts/FreeSansOblique24pt7b.h",
+    "Fonts/FreeSerifBoldItalic18pt7b.h",
+    "Fonts/FreeMonoBold18pt7b.h",
+    "Fonts/FreeSerifItalic12pt7b.h",
+    "Fonts/FreeMonoBold12pt7b.h",
+    "Fonts/FreeSansBoldOblique12pt7b.h",
+    "Fonts/FreeSansBoldOblique18pt7b.h",
+    "Fonts/FreeSans18pt7b.h",
+    "Fonts/FreeMonoBoldOblique24pt7b.h",
+    "Fonts/FreeSerif24pt7b.h",
+    "Fonts/FreeSerifItalic18pt7b.h",
+    "Fonts/FreeSansBold24pt7b.h",
+    "Fonts/FreeSerifBoldItalic24pt7b.h",
+    "Fonts/FreeSerifItalic9pt7b.h",
+    "Fonts/FreeSerifBold9pt7b.h",
+    "Fonts/FreeSansBold9pt7b.h",
+    "Fonts/FreeSerifItalic24pt7b.h",
+    "Fonts/Tiny3x3a2pt7b.h",
+    "Fonts/FreeMonoBold24pt7b.h",
+    "Fonts/FreeSansOblique12pt7b.h",
+    "Fonts/FreeSans9pt7b.h",
+    "Fonts/FreeSerifBold24pt7b.h",
+    "Fonts/FreeSansBold12pt7b.h",
+    "Fonts/FreeMonoOblique9pt7b.h",
+    "Fonts/FreeMonoOblique12pt7b.h",
+    "Fonts/FreeSerif18pt7b.h",
+    "Fonts/FreeSansOblique18pt7b.h",
+    "Fonts/FreeMonoBoldOblique9pt7b.h",
+    "Fonts/FreeMono9pt7b.h",
+    "Fonts/FreeMonoOblique18pt7b.h",
+    "Fonts/FreeSerif9pt7b.h",
+    "Fonts/FreeSerif12pt7b.h",
+    "Fonts/FreeMonoBoldOblique18pt7b.h",
+    "Adafruit_SPITFT_Macros.h",
+    "Adafruit_GFX.h"
+   ],
+   "deps": [
+    "Adafruit BusIO",
+    "SPI",
+    "Wire"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/libc2f/libAdafruit GFX Library.a",
+    "file": "files/dde185f5eed5f9998e94a1fb886c5648.a",
+    "size": 145564,
+    "sha256": "dde185f5eed5f9998e94a1fb886c564861e050fd02ac19582d31723461fb8cf1"
+   },
+   "scan": {
+    "root": "/opt/pio-libs/all/Adafruit GFX Library",
+    "files": {
+     "Adafruit_GFX.cpp": [
+      "\"Adafruit_GFX.h",
+      "\"glcdfont.c",
+      "<avr/pgmspace.h",
+      "<pgmspace.h"
+     ],
+     "Adafruit_GFX.h": [
+      "\"Arduino.h",
+      "\"Print.h",
+      "\"WProgram.h",
+      "\"gfxfont.h",
+      "<Adafruit_I2CDevice.h",
+      "<Adafruit_SPIDevice.h"
+     ],
+     "Adafruit_GrayOLED.cpp": [
+      "\"Adafruit_GrayOLED.h",
+      "<Adafruit_GFX.h"
+     ],
+     "Adafruit_GrayOLED.h": [
+      "<Adafruit_GFX.h",
+      "<Adafruit_I2CDevice.h",
+      "<Adafruit_SPIDevice.h",
+      "<SPI.h",
+      "<Wire.h"
+     ],
+     "Adafruit_SPITFT.cpp": [
+      "\"Adafruit_SPITFT.h",
+      "\"wiring_private.h",
+      "<Adafruit_ZeroDMA.h",
+      "<malloc.h"
+     ],
+     "Adafruit_SPITFT.h": [
+      "\"Adafruit_GFX.h",
+      "<Adafruit_ZeroDMA.h",
+      "<SPI.h"
+     ],
+     "Adafruit_SPITFT_Macros.h": [],
+     "Fonts/FreeMono12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMono18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMono24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMono9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoBold12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoBold18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoBold24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoBold9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoBoldOblique12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoBoldOblique18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoBoldOblique24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoBoldOblique9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoOblique12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoOblique18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoOblique24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoOblique9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSans12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSans18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSans24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSans9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansBold12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansBold18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansBold24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansBold9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansBoldOblique12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansBoldOblique18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansBoldOblique24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansBoldOblique9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansOblique12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansOblique18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansOblique24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansOblique9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerif12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerif18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerif24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerif9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifBold12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifBold18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifBold24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifBold9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifBoldItalic12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifBoldItalic18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifBoldItalic24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifBoldItalic9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifItalic12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifItalic18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifItalic24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifItalic9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/Org_01.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/Picopixel.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/Tiny3x3a2pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/TomThumb.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "fontconvert/fontconvert.c": [
+      "\"../gfxfont.h",
+      "<ctype.h",
+      "<ft2build.h",
+      "<stdint.h",
+      "<stdio.h"
+     ],
+     "gfxfont.h": [],
+     "glcdfont.c": [
+      "<avr/io.h",
+      "<avr/pgmspace.h",
+      "<pgmspace.h"
+     ]
+    },
+    "sources": [
+     "Adafruit_GFX.cpp",
+     "Adafruit_GrayOLED.cpp",
+     "Adafruit_SPITFT.cpp",
+     "glcdfont.c"
+    ],
+    "order": 1
+   }
+  },
+  {
+   "name": "Adafruit NeoPixel",
+   "version": "1.15.5",
+   "owner": "adafruit",
+   "origin": "allowed",
+   "includeDirs": [
+    "/opt/pio-libs/all/Adafruit NeoPixel"
+   ],
+   "headers": [
+    "Adafruit_NeoPixel.h",
+    "rp2040_pio.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib106/libAdafruit NeoPixel.a",
+    "file": "files/44f618caaa6020ba52140b7a28d22c8a.a",
+    "size": 20736,
+    "sha256": "44f618caaa6020ba52140b7a28d22c8a8c417081b08295a816f950111149d4b8"
+   },
+   "scan": {
+    "root": "/opt/pio-libs/all/Adafruit NeoPixel",
+    "files": {
+     "Adafruit_NeoPixel.cpp": [
+      "\"Adafruit_NeoPixel.h",
+      "\"mbed.h",
+      "\"nrf.h",
+      "<pinDefinitions.h",
+      "<time.h"
+     ],
+     "Adafruit_NeoPixel.h": [
+      "\"hardware/clocks.h",
+      "\"hardware/pio.h",
+      "\"rp2040_pio.h",
+      "<Adafruit_TinyUSB.h",
+      "<Arduino.h",
+      "<Arduino.h",
+      "<stdlib.h"
+     ],
+     "Adafruit_Neopixel_RP2.cpp": [
+      "\"Adafruit_NeoPixel.h"
+     ],
+     "esp.c": [
+      "\"driver/rmt.h",
+      "<Arduino.h"
+     ],
+     "esp8266.c": [
+      "<Arduino.h",
+      "<eagle_soc.h"
+     ],
+     "kendyte_k210.c": [
+      "\"sysctl.h",
+      "<Arduino.h"
+     ],
+     "psoc6.c": [
+      "\"Arduino.h",
+      "\"cy_syslib.h",
+      "\"cyhal_gpio.h",
+      "\"cyhal_system.h"
+     ],
+     "rp2040_pio.h": [
+      "\"hardware/clocks.h",
+      "\"hardware/pio.h"
+     ]
+    },
+    "sources": [
+     "Adafruit_NeoPixel.cpp",
+     "Adafruit_Neopixel_RP2.cpp",
+     "esp.c",
+     "esp8266.c",
+     "kendyte_k210.c",
+     "psoc6.c"
+    ],
+    "order": 2
+   }
+  },
+  {
+   "name": "Adafruit SSD1306",
+   "version": "2.5.17",
+   "owner": "adafruit",
+   "origin": "allowed",
+   "includeDirs": [
+    "/opt/pio-libs/all/Adafruit SSD1306"
+   ],
+   "headers": [
+    "Adafruit_SSD1306.h",
+    "splash.h"
+   ],
+   "deps": [
+    "Adafruit GFX Library",
+    "SPI",
+    "Wire"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib7e6/libAdafruit SSD1306.a",
+    "file": "files/935427313be84b5b3d96c5fed1d4088a.a",
+    "size": 40922,
+    "sha256": "935427313be84b5b3d96c5fed1d4088ab1200922d2470bac7f3616ddbd613a89"
+   },
+   "scan": {
+    "root": "/opt/pio-libs/all/Adafruit SSD1306",
+    "files": {
+     "Adafruit_SSD1306.cpp": [
+      "\"Adafruit_SSD1306.h",
+      "\"splash.h",
+      "<Adafruit_GFX.h",
+      "<api/deprecated-avr-comp/avr/pgmspace.h",
+      "<avr/pgmspace.h",
+      "<pgmspace.h",
+      "<util/delay.h"
+     ],
+     "Adafruit_SSD1306.h": [
+      "<Adafruit_GFX.h",
+      "<SPI.h",
+      "<Wire.h"
+     ],
+     "splash.h": []
+    },
+    "sources": [
+     "Adafruit_SSD1306.cpp"
+    ],
+    "order": 3
+   }
+  },
+  {
+   "name": "Adafruit Unified Sensor",
+   "version": "1.1.15",
+   "owner": "adafruit",
+   "origin": "allowed",
+   "includeDirs": [
+    "/opt/pio-libs/all/Adafruit Unified Sensor"
+   ],
+   "headers": [
+    "Adafruit_Sensor.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib358/libAdafruit Unified Sensor.a",
+    "file": "files/ccddbcafd6296b306259f172377d2364.a",
+    "size": 14296,
+    "sha256": "ccddbcafd6296b306259f172377d23649b2924d56559b8d4c9b20984c60c35cd"
+   },
+   "scan": {
+    "root": "/opt/pio-libs/all/Adafruit Unified Sensor",
+    "files": {
+     "Adafruit_Sensor.cpp": [
+      "\"Adafruit_Sensor.h"
+     ],
+     "Adafruit_Sensor.h": [
+      "\"Arduino.h",
+      "\"Print.h",
+      "\"WProgram.h",
+      "<stdint.h"
+     ]
+    },
+    "sources": [
+     "Adafruit_Sensor.cpp"
+    ],
+    "order": 4
+   }
+  },
+  {
+   "name": "ESP8266WiFi",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266WiFi/src"
+   ],
+   "headers": [
+    "ESP8266WiFiSTA.h",
+    "ESP8266WiFiGratuitous.h",
+    "ArduinoWiFiServer.h",
+    "ESP8266WiFiScan.h",
+    "BearSSLHelpers.h",
+    "WiFiUdp.h",
+    "ESP8266WiFi.h",
+    "WiFiServerSecure.h",
+    "ESP8266WiFiGeneric.h",
+    "WiFiServer.h",
+    "WiFiServerSecureBearSSL.h",
+    "WiFiClientSecureBearSSL.h",
+    "ESP8266WiFiMulti.h",
+    "WiFiClientSecure.h",
+    "ESP8266WiFiType.h",
+    "include/slist.h",
+    "include/WiFiState.h",
+    "include/ClientContext.h",
+    "include/UdpContext.h",
+    "CertStoreBearSSL.h",
+    "ESP8266WiFiAP.h",
+    "WiFiClient.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/d1-mini/libe02/libESP8266WiFi.a",
+    "file": "files/eb6cfee05a30391f3f8760173b349ca0.a",
+    "size": 580586,
+    "sha256": "eb6cfee05a30391f3f8760173b349ca0bb143bdbe3360abcce0c9972a1b0c5f7"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266WiFi",
+    "files": {
+     "src/ArduinoWiFiServer.h": [
+      "<ESP8266WiFi.h"
+     ],
+     "src/BearSSLHelpers.cpp": [
+      "\"BearSSLHelpers.h",
+      "<Arduino.h",
+      "<StackThunk.h",
+      "<Updater_Signing.h",
+      "<bearssl/bearssl.h",
+      "<memory",
+      "<pgmspace.h",
+      "<stdlib.h",
+      "<string.h",
+      "<vector"
+     ],
+     "src/BearSSLHelpers.h": [
+      "<StackThunk.h",
+      "<Updater.h",
+      "<bearssl/bearssl.h"
+     ],
+     "src/CertStoreBearSSL.cpp": [
+      "\"CertStoreBearSSL.h",
+      "<memory"
+     ],
+     "src/CertStoreBearSSL.h": [
+      "<Arduino.h",
+      "<BearSSLHelpers.h",
+      "<FS.h",
+      "<bearssl/bearssl.h"
+     ],
+     "src/ESP8266WiFi.cpp": [
+      "\"ESP8266WiFi.h",
+      "\"c_types.h",
+      "\"debug.h",
+      "\"ets_sys.h",
+      "\"lwip/dns.h",
+      "\"lwip/err.h",
+      "\"lwip/opt.h",
+      "\"mem.h",
+      "\"os_type.h",
+      "\"osapi.h",
+      "\"smartconfig.h",
+      "\"user_interface.h"
+     ],
+     "src/ESP8266WiFi.h": [
+      "\"BearSSLHelpers.h",
+      "\"CertStoreBearSSL.h",
+      "\"ESP8266WiFiAP.h",
+      "\"ESP8266WiFiGeneric.h",
+      "\"ESP8266WiFiSTA.h",
+      "\"ESP8266WiFiScan.h",
+      "\"ESP8266WiFiType.h",
+      "\"IPAddress.h",
+      "\"WiFiClient.h",
+      "\"WiFiClientSecure.h",
+      "\"WiFiServer.h",
+      "\"WiFiServerSecure.h",
+      "<stdint.h",
+      "<wl_definitions.h"
+     ],
+     "src/ESP8266WiFiAP.cpp": [
+      "\"ESP8266WiFi.h",
+      "\"ESP8266WiFiAP.h",
+      "\"ESP8266WiFiGeneric.h",
+      "\"c_types.h",
+      "\"debug.h",
+      "\"ets_sys.h",
+      "\"mem.h",
+      "\"os_type.h",
+      "\"osapi.h",
+      "\"user_interface.h",
+      "<LwipDhcpServer-NonOS.h",
+      "<lwip/init.h"
+     ],
+     "src/ESP8266WiFiAP.h": [
+      "\"ESP8266WiFiGeneric.h",
+      "\"ESP8266WiFiType.h",
+      "<LwipDhcpServer.h"
+     ],
+     "src/ESP8266WiFiGeneric.cpp": [
+      "\"ESP8266WiFi.h",
+      "\"ESP8266WiFiGeneric.h",
+      "\"WiFiClient.h",
+      "\"WiFiUdp.h",
+      "\"c_types.h",
+      "\"debug.h",
+      "\"ets_sys.h",
+      "\"include/WiFiState.h",
+      "\"lwip/apps/sntp.h",
+      "\"lwip/dhcp.h",
+      "\"lwip/dns.h",
+      "\"lwip/err.h",
+      "\"lwip/opt.h",
+      "\"mem.h",
+      "\"os_type.h",
+      "\"osapi.h",
+      "\"user_interface.h",
+      "<PolledTimeout.h",
+      "<coredecls.h",
+      "<cstring",
+      "<list",
+      "<memory",
+      "<type_traits"
+     ],
+     "src/ESP8266WiFiGeneric.h": [
+      "\"ESP8266WiFiType.h",
+      "<IPAddress.h",
+      "<functional",
+      "<lwip/dns.h",
+      "<memory"
+     ],
+     "src/ESP8266WiFiGratuitous.cpp": [
+      "\"ESP8266WiFiGratuitous.h",
+      "\"lwip/etharp.h",
+      "<Schedule.h"
+     ],
+     "src/ESP8266WiFiGratuitous.h": [
+      "<ets_sys.h",
+      "<stdint.h"
+     ],
+     "src/ESP8266WiFiMulti.cpp": [
+      "\"ESP8266WiFiMulti.h",
+      "\"PolledTimeout.h",
+      "<coredecls.h",
+      "<limits.h",
+      "<string.h"
+     ],
+     "src/ESP8266WiFiMulti.h": [
+      "\"ESP8266WiFi.h",
+      "<vector"
+     ],
+     "src/ESP8266WiFiSTA-WPS.cpp": [
+      "\"ESP8266WiFi.h",
+      "\"ESP8266WiFiGeneric.h",
+      "\"ESP8266WiFiSTA.h",
+      "\"coredecls.h"
+     ],
+     "src/ESP8266WiFiSTA.cpp": [
+      "\"ESP8266WiFi.h",
+      "\"ESP8266WiFiGeneric.h",
+      "\"ESP8266WiFiSTA.h",
+      "\"LwipIntf.h",
+      "\"PolledTimeout.h",
+      "\"c_types.h",
+      "\"debug.h",
+      "\"ets_sys.h",
+      "\"lwip/dhcp.h",
+      "\"lwip/dns.h",
+      "\"lwip/err.h",
+      "\"mem.h",
+      "\"os_type.h",
+      "\"osapi.h",
+      "\"smartconfig.h",
+      "\"user_interface.h",
+      "<coredecls.h"
+     ],
+     "src/ESP8266WiFiSTA.h": [
+      "\"ESP8266WiFiGeneric.h",
+      "\"ESP8266WiFiType.h",
+      "\"LwipIntf.h",
+      "\"user_interface.h"
+     ],
+     "src/ESP8266WiFiScan.cpp": [
+      "\"ESP8266WiFi.h",
+      "\"ESP8266WiFiGeneric.h",
+      "\"ESP8266WiFiScan.h",
+      "\"c_types.h",
+      "\"debug.h",
+      "\"ets_sys.h",
+      "\"mem.h",
+      "\"os_type.h",
+      "\"osapi.h",
+      "\"user_interface.h",
+      "<coredecls.h"
+     ],
+     "src/ESP8266WiFiScan.h": [
+      "\"ESP8266WiFiGeneric.h",
+      "\"ESP8266WiFiType.h"
+     ],
+     "src/ESP8266WiFiType.h": [
+      "<queue.h"
+     ],
+     "src/WiFiClient.cpp": [
+      "\"ESP8266WiFi.h",
+      "\"WiFiClient.h",
+      "\"WiFiServer.h",
+      "\"c_types.h",
+      "\"debug.h",
+      "\"ets_sys.h",
+      "\"lwip/inet.h",
+      "\"lwip/ip.h",
+      "\"lwip/netif.h",
+      "\"lwip/opt.h",
+      "\"lwip/tcp.h",
+      "\"osapi.h",
+      "\"wl_definitions.h",
+      "<StreamDev.h",
+      "<include/ClientContext.h"
+     ],
+     "src/WiFiClient.h": [
+      "\"Arduino.h",
+      "\"Client.h",
+      "\"IPAddress.h",
+      "\"Print.h",
+      "\"include/slist.h",
+      "<memory"
+     ],
+     "src/WiFiClientSecure.h": [
+      "\"WiFiClientSecureBearSSL.h"
+     ],
+     "src/WiFiClientSecureBearSSL.cpp": [
+      "\"ESP8266WiFi.h",
+      "\"PolledTimeout.h",
+      "\"StackThunk.h",
+      "\"WiFiClient.h",
+      "\"WiFiClientSecureBearSSL.h",
+      "\"c_types.h",
+      "\"debug.h",
+      "\"ets_sys.h",
+      "\"lwip/inet.h",
+      "\"lwip/ip.h",
+      "\"lwip/netif.h",
+      "\"lwip/opt.h",
+      "\"lwip/tcp.h",
+      "\"osapi.h",
+      "<Esp.h",
+      "<algorithm",
+      "<errno.h",
+      "<include/ClientContext.h",
+      "<list",
+      "<mmu_iram.h",
+      "<umm_malloc/umm_heap_select.h",
+      "<umm_malloc/umm_malloc.h"
+     ],
+     "src/WiFiClientSecureBearSSL.h": [
+      "\"BearSSLHelpers.h",
+      "\"CertStoreBearSSL.h",
+      "\"WiFiClient.h",
+      "<bearssl/bearssl.h",
+      "<vector"
+     ],
+     "src/WiFiServer.cpp": [
+      "\"ESP8266WiFi.h",
+      "\"WiFiClient.h",
+      "\"WiFiServer.h",
+      "\"debug.h",
+      "\"ets_sys.h",
+      "\"lwip/inet.h",
+      "\"lwip/opt.h",
+      "\"lwip/tcp.h",
+      "\"osapi.h",
+      "<include/ClientContext.h"
+     ],
+     "src/WiFiServer.h": [
+      "<IPAddress.h",
+      "<Server.h",
+      "<lwip/err.h",
+      "<wl_definitions.h"
+     ],
+     "src/WiFiServerSecure.h": [
+      "\"WiFiServerSecureBearSSL.h",
+      "<WiFiClientSecure.h"
+     ],
+     "src/WiFiServerSecureBearSSL.cpp": [
+      "\"ESP8266WiFi.h",
+      "\"WiFiClient.h",
+      "\"WiFiServer.h",
+      "\"WiFiServerSecureBearSSL.h",
+      "\"debug.h",
+      "\"ets_sys.h",
+      "\"lwip/inet.h",
+      "\"lwip/opt.h",
+      "\"lwip/tcp.h",
+      "\"osapi.h",
+      "<StackThunk.h",
+      "<include/ClientContext.h"
+     ],
+     "src/WiFiServerSecureBearSSL.h": [
+      "\"BearSSLHelpers.h",
+      "\"WiFiClientSecureBearSSL.h",
+      "\"WiFiServer.h",
+      "<bearssl/bearssl.h"
+     ],
+     "src/WiFiUdp.cpp": [
+      "\"ESP8266WiFi.h",
+      "\"WiFiUdp.h",
+      "\"debug.h",
+      "\"ets_sys.h",
+      "\"lwip/igmp.h",
+      "\"lwip/inet.h",
+      "\"lwip/mem.h",
+      "\"lwip/opt.h",
+      "\"lwip/udp.h",
+      "\"osapi.h",
+      "\"wl_definitions.h",
+      "<functional",
+      "<include/UdpContext.h"
+     ],
+     "src/WiFiUdp.h": [
+      "<Udp.h",
+      "<include/slist.h"
+     ],
+     "src/enable_wifi_at_boot_time.cpp": [
+      "\"coredecls.h",
+      "<ESP8266WiFi.h"
+     ],
+     "src/include/ClientContext.h": [
+      "<assert.h",
+      "<coredecls.h",
+      "<esp_priv.h"
+     ],
+     "src/include/UdpContext.h": [
+      "<AddrList.h",
+      "<PolledTimeout.h",
+      "<assert.h"
+     ],
+     "src/include/WiFiState.h": [
+      "<ESP8266WiFiType.h",
+      "<user_interface.h"
+     ],
+     "src/include/slist.h": []
+    },
+    "sources": [
+     "src/BearSSLHelpers.cpp",
+     "src/CertStoreBearSSL.cpp",
+     "src/ESP8266WiFi.cpp",
+     "src/ESP8266WiFiAP.cpp",
+     "src/ESP8266WiFiGeneric.cpp",
+     "src/ESP8266WiFiGratuitous.cpp",
+     "src/ESP8266WiFiMulti.cpp",
+     "src/ESP8266WiFiSTA-WPS.cpp",
+     "src/ESP8266WiFiSTA.cpp",
+     "src/ESP8266WiFiScan.cpp",
+     "src/WiFiClient.cpp",
+     "src/WiFiClientSecureBearSSL.cpp",
+     "src/WiFiServer.cpp",
+     "src/WiFiServerSecureBearSSL.cpp",
+     "src/WiFiUdp.cpp",
+     "src/enable_wifi_at_boot_time.cpp"
+    ],
+    "order": 200011
+   }
+  },
+  {
+   "name": "ESP8266mDNS",
+   "version": "1.2",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266mDNS/src"
+   ],
+   "headers": [
+    "ESP8266mDNS.h",
+    "LEAmDNS.h",
+    "LEAmDNS_Priv.h",
+    "LEAmDNS_lwIPdefs.h"
+   ],
+   "deps": [
+    "ESP8266WiFi"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib3d7/libESP8266mDNS.a",
+    "file": "files/9be0f54178e4ba62fd89860e6db1dba0.a",
+    "size": 367972,
+    "sha256": "9be0f54178e4ba62fd89860e6db1dba03e9d14437d1b56d6991751b1b6fa9a87"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266mDNS",
+    "files": {
+     "src/ESP8266mDNS.cpp": [
+      "<ESP8266mDNS.h"
+     ],
+     "src/ESP8266mDNS.h": [
+      "\"LEAmDNS.h"
+     ],
+     "src/LEAmDNS.cpp": [
+      "\"ESP8266mDNS.h",
+      "\"LEAmDNS_Priv.h",
+      "<AddrList.h",
+      "<LwipIntf.h",
+      "<Schedule.h",
+      "<lwip/igmp.h",
+      "<lwip/prot/dns.h"
+     ],
+     "src/LEAmDNS.h": [
+      "\"ESP8266WiFi.h",
+      "\"WiFiUdp.h",
+      "\"debug.h",
+      "\"include/UdpContext.h",
+      "\"lwip/udp.h",
+      "<PolledTimeout.h",
+      "<functional",
+      "<limits",
+      "<map"
+     ],
+     "src/LEAmDNS_Control.cpp": [
+      "\"ESP8266mDNS.h",
+      "\"LEAmDNS_Priv.h",
+      "\"LEAmDNS_lwIPdefs.h",
+      "\"user_interface.h",
+      "<AddrList.h",
+      "<IPAddress.h",
+      "<WString.h",
+      "<cstdint",
+      "<lwip/ip_addr.h",
+      "<sys/time.h"
+     ],
+     "src/LEAmDNS_Helpers.cpp": [
+      "\"ESP8266mDNS.h",
+      "\"LEAmDNS_Priv.h",
+      "\"LEAmDNS_lwIPdefs.h",
+      "<lwip/igmp.h",
+      "<stdlib_noniso.h"
+     ],
+     "src/LEAmDNS_Priv.h": [
+      "\"LEAmDNS.h"
+     ],
+     "src/LEAmDNS_Structs.cpp": [
+      "\"ESP8266mDNS.h",
+      "\"LEAmDNS_Priv.h",
+      "\"LEAmDNS_lwIPdefs.h"
+     ],
+     "src/LEAmDNS_Transfer.cpp": [
+      "\"ESP8266mDNS.h",
+      "\"LEAmDNS_Priv.h",
+      "\"LEAmDNS_lwIPdefs.h",
+      "\"user_interface.h"
+     ],
+     "src/LEAmDNS_lwIPdefs.h": [
+      "<lwip/prot/dns.h"
+     ]
+    },
+    "sources": [
+     "src/ESP8266mDNS.cpp",
+     "src/LEAmDNS.cpp",
+     "src/LEAmDNS_Control.cpp",
+     "src/LEAmDNS_Helpers.cpp",
+     "src/LEAmDNS_Structs.cpp",
+     "src/LEAmDNS_Transfer.cpp"
+    ],
+    "order": 200014
+   }
+  },
+  {
+   "name": "ArduinoOTA",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/ArduinoOTA"
+   ],
+   "headers": [
+    "ArduinoOTA.h"
+   ],
+   "deps": [
+    "ESP8266WiFi",
+    "ESP8266mDNS"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib236/libArduinoOTA.a",
+    "file": "files/377cf4fe811f4133832bad45a2a72bed.a",
+    "size": 64448,
+    "sha256": "377cf4fe811f4133832bad45a2a72bed70573d4e74da6e85b1ae6c0a270281ff"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/ArduinoOTA",
+    "files": {
+     "ArduinoOTA.cpp": [
+      "\"ArduinoOTA.h",
+      "\"MD5Builder.h",
+      "\"StreamString.h",
+      "\"ets_sys.h",
+      "\"include/UdpContext.h",
+      "\"lwip/igmp.h",
+      "\"lwip/inet.h",
+      "\"lwip/mem.h",
+      "\"lwip/opt.h",
+      "\"lwip/udp.h",
+      "\"osapi.h",
+      "\"user_interface.h",
+      "<ESP8266mDNS.h",
+      "<WiFiUdp.h",
+      "<functional"
+     ],
+     "ArduinoOTA.h": [
+      "<ESP8266WiFi.h",
+      "<WiFiUdp.h",
+      "<functional"
+     ]
+    },
+    "sources": [
+     "ArduinoOTA.cpp"
+    ],
+    "order": 200000
+   }
+  },
+  {
+   "name": "DHT sensor library",
+   "version": "1.4.7",
+   "owner": "adafruit",
+   "origin": "allowed",
+   "includeDirs": [
+    "/opt/pio-libs/all/DHT sensor library"
+   ],
+   "headers": [
+    "DHT.h",
+    "DHT_U.h"
+   ],
+   "deps": [
+    "Adafruit Unified Sensor"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/libb9c/libDHT sensor library.a",
+    "file": "files/7ecc70cddb0c4a558568c0774471835c.a",
+    "size": 31186,
+    "sha256": "7ecc70cddb0c4a558568c0774471835c149901bda2768cb2110ec242332624ee"
+   },
+   "scan": {
+    "root": "/opt/pio-libs/all/DHT sensor library",
+    "files": {
+     "DHT.cpp": [
+      "\"DHT.h"
+     ],
+     "DHT.h": [
+      "\"Arduino.h"
+     ],
+     "DHT_U.cpp": [
+      "\"DHT_U.h"
+     ],
+     "DHT_U.h": [
+      "<Adafruit_Sensor.h",
+      "<DHT.h"
+     ]
+    },
+    "sources": [
+     "DHT.cpp",
+     "DHT_U.cpp"
+    ],
+    "order": 5
+   }
+  },
+  {
+   "name": "DNSServer",
+   "version": "1.1.1",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/DNSServer/src"
+   ],
+   "headers": [
+    "DNSServer.h"
+   ],
+   "deps": [
+    "ESP8266WiFi"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/libd12/libDNSServer.a",
+    "file": "files/6a5fdeff553a7d0e25596136e26b06f8.a",
+    "size": 20342,
+    "sha256": "6a5fdeff553a7d0e25596136e26b06f840f4812557f1dd4a3ce052436339e484"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/DNSServer",
+    "files": {
+     "src/DNSServer.cpp": [
+      "\"DNSServer.h",
+      "<Arduino.h",
+      "<ESP8266WiFi.h",
+      "<lwip/def.h"
+     ],
+     "src/DNSServer.h": [
+      "<WiFiUdp.h",
+      "<memory"
+     ]
+    },
+    "sources": [
+     "src/DNSServer.cpp"
+    ],
+    "order": 200001
+   }
+  },
+  {
+   "name": "EEPROM",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/EEPROM"
+   ],
+   "headers": [
+    "EEPROM.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib33a/libEEPROM.a",
+    "file": "files/75315e4a1792a22ad9451bab552f41b5.a",
+    "size": 6796,
+    "sha256": "75315e4a1792a22ad9451bab552f41b5bbcc3968453e4ede63a309f83a44e987"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/EEPROM",
+    "files": {
+     "EEPROM.cpp": [
+      "\"Arduino.h",
+      "\"EEPROM.h",
+      "\"c_types.h",
+      "\"debug.h",
+      "\"ets_sys.h",
+      "\"os_type.h",
+      "\"osapi.h",
+      "\"spi_flash.h",
+      "<flash_hal.h"
+     ],
+     "EEPROM.h": [
+      "<stddef.h",
+      "<stdint.h",
+      "<string.h"
+     ]
+    },
+    "sources": [
+     "EEPROM.cpp"
+    ],
+    "order": 200002
+   }
+  },
+  {
+   "name": "ESP8266AVRISP",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266AVRISP/src"
+   ],
+   "headers": [
+    "command.h",
+    "ESP8266AVRISP.h"
+   ],
+   "deps": [
+    "ESP8266WiFi",
+    "SPI"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/libaf8/libESP8266AVRISP.a",
+    "file": "files/970b6559038d0a95c9d86eb5c9fd4cde.a",
+    "size": 29228,
+    "sha256": "970b6559038d0a95c9d86eb5c9fd4cde0452a01ff795b8b49e996ba62a8ca784"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266AVRISP",
+    "files": {
+     "src/ESP8266AVRISP.cpp": [
+      "\"ESP8266AVRISP.h",
+      "\"command.h",
+      "\"mem.h",
+      "\"user_interface.h",
+      "<Arduino.h",
+      "<ESP8266WiFi.h",
+      "<SPI.h",
+      "<pgmspace.h"
+     ],
+     "src/ESP8266AVRISP.h": [
+      "<Arduino.h"
+     ],
+     "src/command.h": []
+    },
+    "sources": [
+     "src/ESP8266AVRISP.cpp"
+    ],
+    "order": 200003
+   }
+  },
+  {
+   "name": "ESP8266HTTPClient",
+   "version": "1.2",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266HTTPClient/src"
+   ],
+   "headers": [
+    "ESP8266HTTPClient.h"
+   ],
+   "deps": [
+    "ESP8266WiFi"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib80a/libESP8266HTTPClient.a",
+    "file": "files/36b0121fc4ef3069cd6096d3c5d345e0.a",
+    "size": 91098,
+    "sha256": "36b0121fc4ef3069cd6096d3c5d345e0137575aaf9c8e111023749e715838fd8"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266HTTPClient",
+    "files": {
+     "src/ESP8266HTTPClient.cpp": [
+      "\"ESP8266HTTPClient.h",
+      "<Arduino.h",
+      "<ESP8266WiFi.h",
+      "<StreamDev.h",
+      "<base64.h",
+      "<coredecls.h"
+     ],
+     "src/ESP8266HTTPClient.h": [
+      "<Arduino.h",
+      "<StreamString.h",
+      "<WiFiClient.h",
+      "<memory"
+     ]
+    },
+    "sources": [
+     "src/ESP8266HTTPClient.cpp"
+    ],
+    "order": 200004
+   }
+  },
+  {
+   "name": "ESP8266WebServer",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266WebServer/src"
+   ],
+   "headers": [
+    "Uri.h",
+    "detail/RequestHandler.h",
+    "detail/mimetable.h",
+    "detail/RequestHandlersImpl.h",
+    "ESP8266WebServer-impl.h",
+    "uri/UriGlob.h",
+    "uri/UriBraces.h",
+    "uri/UriRegex.h",
+    "ESP8266WebServer.h",
+    "ESP8266WebServerSecure.h",
+    "Parsing-impl.h"
+   ],
+   "deps": [
+    "ESP8266WiFi"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/libc5b/libESP8266WebServer.a",
+    "file": "files/eed88f2beb777525c9d97ebf7b56a93b.a",
+    "size": 9172,
+    "sha256": "eed88f2beb777525c9d97ebf7b56a93b847043834a623caa056861dadfbd1dd7"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266WebServer",
+    "files": {
+     "src/ESP8266WebServer-impl.h": [
+      "\"ESP8266WebServer.h",
+      "\"FS.h",
+      "\"WiFiClient.h",
+      "\"WiFiServer.h",
+      "\"base64.h",
+      "\"detail/RequestHandlersImpl.h",
+      "<Arduino.h",
+      "<StreamDev.h",
+      "<libb64/cencode.h"
+     ],
+     "src/ESP8266WebServer.h": [
+      "\"ESP8266WebServer-impl.h",
+      "\"Parsing-impl.h",
+      "\"Uri.h",
+      "\"detail/RequestHandler.h",
+      "\"detail/mimetable.h",
+      "<ESP8266WiFi.h",
+      "<FS.h",
+      "<functional",
+      "<functional",
+      "<memory"
+     ],
+     "src/ESP8266WebServerSecure.h": [
+      "<ESP8266WebServer.h",
+      "<WiFiClientSecure.h"
+     ],
+     "src/Parsing-impl.h": [
+      "\"ESP8266WebServer.h",
+      "\"WiFiClient.h",
+      "\"WiFiServer.h",
+      "\"detail/mimetable.h",
+      "<Arduino.h"
+     ],
+     "src/Uri.h": [
+      "<Arduino.h",
+      "<vector"
+     ],
+     "src/detail/RequestHandler.h": [
+      "<ESP8266WebServer.h",
+      "<assert.h",
+      "<vector"
+     ],
+     "src/detail/RequestHandlersImpl.h": [
+      "\"RequestHandler.h",
+      "\"Uri.h",
+      "\"WString.h",
+      "\"mimetable.h",
+      "<ESP8266WebServer.h"
+     ],
+     "src/detail/mimetable.cpp": [
+      "\"WString.h",
+      "\"mimetable.h",
+      "\"pgmspace.h"
+     ],
+     "src/detail/mimetable.h": [
+      "\"WString.h"
+     ],
+     "src/uri/UriBraces.h": [
+      "\"Uri.h"
+     ],
+     "src/uri/UriGlob.h": [
+      "\"Uri.h",
+      "<fnmatch.h"
+     ],
+     "src/uri/UriRegex.h": [
+      "\"Uri.h",
+      "<assert.h",
+      "<regex.h"
+     ]
+    },
+    "sources": [
+     "src/detail/mimetable.cpp"
+    ],
+    "order": 200010
+   }
+  },
+  {
+   "name": "ESP8266HTTPUpdateServer",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266HTTPUpdateServer/src"
+   ],
+   "headers": [
+    "ESP8266HTTPUpdateServer-impl.h",
+    "ESP8266HTTPUpdateServer.h"
+   ],
+   "deps": [
+    "ESP8266WebServer",
+    "ESP8266WiFi"
+   ],
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266HTTPUpdateServer",
+    "files": {
+     "src/ESP8266HTTPUpdateServer-impl.h": [
+      "\"ESP8266HTTPUpdateServer.h",
+      "\"StreamString.h",
+      "<Arduino.h",
+      "<ESP8266WebServer.h",
+      "<FS.h",
+      "<WiFiClient.h",
+      "<WiFiServer.h",
+      "<WiFiUdp.h",
+      "<coredecls.h",
+      "<flash_hal.h"
+     ],
+     "src/ESP8266HTTPUpdateServer.h": [
+      "\"ESP8266HTTPUpdateServer-impl.h",
+      "<ESP8266WebServer.h"
+     ]
+    },
+    "sources": [],
+    "order": 200005
+   }
+  },
+  {
+   "name": "ESP8266LLMNR",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266LLMNR"
+   ],
+   "headers": [
+    "ESP8266LLMNR.h"
+   ],
+   "deps": [
+    "ESP8266WiFi"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib940/libESP8266LLMNR.a",
+    "file": "files/3bb08212385cc187d403674aa5cef7a2.a",
+    "size": 27060,
+    "sha256": "3bb08212385cc187d403674aa5cef7a25c4319c2b4d7a0d5d51b6c1640841dad"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266LLMNR",
+    "files": {
+     "ESP8266LLMNR.cpp": [
+      "<ESP8266LLMNR.h",
+      "<WiFiUdp.h",
+      "<debug.h",
+      "<functional",
+      "<include/UdpContext.h",
+      "<lwip/igmp.h",
+      "<lwip/udp.h",
+      "<user_interface.h"
+     ],
+     "ESP8266LLMNR.h": [
+      "<ESP8266WiFi.h"
+     ]
+    },
+    "sources": [
+     "ESP8266LLMNR.cpp"
+    ],
+    "order": 200006
+   }
+  },
+  {
+   "name": "ESP8266NetBIOS",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266NetBIOS"
+   ],
+   "headers": [
+    "ESP8266NetBIOS.h"
+   ],
+   "deps": [
+    "ESP8266WiFi"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib45e/libESP8266NetBIOS.a",
+    "file": "files/cca5e23681e0d22e34182e45966a9380.a",
+    "size": 9522,
+    "sha256": "cca5e23681e0d22e34182e45966a938054b3d061edfbd35430b4d02a41e4e3c6"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266NetBIOS",
+    "files": {
+     "ESP8266NetBIOS.cpp": [
+      "\"ESP8266NetBIOS.h",
+      "\"ets_sys.h",
+      "\"lwip/inet.h",
+      "\"lwip/opt.h",
+      "\"lwip/udp.h",
+      "\"osapi.h",
+      "\"user_interface.h",
+      "<functional"
+     ],
+     "ESP8266NetBIOS.h": [
+      "<ESP8266WiFi.h",
+      "<lwip/ip_addr.h"
+     ]
+    },
+    "sources": [
+     "ESP8266NetBIOS.cpp"
+    ],
+    "order": 200007
+   }
+  },
+  {
+   "name": "ESP8266SSDP",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266SSDP"
+   ],
+   "headers": [
+    "ESP8266SSDP.h"
+   ],
+   "deps": [
+    "ESP8266WiFi"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib595/libESP8266SSDP.a",
+    "file": "files/a5e2d44fa89b2d0fc09f23b29a81f0ca.a",
+    "size": 36212,
+    "sha256": "a5e2d44fa89b2d0fc09f23b29a81f0cadfdf9c0d86bafd96cb0e754ae57d74b0"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266SSDP",
+    "files": {
+     "ESP8266SSDP.cpp": [
+      "\"ESP8266SSDP.h",
+      "\"WiFiUdp.h",
+      "\"debug.h",
+      "\"ets_sys.h",
+      "\"include/UdpContext.h",
+      "\"lwip/igmp.h",
+      "\"lwip/inet.h",
+      "\"lwip/mem.h",
+      "\"lwip/opt.h",
+      "\"lwip/udp.h",
+      "\"osapi.h",
+      "\"user_interface.h",
+      "<functional"
+     ],
+     "ESP8266SSDP.h": [
+      "<Arduino.h",
+      "<ESP8266WiFi.h",
+      "<WiFiUdp.h"
+     ]
+    },
+    "sources": [
+     "ESP8266SSDP.cpp"
+    ],
+    "order": 200008
+   }
+  },
+  {
+   "name": "ESP8266SdFat",
+   "version": "2.1.1",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266SdFat/src"
+   ],
+   "headers": [
+    "DigitalIO/DigitalPin.h",
+    "DigitalIO/SoftSPI.h",
+    "DigitalIO/boards/Standard1284GpioPinMap.h",
+    "DigitalIO/boards/BobuinoGpioPinMap.h",
+    "DigitalIO/boards/Teensy2ppGpioPinMap.h",
+    "DigitalIO/boards/SleepingBeautyGpioPinMap.h",
+    "DigitalIO/boards/Teensy2GpioPinMap.h",
+    "DigitalIO/boards/UnoGpioPinMap.h",
+    "DigitalIO/boards/MegaGpioPinMap.h",
+    "DigitalIO/boards/GpioPinMap.h",
+    "DigitalIO/boards/LeonardoGpioPinMap.h",
+    "DigitalIO/boards/AvrDevelopersGpioPinMap.h",
+    "SdCard/SdioCard.h",
+    "SdCard/SdSpiCard.h",
+    "SdCard/SdioTeensy.h",
+    "SdCard/SdCardInterface.h",
+    "SdCard/SdCard.h",
+    "SdCard/SdCardInfo.h",
+    "SpiDriver/SdSpiArduinoDriver.h",
+    "SpiDriver/SdSpiSoftDriver.h",
+    "SpiDriver/SdSpiAvr.h",
+    "SpiDriver/SdSpiBaseClass.h",
+    "SpiDriver/SdSpiDriver.h",
+    "SpiDriver/SdSpiBareUnoDriver.h",
+    "SpiDriver/SdSpiLibDriver.h",
+    "FsLib/FsNew.h",
+    "FsLib/FsVolume.h",
+    "FsLib/FsFile.h",
+    "FsLib/FsLib.h",
+    "SdFatConfig.h",
+    "SdFat.h",
+    "FreeStack.h",
+    "common/FsDateTime.h",
+    "common/SysCall.h",
+    "common/DebugMacros.h",
+    "common/FsCache.h",
+    "common/FsUtf.h",
+    "common/ArduinoFiles.h",
+    "common/FmtNumber.h",
+    "common/FsStructs.h",
+    "common/CompileDateTime.h",
+    "common/upcase.h",
+    "common/FsName.h",
+    "common/BlockDevice.h",
+    "common/BlockDeviceInterface.h",
+    "common/FsApiConstants.h",
+    "iostream/ArduinoStream.h",
+    "iostream/fstream.h",
+    "iostream/ios.h",
+    "iostream/istream.h",
+    "iostream/iostream.h",
+    "iostream/ostream.h",
+    "iostream/StdioStream.h",
+    "iostream/bufstream.h",
+    "ExFatLib/ExFatFormatter.h",
+    "ExFatLib/ExFatFile.h",
+    "ExFatLib/ExFatLib.h",
+    "ExFatLib/ExFatVolume.h",
+    "ExFatLib/ExFatConfig.h",
+    "ExFatLib/ExFatPartition.h",
+    "BufferedPrint.h",
+    "RingBuf.h",
+    "sdios.h",
+    "FatLib/FatVolume.h",
+    "FatLib/FatLib.h",
+    "FatLib/FatFile.h",
+    "FatLib/FatFormatter.h",
+    "FatLib/FatPartition.h",
+    "MinimumSerial.h"
+   ],
+   "deps": [
+    "SPI"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib666/libESP8266SdFat.a",
+    "file": "files/10b47576758b80f7f1c9abbbb01a7471.a",
+    "size": 448516,
+    "sha256": "10b47576758b80f7f1c9abbbb01a74713af9dbe1ec7f49bbe8b240fba1958380"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266SdFat",
+    "files": {
+     "src/BufferedPrint.h": [
+      "\"common/FmtNumber.h"
+     ],
+     "src/DigitalIO/DigitalPin.h": [
+      "\"boards/GpioPinMap.h",
+      "<avr/io.h"
+     ],
+     "src/DigitalIO/SoftSPI.h": [
+      "\"DigitalPin.h"
+     ],
+     "src/DigitalIO/boards/AvrDevelopersGpioPinMap.h": [],
+     "src/DigitalIO/boards/BobuinoGpioPinMap.h": [],
+     "src/DigitalIO/boards/GpioPinMap.h": [
+      "\"AvrDevelopersGpioPinMap.h",
+      "\"BobuinoGpioPinMap.h",
+      "\"LeonardoGpioPinMap.h",
+      "\"MegaGpioPinMap.h",
+      "\"SleepingBeautyGpioPinMap.h",
+      "\"Standard1284GpioPinMap.h",
+      "\"Teensy2GpioPinMap.h",
+      "\"Teensy2ppGpioPinMap.h",
+      "\"UnoGpioPinMap.h"
+     ],
+     "src/DigitalIO/boards/LeonardoGpioPinMap.h": [],
+     "src/DigitalIO/boards/MegaGpioPinMap.h": [],
+     "src/DigitalIO/boards/SleepingBeautyGpioPinMap.h": [],
+     "src/DigitalIO/boards/Standard1284GpioPinMap.h": [],
+     "src/DigitalIO/boards/Teensy2GpioPinMap.h": [],
+     "src/DigitalIO/boards/Teensy2ppGpioPinMap.h": [],
+     "src/DigitalIO/boards/UnoGpioPinMap.h": [],
+     "src/ExFatLib/ExFatConfig.h": [
+      "\"SdFatConfig.h"
+     ],
+     "src/ExFatLib/ExFatDbg.cpp": [
+      "\"../common/upcase.h",
+      "\"ExFatLib.h",
+      "\"ExFatVolume.h"
+     ],
+     "src/ExFatLib/ExFatFile.cpp": [
+      "\"../common/DebugMacros.h",
+      "\"../common/FsUtf.h",
+      "\"ExFatLib.h"
+     ],
+     "src/ExFatLib/ExFatFile.h": [
+      "\"../common/ArduinoFiles.h",
+      "\"../common/FmtNumber.h",
+      "\"../common/FsApiConstants.h",
+      "\"../common/FsDateTime.h",
+      "\"../common/FsName.h",
+      "\"ExFatPartition.h",
+      "<limits.h",
+      "<string.h"
+     ],
+     "src/ExFatLib/ExFatFilePrint.cpp": [
+      "\"../common/DebugMacros.h",
+      "\"../common/FsUtf.h",
+      "\"ExFatLib.h"
+     ],
+     "src/ExFatLib/ExFatFileWrite.cpp": [
+      "\"../common/DebugMacros.h",
+      "\"ExFatLib.h"
+     ],
+     "src/ExFatLib/ExFatFormatter.cpp": [
+      "\"../common/DebugMacros.h",
+      "\"../common/upcase.h",
+      "\"ExFatLib.h"
+     ],
+     "src/ExFatLib/ExFatFormatter.h": [
+      "\"../common/BlockDevice.h"
+     ],
+     "src/ExFatLib/ExFatLib.h": [
+      "\"ExFatFormatter.h",
+      "\"ExFatVolume.h"
+     ],
+     "src/ExFatLib/ExFatName.cpp": [
+      "\"../common/DebugMacros.h",
+      "\"../common/FsUtf.h",
+      "\"../common/upcase.h",
+      "\"ExFatLib.h"
+     ],
+     "src/ExFatLib/ExFatPartition.cpp": [
+      "\"../common/DebugMacros.h",
+      "\"ExFatLib.h"
+     ],
+     "src/ExFatLib/ExFatPartition.h": [
+      "\"../common/BlockDevice.h",
+      "\"../common/FsCache.h",
+      "\"../common/FsStructs.h",
+      "\"../common/SysCall.h",
+      "\"ExFatConfig.h"
+     ],
+     "src/ExFatLib/ExFatVolume.cpp": [
+      "\"../common/DebugMacros.h",
+      "\"ExFatLib.h"
+     ],
+     "src/ExFatLib/ExFatVolume.h": [
+      "\"ExFatFile.h"
+     ],
+     "src/FatLib/FatDbg.cpp": [
+      "\"FatLib.h"
+     ],
+     "src/FatLib/FatFile.cpp": [
+      "\"../common/DebugMacros.h",
+      "\"FatLib.h"
+     ],
+     "src/FatLib/FatFile.h": [
+      "\"../common/ArduinoFiles.h",
+      "\"../common/FmtNumber.h",
+      "\"../common/FsApiConstants.h",
+      "\"../common/FsDateTime.h",
+      "\"../common/FsName.h",
+      "\"FatPartition.h",
+      "<avr/pgmspace.h",
+      "<limits.h",
+      "<stddef.h",
+      "<string.h"
+     ],
+     "src/FatLib/FatFileLFN.cpp": [
+      "\"../common/DebugMacros.h",
+      "\"../common/FsUtf.h",
+      "\"../common/upcase.h",
+      "\"FatLib.h"
+     ],
+     "src/FatLib/FatFilePrint.cpp": [
+      "\"../common/DebugMacros.h",
+      "\"FatLib.h",
+      "<math.h"
+     ],
+     "src/FatLib/FatFileSFN.cpp": [
+      "\"../common/DebugMacros.h",
+      "\"FatLib.h"
+     ],
+     "src/FatLib/FatFormatter.cpp": [
+      "\"FatLib.h"
+     ],
+     "src/FatLib/FatFormatter.h": [
+      "\"../common/BlockDevice.h",
+      "\"../common/SysCall.h"
+     ],
+     "src/FatLib/FatLib.h": [
+      "\"FatFormatter.h",
+      "\"FatVolume.h"
+     ],
+     "src/FatLib/FatName.cpp": [
+      "\"../common/DebugMacros.h",
+      "\"../common/FsUtf.h",
+      "\"FatLib.h"
+     ],
+     "src/FatLib/FatPartition.cpp": [
+      "\"../common/DebugMacros.h",
+      "\"FatLib.h",
+      "<string.h"
+     ],
+     "src/FatLib/FatPartition.h": [
+      "\"../common/BlockDevice.h",
+      "\"../common/FsCache.h",
+      "\"../common/FsStructs.h",
+      "\"../common/SysCall.h",
+      "<stddef.h"
+     ],
+     "src/FatLib/FatVolume.cpp": [
+      "\"../common/DebugMacros.h",
+      "\"FatLib.h"
+     ],
+     "src/FatLib/FatVolume.h": [
+      "\"FatFile.h"
+     ],
+     "src/FreeStack.cpp": [
+      "\"FreeStack.h"
+     ],
+     "src/FreeStack.h": [
+      "\"Arduino.h",
+      "<Arduino.h",
+      "<avr/io.h",
+      "<stdint.h"
+     ],
+     "src/FsLib/FsFile.cpp": [
+      "\"FsLib.h"
+     ],
+     "src/FsLib/FsFile.h": [
+      "\"ExFatLib/ExFatLib.h",
+      "\"FatLib/FatLib.h",
+      "\"FsNew.h"
+     ],
+     "src/FsLib/FsLib.h": [
+      "\"FsFile.h",
+      "\"FsVolume.h"
+     ],
+     "src/FsLib/FsNew.cpp": [
+      "\"FsNew.h"
+     ],
+     "src/FsLib/FsNew.h": [
+      "<stddef.h",
+      "<stdint.h"
+     ],
+     "src/FsLib/FsVolume.cpp": [
+      "\"FsLib.h"
+     ],
+     "src/FsLib/FsVolume.h": [
+      "\"../ExFatLib/ExFatLib.h",
+      "\"../FatLib/FatLib.h",
+      "\"FsNew.h"
+     ],
+     "src/MinimumSerial.cpp": [
+      "\"MinimumSerial.h",
+      "\"common/SysCall.h"
+     ],
+     "src/MinimumSerial.h": [
+      "\"common/SysCall.h"
+     ],
+     "src/RingBuf.h": [
+      "\"common/FmtNumber.h",
+      "\"common/SysCall.h"
+     ],
+     "src/SdCard/SdCard.h": [
+      "\"SdSpiCard.h",
+      "\"SdioCard.h"
+     ],
+     "src/SdCard/SdCardInfo.cpp": [
+      "\"SdCardInfo.h"
+     ],
+     "src/SdCard/SdCardInfo.h": [
+      "\"../common/SysCall.h",
+      "<stdint.h"
+     ],
+     "src/SdCard/SdCardInterface.h": [
+      "\"../common/BlockDeviceInterface.h",
+      "\"SdCardInfo.h"
+     ],
+     "src/SdCard/SdSpiCard.cpp": [
+      "\"SdSpiCard.h"
+     ],
+     "src/SdCard/SdSpiCard.h": [
+      "\"../SpiDriver/SdSpiDriver.h",
+      "\"../common/SysCall.h",
+      "\"SdCardInfo.h",
+      "\"SdCardInterface.h",
+      "<stddef.h"
+     ],
+     "src/SdCard/SdioCard.h": [
+      "\"../common/SysCall.h",
+      "\"SdCardInterface.h"
+     ],
+     "src/SdCard/SdioTeensy.cpp": [
+      "\"SdCardInfo.h",
+      "\"SdioCard.h",
+      "\"SdioTeensy.h"
+     ],
+     "src/SdCard/SdioTeensy.h": [],
+     "src/SdFat.h": [
+      "\"ExFatLib/ExFatLib.h",
+      "\"FatLib/FatLib.h",
+      "\"FsLib/FsLib.h",
+      "\"SdCard/SdCard.h",
+      "\"common/SysCall.h",
+      "\"sdios.h"
+     ],
+     "src/SdFatConfig.h": [
+      "\"Arduino.h",
+      "\"application.h",
+      "<avr/io.h",
+      "<stdint.h"
+     ],
+     "src/SpiDriver/SdSpiArduinoDriver.h": [
+      "\"SdSpiAvr.h",
+      "\"SdSpiLibDriver.h"
+     ],
+     "src/SpiDriver/SdSpiArtemis.cpp": [
+      "\"SdSpiDriver.h"
+     ],
+     "src/SpiDriver/SdSpiAvr.h": [],
+     "src/SpiDriver/SdSpiBareUnoDriver.h": [
+      "\"../common/SysCall.h",
+      "<avr/interrupt.h"
+     ],
+     "src/SpiDriver/SdSpiBaseClass.h": [],
+     "src/SpiDriver/SdSpiChipSelect.cpp": [
+      "\"SdSpiDriver.h"
+     ],
+     "src/SpiDriver/SdSpiDriver.h": [
+      "\"../common/SysCall.h",
+      "\"SPI.h",
+      "\"SdSpiArduinoDriver.h",
+      "\"SdSpiBaseClass.h",
+      "\"SdSpiSoftDriver.h"
+     ],
+     "src/SpiDriver/SdSpiDue.cpp": [
+      "\"SdSpiDriver.h"
+     ],
+     "src/SpiDriver/SdSpiESP.cpp": [
+      "\"SdSpiDriver.h"
+     ],
+     "src/SpiDriver/SdSpiLibDriver.h": [],
+     "src/SpiDriver/SdSpiParticle.cpp": [
+      "\"SdSpiDriver.h"
+     ],
+     "src/SpiDriver/SdSpiSTM32.cpp": [
+      "\"SdSpiDriver.h"
+     ],
+     "src/SpiDriver/SdSpiSTM32Core.cpp": [
+      "\"SdSpiDriver.h"
+     ],
+     "src/SpiDriver/SdSpiSoftDriver.h": [
+      "\"../DigitalIO/SoftSPI.h"
+     ],
+     "src/SpiDriver/SdSpiTeensy3.cpp": [
+      "\"SdSpiDriver.h"
+     ],
+     "src/common/ArduinoFiles.h": [
+      "\"SdFatConfig.h"
+     ],
+     "src/common/BlockDevice.h": [
+      "\"SdCard/SdCard.h"
+     ],
+     "src/common/BlockDeviceInterface.h": [
+      "\"SdFatConfig.h",
+      "<stddef.h",
+      "<stdint.h"
+     ],
+     "src/common/CompileDateTime.h": [],
+     "src/common/DebugMacros.h": [
+      "\"Arduino.h",
+      "\"SdFatConfig.h"
+     ],
+     "src/common/FmtNumber.cpp": [
+      "\"FmtNumber.h",
+      "<avr/pgmspace.h"
+     ],
+     "src/common/FmtNumber.h": [
+      "<math.h",
+      "<stddef.h",
+      "<stdint.h"
+     ],
+     "src/common/FsApiConstants.h": [
+      "\"SdFatConfig.h",
+      "<fcntl.h"
+     ],
+     "src/common/FsCache.cpp": [
+      "\"DebugMacros.h",
+      "\"FsCache.h"
+     ],
+     "src/common/FsCache.h": [
+      "\"BlockDevice.h",
+      "\"SysCall.h"
+     ],
+     "src/common/FsDateTime.cpp": [
+      "\"FmtNumber.h",
+      "\"FsDateTime.h",
+      "\"SysCall.h"
+     ],
+     "src/common/FsDateTime.h": [
+      "\"CompileDateTime.h",
+      "\"SysCall.h",
+      "<stdint.h"
+     ],
+     "src/common/FsName.cpp": [
+      "\"FsName.h",
+      "\"FsUtf.h"
+     ],
+     "src/common/FsName.h": [
+      "\"SdFatConfig.h",
+      "<stdint.h"
+     ],
+     "src/common/FsStructs.cpp": [
+      "\"FsStructs.h"
+     ],
+     "src/common/FsStructs.h": [
+      "<stddef.h",
+      "<stdint.h"
+     ],
+     "src/common/FsUtf.cpp": [
+      "\"FsUtf.h"
+     ],
+     "src/common/FsUtf.h": [
+      "<stddef.h",
+      "<stdint.h"
+     ],
+     "src/common/SysCall.h": [
+      "\"PrintBasic.h",
+      "\"SdFatConfig.h",
+      "<stddef.h",
+      "<stdint.h"
+     ],
+     "src/common/upcase.cpp": [
+      "\"upcase.h",
+      "<avr/pgmspace.h",
+      "<stddef.h"
+     ],
+     "src/common/upcase.h": [
+      "<stdint.h"
+     ],
+     "src/iostream/ArduinoStream.h": [
+      "\"SdFatConfig.h",
+      "\"bufstream.h"
+     ],
+     "src/iostream/StdioStream.cpp": [
+      "\"../common/FmtNumber.h",
+      "\"StdioStream.h"
+     ],
+     "src/iostream/StdioStream.h": [
+      "\"ios.h",
+      "<limits.h",
+      "<stdio.h"
+     ],
+     "src/iostream/StreamBaseClass.cpp": [
+      "\"fstream.h"
+     ],
+     "src/iostream/bufstream.h": [
+      "\"iostream.h",
+      "<string.h"
+     ],
+     "src/iostream/fstream.h": [
+      "\"iostream.h"
+     ],
+     "src/iostream/ios.h": [
+      "\"../FsLib/FsLib.h"
+     ],
+     "src/iostream/iostream.h": [
+      "\"istream.h",
+      "\"ostream.h"
+     ],
+     "src/iostream/istream.cpp": [
+      "\"istream.h",
+      "<ctype.h",
+      "<float.h"
+     ],
+     "src/iostream/istream.h": [
+      "\"ios.h"
+     ],
+     "src/iostream/ostream.cpp": [
+      "\"ostream.h",
+      "<string.h"
+     ],
+     "src/iostream/ostream.h": [
+      "\"ios.h"
+     ],
+     "src/sdios.h": [
+      "\"iostream/ArduinoStream.h",
+      "\"iostream/StdioStream.h",
+      "\"iostream/fstream.h"
+     ]
+    },
+    "sources": [
+     "src/ExFatLib/ExFatDbg.cpp",
+     "src/ExFatLib/ExFatFile.cpp",
+     "src/ExFatLib/ExFatFilePrint.cpp",
+     "src/ExFatLib/ExFatFileWrite.cpp",
+     "src/ExFatLib/ExFatFormatter.cpp",
+     "src/ExFatLib/ExFatName.cpp",
+     "src/ExFatLib/ExFatPartition.cpp",
+     "src/ExFatLib/ExFatVolume.cpp",
+     "src/FatLib/FatDbg.cpp",
+     "src/FatLib/FatFile.cpp",
+     "src/FatLib/FatFileLFN.cpp",
+     "src/FatLib/FatFilePrint.cpp",
+     "src/FatLib/FatFileSFN.cpp",
+     "src/FatLib/FatFormatter.cpp",
+     "src/FatLib/FatName.cpp",
+     "src/FatLib/FatPartition.cpp",
+     "src/FatLib/FatVolume.cpp",
+     "src/FreeStack.cpp",
+     "src/FsLib/FsFile.cpp",
+     "src/FsLib/FsNew.cpp",
+     "src/FsLib/FsVolume.cpp",
+     "src/MinimumSerial.cpp",
+     "src/SdCard/SdCardInfo.cpp",
+     "src/SdCard/SdSpiCard.cpp",
+     "src/SdCard/SdioTeensy.cpp",
+     "src/SpiDriver/SdSpiArtemis.cpp",
+     "src/SpiDriver/SdSpiChipSelect.cpp",
+     "src/SpiDriver/SdSpiDue.cpp",
+     "src/SpiDriver/SdSpiESP.cpp",
+     "src/SpiDriver/SdSpiParticle.cpp",
+     "src/SpiDriver/SdSpiSTM32.cpp",
+     "src/SpiDriver/SdSpiSTM32Core.cpp",
+     "src/SpiDriver/SdSpiTeensy3.cpp",
+     "src/common/FmtNumber.cpp",
+     "src/common/FsCache.cpp",
+     "src/common/FsDateTime.cpp",
+     "src/common/FsName.cpp",
+     "src/common/FsStructs.cpp",
+     "src/common/FsUtf.cpp",
+     "src/common/upcase.cpp",
+     "src/iostream/StdioStream.cpp",
+     "src/iostream/StreamBaseClass.cpp",
+     "src/iostream/istream.cpp",
+     "src/iostream/ostream.cpp"
+    ],
+    "order": 200009
+   }
+  },
+  {
+   "name": "ESP8266WiFiMesh",
+   "version": "2.2",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266WiFiMesh/src"
+   ],
+   "headers": [
+    "ResponseData.h",
+    "PeerRequestLog.h",
+    "RequestData.h",
+    "JsonTranslator.h",
+    "ESP8266WiFiMesh.h",
+    "MutexTracker.h",
+    "TcpIpNetworkInfo.h",
+    "FloodingMesh.h",
+    "UtilityFunctions.h",
+    "TimeTracker.h",
+    "TypeConversionFunctions.h",
+    "EncryptedConnectionData.h",
+    "MeshBackendBase.h",
+    "MessageData.h",
+    "EspnowDatabase.h",
+    "EspnowConnectionManager.h",
+    "TransmissionResult.h",
+    "ConditionalPrinter.h",
+    "EncryptedConnectionLog.h",
+    "EspnowNetworkInfo.h",
+    "EspnowEncryptionBroker.h",
+    "NetworkInfoBase.h",
+    "EspnowProtocolInterpreter.h",
+    "NetworkInfo.h",
+    "EspnowMeshBackend.h",
+    "MeshCryptoInterface.h",
+    "ExpiringTimeTracker.h",
+    "EspnowTransmitter.h",
+    "HeapMonitor.h",
+    "Serializer.h",
+    "TcpIpMeshBackend.h",
+    "TransmissionOutcome.h"
+   ],
+   "deps": [
+    "ESP8266WiFi"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib7eb/libESP8266WiFiMesh.a",
+    "file": "files/4e2eda1e20bf67864b74b38fd0092aa5.a",
+    "size": 1023448,
+    "sha256": "4e2eda1e20bf67864b74b38fd0092aa5070439e3ed1fac8b45eae3bf7b013600"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266WiFiMesh",
+    "files": {
+     "src/CompatibilityLayer.cpp": [
+      "\"ESP8266WiFiMesh.h",
+      "<Arduino.h",
+      "<ESP8266WiFi.h",
+      "<WiFiClient.h",
+      "<WiFiServer.h"
+     ],
+     "src/ConditionalPrinter.cpp": [
+      "\"EspnowMeshBackend.h",
+      "\"MeshBackendBase.h",
+      "\"TypeConversionFunctions.h"
+     ],
+     "src/ConditionalPrinter.h": [],
+     "src/ESP8266WiFiMesh.cpp": [
+      "\"ESP8266WiFiMesh.h",
+      "\"TypeConversionFunctions.h",
+      "<ESP8266WiFi.h",
+      "<WiFiClient.h",
+      "<WiFiServer.h",
+      "<assert.h"
+     ],
+     "src/ESP8266WiFiMesh.h": [
+      "\"NetworkInfo.h",
+      "\"TransmissionResult.h",
+      "<WiFiClient.h",
+      "<WiFiServer.h",
+      "<functional",
+      "<vector"
+     ],
+     "src/EncryptedConnectionData.cpp": [
+      "\"EncryptedConnectionData.h",
+      "\"JsonTranslator.h",
+      "\"MeshCryptoInterface.h",
+      "\"Serializer.h",
+      "\"TypeConversionFunctions.h",
+      "\"UtilityFunctions.h"
+     ],
+     "src/EncryptedConnectionData.h": [
+      "\"EspnowProtocolInterpreter.h",
+      "\"ExpiringTimeTracker.h",
+      "<WString.h",
+      "<memory"
+     ],
+     "src/EncryptedConnectionLog.cpp": [
+      "\"EncryptedConnectionLog.h"
+     ],
+     "src/EncryptedConnectionLog.h": [
+      "\"EncryptedConnectionData.h",
+      "\"EspnowProtocolInterpreter.h"
+     ],
+     "src/EspnowConnectionManager.cpp": [
+      "\"EspnowConnectionManager.h",
+      "\"EspnowTransmitter.h",
+      "\"JsonTranslator.h",
+      "\"MeshCryptoInterface.h",
+      "\"Serializer.h",
+      "<ESP8266WiFi.h",
+      "<espnow.h"
+     ],
+     "src/EspnowConnectionManager.h": [
+      "\"ConditionalPrinter.h",
+      "\"EncryptedConnectionLog.h",
+      "\"EspnowDatabase.h",
+      "\"EspnowProtocolInterpreter.h",
+      "<Arduino.h"
+     ],
+     "src/EspnowDatabase.cpp": [
+      "\"EspnowDatabase.h",
+      "\"EspnowMeshBackend.h",
+      "\"UtilityFunctions.h"
+     ],
+     "src/EspnowDatabase.h": [
+      "\"ConditionalPrinter.h",
+      "\"EspnowNetworkInfo.h",
+      "\"EspnowProtocolInterpreter.h",
+      "\"MessageData.h",
+      "\"MutexTracker.h",
+      "\"PeerRequestLog.h",
+      "\"RequestData.h",
+      "\"ResponseData.h",
+      "\"TransmissionOutcome.h",
+      "\"TypeConversionFunctions.h",
+      "<Arduino.h",
+      "<list",
+      "<map"
+     ],
+     "src/EspnowEncryptionBroker.cpp": [
+      "\"EspnowEncryptionBroker.h",
+      "\"EspnowMeshBackend.h",
+      "\"JsonTranslator.h",
+      "\"MeshCryptoInterface.h",
+      "\"Serializer.h",
+      "\"UtilityFunctions.h",
+      "<ESP8266WiFi.h",
+      "<espnow.h"
+     ],
+     "src/EspnowEncryptionBroker.h": [
+      "\"ConditionalPrinter.h",
+      "\"EspnowConnectionManager.h",
+      "\"EspnowDatabase.h",
+      "\"EspnowTransmitter.h",
+      "<Arduino.h"
+     ],
+     "src/EspnowMeshBackend.cpp": [
+      "\"EspnowMeshBackend.h",
+      "\"JsonTranslator.h",
+      "\"MeshCryptoInterface.h",
+      "\"MutexTracker.h",
+      "\"Serializer.h",
+      "\"TypeConversionFunctions.h",
+      "\"UtilityFunctions.h",
+      "<ESP8266WiFi.h",
+      "<espnow.h"
+     ],
+     "src/EspnowMeshBackend.h": [
+      "\"EncryptedConnectionLog.h",
+      "\"EspnowConnectionManager.h",
+      "\"EspnowDatabase.h",
+      "\"EspnowEncryptionBroker.h",
+      "\"EspnowNetworkInfo.h",
+      "\"EspnowProtocolInterpreter.h",
+      "\"EspnowTransmitter.h",
+      "\"MeshBackendBase.h",
+      "\"MessageData.h",
+      "\"PeerRequestLog.h",
+      "\"RequestData.h",
+      "\"ResponseData.h",
+      "<list",
+      "<map"
+     ],
+     "src/EspnowNetworkInfo.cpp": [
+      "\"EspnowNetworkInfo.h",
+      "<assert.h"
+     ],
+     "src/EspnowNetworkInfo.h": [
+      "\"NetworkInfoBase.h"
+     ],
+     "src/EspnowProtocolInterpreter.cpp": [
+      "\"EspnowProtocolInterpreter.h",
+      "\"EspnowTransmitter.h",
+      "\"TypeConversionFunctions.h",
+      "\"UtilityFunctions.h",
+      "<algorithm"
+     ],
+     "src/EspnowProtocolInterpreter.h": [
+      "<WString.h"
+     ],
+     "src/EspnowTransmitter.cpp": [
+      "\"EspnowMeshBackend.h",
+      "\"EspnowTransmitter.h",
+      "\"JsonTranslator.h",
+      "\"MeshCryptoInterface.h",
+      "\"TypeConversionFunctions.h",
+      "\"UtilityFunctions.h",
+      "<ESP8266WiFi.h",
+      "<espnow.h"
+     ],
+     "src/EspnowTransmitter.h": [
+      "\"ConditionalPrinter.h",
+      "\"EspnowConnectionManager.h",
+      "\"EspnowDatabase.h",
+      "\"ExpiringTimeTracker.h",
+      "<Arduino.h",
+      "<Crypto.h"
+     ],
+     "src/ExpiringTimeTracker.cpp": [
+      "\"ExpiringTimeTracker.h"
+     ],
+     "src/ExpiringTimeTracker.h": [
+      "<Arduino.h",
+      "<PolledTimeout.h"
+     ],
+     "src/FloodingMesh.cpp": [
+      "\"FloodingMesh.h",
+      "\"JsonTranslator.h",
+      "\"Serializer.h",
+      "\"TypeConversionFunctions.h"
+     ],
+     "src/FloodingMesh.h": [
+      "\"EspnowMeshBackend.h",
+      "<queue",
+      "<set"
+     ],
+     "src/HeapMonitor.cpp": [
+      "\"HeapMonitor.h"
+     ],
+     "src/HeapMonitor.h": [
+      "<Arduino.h"
+     ],
+     "src/JsonTranslator.cpp": [
+      "\"EspnowProtocolInterpreter.h",
+      "\"JsonTranslator.h",
+      "\"TypeConversionFunctions.h"
+     ],
+     "src/JsonTranslator.h": [
+      "<WString.h",
+      "<initializer_list"
+     ],
+     "src/MeshBackendBase.cpp": [
+      "\"MeshBackendBase.h",
+      "\"MutexTracker.h",
+      "\"TypeConversionFunctions.h",
+      "<assert.h"
+     ],
+     "src/MeshBackendBase.h": [
+      "\"ConditionalPrinter.h",
+      "\"NetworkInfoBase.h",
+      "\"TransmissionOutcome.h",
+      "<ESP8266WiFi.h"
+     ],
+     "src/MeshCryptoInterface.cpp": [
+      "\"MeshCryptoInterface.h",
+      "<assert.h"
+     ],
+     "src/MeshCryptoInterface.h": [
+      "<Arduino.h",
+      "<Crypto.h"
+     ],
+     "src/MessageData.cpp": [
+      "\"EspnowMeshBackend.h",
+      "\"EspnowProtocolInterpreter.h",
+      "\"MessageData.h",
+      "<assert.h"
+     ],
+     "src/MessageData.h": [
+      "\"TimeTracker.h",
+      "<Arduino.h"
+     ],
+     "src/MutexTracker.cpp": [
+      "\"MutexTracker.h"
+     ],
+     "src/MutexTracker.h": [
+      "<functional",
+      "<memory"
+     ],
+     "src/NetworkInfo.cpp": [
+      "\"NetworkInfo.h"
+     ],
+     "src/NetworkInfo.h": [
+      "\"NetworkInfoBase.h",
+      "<ESP8266WiFi.h"
+     ],
+     "src/NetworkInfoBase.cpp": [
+      "\"NetworkInfoBase.h"
+     ],
+     "src/NetworkInfoBase.h": [
+      "<ESP8266WiFi.h"
+     ],
+     "src/PeerRequestLog.cpp": [
+      "\"EspnowMeshBackend.h",
+      "\"PeerRequestLog.h"
+     ],
+     "src/PeerRequestLog.h": [
+      "\"EncryptedConnectionData.h",
+      "\"EspnowProtocolInterpreter.h"
+     ],
+     "src/RequestData.cpp": [
+      "\"EspnowMeshBackend.h",
+      "\"RequestData.h"
+     ],
+     "src/RequestData.h": [
+      "\"TimeTracker.h",
+      "<Arduino.h"
+     ],
+     "src/ResponseData.cpp": [
+      "\"ResponseData.h"
+     ],
+     "src/ResponseData.h": [
+      "\"TimeTracker.h",
+      "<Arduino.h"
+     ],
+     "src/Serializer.cpp": [
+      "\"EspnowProtocolInterpreter.h",
+      "\"JsonTranslator.h",
+      "\"MeshCryptoInterface.h",
+      "\"Serializer.h",
+      "\"TypeConversionFunctions.h",
+      "<ESP8266WiFi.h"
+     ],
+     "src/Serializer.h": [
+      "<WString.h"
+     ],
+     "src/TcpIpMeshBackend.cpp": [
+      "\"ExpiringTimeTracker.h",
+      "\"MutexTracker.h",
+      "\"TcpIpMeshBackend.h",
+      "\"TypeConversionFunctions.h",
+      "<Schedule.h",
+      "<WiFiClient.h",
+      "<WiFiServer.h",
+      "<assert.h"
+     ],
+     "src/TcpIpMeshBackend.h": [
+      "\"MeshBackendBase.h",
+      "\"TcpIpNetworkInfo.h",
+      "<WiFiClient.h",
+      "<WiFiServer.h",
+      "<functional",
+      "<vector"
+     ],
+     "src/TcpIpNetworkInfo.cpp": [
+      "\"TcpIpNetworkInfo.h",
+      "<assert.h"
+     ],
+     "src/TcpIpNetworkInfo.h": [
+      "\"NetworkInfoBase.h"
+     ],
+     "src/TimeTracker.cpp": [
+      "\"TimeTracker.h",
+      "<Arduino.h"
+     ],
+     "src/TimeTracker.h": [
+      "<stdint.h"
+     ],
+     "src/TransmissionOutcome.cpp": [
+      "\"TransmissionOutcome.h"
+     ],
+     "src/TransmissionOutcome.h": [
+      "\"NetworkInfoBase.h",
+      "<ESP8266WiFi.h"
+     ],
+     "src/TransmissionResult.cpp": [
+      "\"TransmissionResult.h"
+     ],
+     "src/TransmissionResult.h": [
+      "\"NetworkInfo.h",
+      "\"TransmissionOutcome.h",
+      "<ESP8266WiFi.h"
+     ],
+     "src/TypeConversionFunctions.cpp": [
+      "\"EspnowMeshBackend.h",
+      "\"MeshBackendBase.h",
+      "\"TcpIpMeshBackend.h",
+      "\"TypeConversion.h",
+      "\"TypeConversionFunctions.h"
+     ],
+     "src/TypeConversionFunctions.h": [
+      "<Arduino.h",
+      "<assert.h"
+     ],
+     "src/UtilityFunctions.cpp": [
+      "\"UtilityFunctions.h",
+      "<Esp.h",
+      "<esp8266_peri.h"
+     ],
+     "src/UtilityFunctions.h": [
+      "<inttypes.h",
+      "<map"
+     ]
+    },
+    "sources": [
+     "src/CompatibilityLayer.cpp",
+     "src/ConditionalPrinter.cpp",
+     "src/ESP8266WiFiMesh.cpp",
+     "src/EncryptedConnectionData.cpp",
+     "src/EncryptedConnectionLog.cpp",
+     "src/EspnowConnectionManager.cpp",
+     "src/EspnowDatabase.cpp",
+     "src/EspnowEncryptionBroker.cpp",
+     "src/EspnowMeshBackend.cpp",
+     "src/EspnowNetworkInfo.cpp",
+     "src/EspnowProtocolInterpreter.cpp",
+     "src/EspnowTransmitter.cpp",
+     "src/ExpiringTimeTracker.cpp",
+     "src/FloodingMesh.cpp",
+     "src/HeapMonitor.cpp",
+     "src/JsonTranslator.cpp",
+     "src/MeshBackendBase.cpp",
+     "src/MeshCryptoInterface.cpp",
+     "src/MessageData.cpp",
+     "src/MutexTracker.cpp",
+     "src/NetworkInfo.cpp",
+     "src/NetworkInfoBase.cpp",
+     "src/PeerRequestLog.cpp",
+     "src/RequestData.cpp",
+     "src/ResponseData.cpp",
+     "src/Serializer.cpp",
+     "src/TcpIpMeshBackend.cpp",
+     "src/TcpIpNetworkInfo.cpp",
+     "src/TimeTracker.cpp",
+     "src/TransmissionOutcome.cpp",
+     "src/TransmissionResult.cpp",
+     "src/TypeConversionFunctions.cpp",
+     "src/UtilityFunctions.cpp"
+    ],
+    "order": 200012
+   }
+  },
+  {
+   "name": "ESP8266httpUpdate",
+   "version": "1.3",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266httpUpdate/src"
+   ],
+   "headers": [
+    "ESP8266httpUpdate.h"
+   ],
+   "deps": [
+    "ESP8266HTTPClient",
+    "ESP8266WiFi"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib2b2/libESP8266httpUpdate.a",
+    "file": "files/9921dd2df4f405ecfac70950bbb9daee.a",
+    "size": 57890,
+    "sha256": "9921dd2df4f405ecfac70950bbb9daee3b1409dab20dbc5c1dce18586eb9f9eb"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/ESP8266httpUpdate",
+    "files": {
+     "src/ESP8266httpUpdate.cpp": [
+      "\"ESP8266httpUpdate.h",
+      "<StreamString.h",
+      "<flash_hal.h"
+     ],
+     "src/ESP8266httpUpdate.h": [
+      "<Arduino.h",
+      "<ESP8266HTTPClient.h",
+      "<ESP8266WiFi.h",
+      "<WiFiClient.h",
+      "<WiFiUdp.h"
+     ]
+    },
+    "sources": [
+     "src/ESP8266httpUpdate.cpp"
+    ],
+    "order": 200013
+   }
+  },
+  {
+   "name": "Ethernet",
+   "version": "2.0.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/Ethernet/src"
+   ],
+   "headers": [
+    "Dhcp.h",
+    "EthernetServer.h",
+    "EthernetClient.h",
+    "EthernetUdp.h",
+    "Ethernet.h",
+    "Dns.h",
+    "utility/w5100.h"
+   ],
+   "deps": [
+    "SPI"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib5a6/libEthernet.a",
+    "file": "files/969e4edf738b1b68feab2f0ff416b315.a",
+    "size": 148714,
+    "sha256": "969e4edf738b1b68feab2f0ff416b315824edebadcf100c8fbe929f0c44557f7"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/Ethernet",
+    "files": {
+     "src/Dhcp.cpp": [
+      "\"Dhcp.h",
+      "\"Ethernet.h",
+      "\"utility/w5100.h",
+      "<Arduino.h"
+     ],
+     "src/Dhcp.h": [],
+     "src/Dns.cpp": [
+      "\"Dns.h",
+      "\"Ethernet.h",
+      "\"utility/w5100.h",
+      "<Arduino.h"
+     ],
+     "src/Dns.h": [
+      "\"Ethernet.h"
+     ],
+     "src/Ethernet.cpp": [
+      "\"Dhcp.h",
+      "\"Ethernet.h",
+      "\"utility/w5100.h",
+      "<Arduino.h"
+     ],
+     "src/Ethernet.h": [
+      "\"Client.h",
+      "\"Server.h",
+      "\"Udp.h",
+      "<Arduino.h"
+     ],
+     "src/EthernetClient.cpp": [
+      "\"Dns.h",
+      "\"Ethernet.h",
+      "\"utility/w5100.h",
+      "<Arduino.h"
+     ],
+     "src/EthernetClient.h": [
+      "\"Ethernet.h"
+     ],
+     "src/EthernetServer.cpp": [
+      "\"Ethernet.h",
+      "\"utility/w5100.h",
+      "<Arduino.h"
+     ],
+     "src/EthernetServer.h": [
+      "\"Ethernet.h"
+     ],
+     "src/EthernetUdp.cpp": [
+      "\"Dns.h",
+      "\"Ethernet.h",
+      "\"utility/w5100.h",
+      "<Arduino.h"
+     ],
+     "src/EthernetUdp.h": [
+      "\"Ethernet.h"
+     ],
+     "src/socket.cpp": [
+      "\"Ethernet.h",
+      "\"utility/w5100.h",
+      "<Arduino.h"
+     ],
+     "src/utility/w5100.cpp": [
+      "\"Ethernet.h",
+      "\"w5100.h",
+      "<Arduino.h"
+     ],
+     "src/utility/w5100.h": [
+      "<Arduino.h",
+      "<SPI.h"
+     ]
+    },
+    "sources": [
+     "src/Dhcp.cpp",
+     "src/Dns.cpp",
+     "src/Ethernet.cpp",
+     "src/EthernetClient.cpp",
+     "src/EthernetServer.cpp",
+     "src/EthernetUdp.cpp",
+     "src/socket.cpp",
+     "src/utility/w5100.cpp"
+    ],
+    "order": 200015
+   }
+  },
+  {
+   "name": "LittleFS",
+   "version": "0.1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/LittleFS/src"
+   ],
+   "headers": [
+    "LittleFS.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib8c7/libLittleFS.a",
+    "file": "files/3430f6323a8391369d16394ff9d3a417.a",
+    "size": 235446,
+    "sha256": "3430f6323a8391369d16394ff9d3a4173a9359443ef592e9546bd2f9e63138bd"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/LittleFS",
+    "files": {
+     "lib/littlefs/bd/lfs_filebd.c": [
+      "\"bd/lfs_filebd.h",
+      "<errno.h",
+      "<fcntl.h",
+      "<unistd.h",
+      "<windows.h"
+     ],
+     "lib/littlefs/bd/lfs_filebd.h": [
+      "\"lfs.h",
+      "\"lfs_util.h"
+     ],
+     "lib/littlefs/bd/lfs_rambd.c": [
+      "\"bd/lfs_rambd.h"
+     ],
+     "lib/littlefs/bd/lfs_rambd.h": [
+      "\"lfs.h",
+      "\"lfs_util.h"
+     ],
+     "lib/littlefs/bd/lfs_testbd.c": [
+      "\"bd/lfs_testbd.h",
+      "<stdlib.h"
+     ],
+     "lib/littlefs/bd/lfs_testbd.h": [
+      "\"bd/lfs_filebd.h",
+      "\"bd/lfs_rambd.h",
+      "\"lfs.h",
+      "\"lfs_util.h"
+     ],
+     "lib/littlefs/lfs.c": [
+      "\"lfs.h",
+      "\"lfs_util.h"
+     ],
+     "lib/littlefs/lfs.h": [
+      "\"lfs_util.h",
+      "<stdbool.h",
+      "<stdint.h"
+     ],
+     "lib/littlefs/lfs_util.c": [
+      "\"lfs_util.h"
+     ],
+     "lib/littlefs/lfs_util.h": [
+      "<assert.h",
+      "<inttypes.h",
+      "<stdbool.h",
+      "<stdint.h",
+      "<stdio.h",
+      "<stdlib.h",
+      "<string.h"
+     ],
+     "src/LittleFS.cpp": [
+      "\"LittleFS.h",
+      "\"c_types.h",
+      "\"debug.h",
+      "\"flash_hal.h",
+      "\"spi_flash.h",
+      "<Arduino.h",
+      "<algorithm",
+      "<stdlib.h"
+     ],
+     "src/LittleFS.h": [
+      "\"../lib/littlefs/lfs.h",
+      "<FS.h",
+      "<FSImpl.h",
+      "<debug.h",
+      "<flash_hal.h",
+      "<flash_utils.h",
+      "<limits"
+     ],
+     "src/lfs.c": [
+      "\"../lib/littlefs/lfs.c"
+     ],
+     "src/lfs_util.c": [
+      "\"../lib/littlefs/lfs_util.c"
+     ]
+    },
+    "sources": [
+     "src/LittleFS.cpp",
+     "src/lfs.c",
+     "src/lfs_util.c"
+    ],
+    "order": 200020
+   }
+  },
+  {
+   "name": "FSTools",
+   "version": "",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/FSTools"
+   ],
+   "headers": [
+    "FSTools.h"
+   ],
+   "deps": [
+    "LittleFS"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib9e0/libFSTools.a",
+    "file": "files/a7fbd52e2c8f429ce988a2df3395c4d7.a",
+    "size": 41494,
+    "sha256": "a7fbd52e2c8f429ce988a2df3395c4d782bade4f73c5e14c1193c4ff240b30da"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/FSTools",
+    "files": {
+     "FSTools.cpp": [
+      "\"FSTools.h",
+      "\"LittleFS.h",
+      "<Esp.h",
+      "<spiffs_api.h"
+     ],
+     "FSTools.h": [
+      "<FS.h",
+      "<functional",
+      "<memory"
+     ]
+    },
+    "sources": [
+     "FSTools.cpp"
+    ],
+    "order": 200016
+   }
+  },
+  {
+   "name": "GDBStub",
+   "version": "0.3",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/GDBStub/src"
+   ],
+   "headers": [
+    "xtensa/corebits.h",
+    "xtensa/config/specreg.h",
+    "xtensa/config/core-isa.h",
+    "internal/gdbstub-entry.h",
+    "internal/gdbstub-cfg.h",
+    "GDBStub.h"
+   ],
+   "deps": [],
+   "objects": [
+    {
+     "path": ".pio/build/d1-mini/lib03e/GDBStub/internal/gdbstub-entry.S.o",
+     "file": "files/125836665622b1b3ed4368aec66c80b1.o",
+     "size": 2344,
+     "sha256": "125836665622b1b3ed4368aec66c80b17924cf7d0f347ca63c1d4b1beb53c4d5"
+    },
+    {
+     "path": ".pio/build/d1-mini/lib03e/GDBStub/internal/gdbstub.c.o",
+     "file": "files/47339f8395d6a74f7905fc151388f9ff.o",
+     "size": 28700,
+     "sha256": "47339f8395d6a74f7905fc151388f9ffe0467f753d27ae4777ab60ad0d0b5005"
+    }
+   ],
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/GDBStub",
+    "files": {
+     "src/GDBStub.h": [
+      "\"internal/gdbstub-cfg.h",
+      "<gdb_hooks.h",
+      "<stdbool.h",
+      "<stddef.h",
+      "<stdint.h"
+     ],
+     "src/internal/gdbstub-cfg.h": [],
+     "src/internal/gdbstub-entry.S": [
+      "\"gdbstub-cfg.h",
+      "<xtensa/config/core-isa.h",
+      "<xtensa/config/specreg.h",
+      "<xtensa/corebits.h"
+     ],
+     "src/internal/gdbstub-entry.h": [],
+     "src/internal/gdbstub.c": [
+      "\"c_types.h",
+      "\"eagle_soc.h",
+      "\"ets_sys.h",
+      "\"gdbstub-cfg.h",
+      "\"gdbstub-entry.h",
+      "\"gpio.h",
+      "\"osapi.h",
+      "\"uart_register.h",
+      "\"xtensa/corebits.h",
+      "<Arduino.h",
+      "<GDBStub.h",
+      "<stddef.h",
+      "<stdio.h",
+      "<string.h"
+     ],
+     "src/xtensa/config/core-isa.h": [],
+     "src/xtensa/config/specreg.h": [
+      "<xtensa/corebits.h"
+     ],
+     "src/xtensa/corebits.h": []
+    },
+    "sources": [
+     "src/internal/gdbstub-entry.S",
+     "src/internal/gdbstub.c"
+    ],
+    "order": 200017
+   }
+  },
+  {
+   "name": "Hash",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/Hash/src"
+   ],
+   "headers": [
+    "Hash.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/d1-mini/libab6/libHash.a",
+    "file": "files/d004468f473e2f04f0d77436395cd851.a",
+    "size": 5354,
+    "sha256": "d004468f473e2f04f0d77436395cd851eb54d2d0d6f780dc0f30be7137feb790"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/Hash",
+    "files": {
+     "src/Hash.cpp": [
+      "\"Hash.h",
+      "<Arduino.h",
+      "<bearssl/bearssl_hash.h"
+     ],
+     "src/Hash.h": []
+    },
+    "sources": [
+     "src/Hash.cpp"
+    ],
+    "order": 200018
+   }
+  },
+  {
+   "name": "I2S",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/I2S/src"
+   ],
+   "headers": [
+    "I2S.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/d1-mini/libadb/libI2S.a",
+    "file": "files/9fb610bcb1e903644940922b84bc95e4.a",
+    "size": 17446,
+    "sha256": "9fb610bcb1e903644940922b84bc95e46634da386ec1944e3360da97eab2250a"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/I2S",
+    "files": {
+     "src/I2S.cpp": [
+      "\"I2S.h",
+      "<Arduino.h"
+     ],
+     "src/I2S.h": [
+      "<Arduino.h",
+      "<core_esp8266_i2s.h"
+     ]
+    },
+    "sources": [
+     "src/I2S.cpp"
+    ],
+    "order": 200019
+   }
+  },
+  {
+   "name": "LiquidCrystal_I2C",
+   "version": "1.1.4",
+   "owner": "marcoschwartz",
+   "origin": "allowed",
+   "includeDirs": [
+    "/opt/pio-libs/all/LiquidCrystal_I2C"
+   ],
+   "headers": [
+    "LiquidCrystal_I2C.h"
+   ],
+   "deps": [
+    "Wire"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib812/libLiquidCrystal_I2C.a",
+    "file": "files/442b0167c4551d60c47252bfd99a8835.a",
+    "size": 28442,
+    "sha256": "442b0167c4551d60c47252bfd99a88354f76f0b8204d68dd5552e024f2b1f2a1"
+   },
+   "scan": {
+    "root": "/opt/pio-libs/all/LiquidCrystal_I2C",
+    "files": {
+     "LiquidCrystal_I2C.cpp": [
+      "\"Arduino.h",
+      "\"LiquidCrystal_I2C.h",
+      "\"WProgram.h",
+      "\"Wire.h",
+      "<inttypes.h"
+     ],
+     "LiquidCrystal_I2C.h": [
+      "\"Print.h",
+      "<Wire.h",
+      "<inttypes.h"
+     ]
+    },
+    "sources": [
+     "LiquidCrystal_I2C.cpp"
+    ],
+    "order": 6
+   }
+  },
+  {
+   "name": "NetDump",
+   "version": "2",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/Netdump/src"
+   ],
+   "headers": [
+    "NetdumpIP.h",
+    "NetdumpPacket.h",
+    "Netdump.h",
+    "PacketType.h"
+   ],
+   "deps": [
+    "ESP8266WiFi"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/libc1d/libNetdump.a",
+    "file": "files/10273fcdab1eba0d4308d9ef7634dd32.a",
+    "size": 179154,
+    "sha256": "10273fcdab1eba0d4308d9ef7634dd32eb471144a356fda832a10388e42ad43f"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/Netdump",
+    "files": {
+     "src/Netdump.cpp": [
+      "\"Netdump.h",
+      "\"Schedule.h",
+      "<lwip/init.h"
+     ],
+     "src/Netdump.h": [
+      "\"CallBackList.h",
+      "\"NetdumpPacket.h",
+      "<ESP8266WiFi.h",
+      "<FS.h",
+      "<Print.h",
+      "<functional",
+      "<lwipopts.h"
+     ],
+     "src/NetdumpIP.cpp": [
+      "<Arduino.h",
+      "<NetdumpIP.h"
+     ],
+     "src/NetdumpIP.h": [
+      "<IPAddress.h",
+      "<StreamString.h",
+      "<lwip/init.h",
+      "<stdint.h"
+     ],
+     "src/NetdumpPacket.cpp": [
+      "\"Netdump.h",
+      "<lwip/init.h"
+     ],
+     "src/NetdumpPacket.h": [
+      "\"NetdumpIP.h",
+      "\"PacketType.h",
+      "<IPAddress.h",
+      "<StreamString.h",
+      "<lwipopts.h",
+      "<vector"
+     ],
+     "src/PacketType.cpp": [
+      "<PacketType.h"
+     ],
+     "src/PacketType.h": [
+      "\"Arduino.h"
+     ]
+    },
+    "sources": [
+     "src/Netdump.cpp",
+     "src/NetdumpIP.cpp",
+     "src/NetdumpPacket.cpp",
+     "src/PacketType.cpp"
+    ],
+    "order": 200021
+   }
+  },
+  {
+   "name": "SDFS",
+   "version": "0.1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/SDFS/src"
+   ],
+   "headers": [
+    "SDFS.h"
+   ],
+   "deps": [
+    "SPI",
+    "ESP8266SdFat"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/libba0/libSDFS.a",
+    "file": "files/59c6d767d8cce60c4499273deb26068e.a",
+    "size": 112056,
+    "sha256": "59c6d767d8cce60c4499273deb26068e1d9b265b9866b85cc23e922e2d6dc2d8"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/SDFS",
+    "files": {
+     "src/SDFS.cpp": [
+      "\"SDFS.h",
+      "<FS.h"
+     ],
+     "src/SDFS.h": [
+      "\"debug.h",
+      "<FS.h",
+      "<FSImpl.h",
+      "<SPI.h",
+      "<SdFat.h",
+      "<assert.h",
+      "<limits"
+     ]
+    },
+    "sources": [
+     "src/SDFS.cpp"
+    ],
+    "order": 200023
+   }
+  },
+  {
+   "name": "SD",
+   "version": "2.0.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/SD/src"
+   ],
+   "headers": [
+    "SD.h"
+   ],
+   "deps": [
+    "SDFS"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib7d7/libSD.a",
+    "file": "files/ab2a0967bf06cfefeb9cd3379d599423.a",
+    "size": 1304,
+    "sha256": "ab2a0967bf06cfefeb9cd3379d5994232d8c23a762d0a303afe02af9fa2488e9"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/SD",
+    "files": {
+     "src/SD.cpp": [
+      "\"SD.h"
+     ],
+     "src/SD.h": [
+      "<Arduino.h",
+      "<FS.h",
+      "<SDFS.h"
+     ]
+    },
+    "sources": [
+     "src/SD.cpp"
+    ],
+    "order": 200022
+   }
+  },
+  {
+   "name": "SPISlave",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/SPISlave/src"
+   ],
+   "headers": [
+    "SPISlave.h",
+    "hspi_slave.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib705/libSPISlave.a",
+    "file": "files/35d12fb469dff874ef8121641e6e18f2.a",
+    "size": 23748,
+    "sha256": "35d12fb469dff874ef8121641e6e18f295845bb2b1bce8cbc07390efcedb4464"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/SPISlave",
+    "files": {
+     "src/SPISlave.cpp": [
+      "\"SPISlave.h",
+      "\"hspi_slave.h"
+     ],
+     "src/SPISlave.h": [
+      "\"Arduino.h",
+      "<functional"
+     ],
+     "src/hspi_slave.c": [
+      "\"esp8266_peri.h",
+      "\"ets_sys.h",
+      "\"hspi_slave.h"
+     ],
+     "src/hspi_slave.h": [
+      "\"Arduino.h"
+     ]
+    },
+    "sources": [
+     "src/SPISlave.cpp",
+     "src/hspi_slave.c"
+    ],
+    "order": 200025
+   }
+  },
+  {
+   "name": "Servo",
+   "version": "1.0.2",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/Servo/src"
+   ],
+   "headers": [
+    "Servo.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib14f/libServo.a",
+    "file": "files/8e9efbca064b25a11259370e395aa9e3.a",
+    "size": 7506,
+    "sha256": "8e9efbca064b25a11259370e395aa9e321833c8290b4ac7592e9f7a30eeb5452"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/Servo",
+    "files": {
+     "src/Servo.cpp": [
+      "\"core_esp8266_waveform.h",
+      "<Arduino.h",
+      "<Servo.h"
+     ],
+     "src/Servo.h": [
+      "<Arduino.h"
+     ]
+    },
+    "sources": [
+     "src/Servo.cpp"
+    ],
+    "order": 200026
+   }
+  },
+  {
+   "name": "EspSoftwareSerial",
+   "version": "8.0.1",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/SoftwareSerial/src"
+   ],
+   "headers": [
+    "circular_queue/Delegate.h",
+    "circular_queue/ghostl.h",
+    "circular_queue/MultiDelegate.h",
+    "circular_queue/circular_queue_mp.h",
+    "circular_queue/circular_queue.h",
+    "SoftwareSerial.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib67a/libSoftwareSerial.a",
+    "file": "files/aeba108f4a06da76d66a76f58f334361.a",
+    "size": 59320,
+    "sha256": "aeba108f4a06da76d66a76f58f334361cdccfb3b367a7ff977726008493cb8e0"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/SoftwareSerial",
+    "files": {
+     "src/SoftwareSerial.cpp": [
+      "\"SoftwareSerial.h",
+      "<Arduino.h"
+     ],
+     "src/SoftwareSerial.h": [
+      "\"circular_queue/circular_queue.h",
+      "<Stream.h"
+     ],
+     "src/circular_queue/Delegate.h": [
+      "\"circular_queue/ghostl.h",
+      "<c_types.h",
+      "<cstddef",
+      "<esp_attr.h",
+      "<functional"
+     ],
+     "src/circular_queue/MultiDelegate.h": [
+      "\"circular_queue/ghostl.h",
+      "<atomic",
+      "<interrupts.h",
+      "<iterator",
+      "<mutex"
+     ],
+     "src/circular_queue/circular_queue.h": [
+      "\"Delegate.h",
+      "\"ghostl.h",
+      "<Arduino.h",
+      "<algorithm",
+      "<atomic",
+      "<memory"
+     ],
+     "src/circular_queue/circular_queue_mp.h": [
+      "\"circular_queue.h",
+      "\"interrupts.h",
+      "<mutex"
+     ],
+     "src/circular_queue/ghostl.h": [
+      "<atomic"
+     ]
+    },
+    "sources": [
+     "src/SoftwareSerial.cpp"
+    ],
+    "order": 200027
+   }
+  },
+  {
+   "name": "TFT_Touch_Shield_V2",
+   "version": "2.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/TFT_Touch_Shield_V2"
+   ],
+   "headers": [
+    "TFTv2.h"
+   ],
+   "deps": [
+    "SPI"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib87d/libTFT_Touch_Shield_V2.a",
+    "file": "files/606ffb7d790bff2522c498c7091bece8.a",
+    "size": 28756,
+    "sha256": "606ffb7d790bff2522c498c7091bece826e31ae67e16ab832341a15120b076df"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/TFT_Touch_Shield_V2",
+    "files": {
+     "TFTv2.cpp": [
+      "<SPI.h",
+      "<TFTv2.h"
+     ],
+     "TFTv2.h": [
+      "<Arduino.h",
+      "<SPI.h",
+      "<WProgram.h",
+      "<pgmspace.h"
+     ],
+     "font.c": [
+      "<pgmspace.h"
+     ]
+    },
+    "sources": [
+     "TFTv2.cpp",
+     "font.c"
+    ],
+    "order": 200028
+   }
+  },
+  {
+   "name": "Ticker",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/Ticker/src"
+   ],
+   "headers": [
+    "Ticker.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib17b/libTicker.a",
+    "file": "files/2d6228f355dced6fa002a162c1049980.a",
+    "size": 39600,
+    "sha256": "2d6228f355dced6fa002a162c1049980f48848d93371a19e92a83a7596a7c04a"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/Ticker",
+    "files": {
+     "src/Ticker.cpp": [
+      "\"Ticker.h",
+      "\"c_types.h",
+      "\"eagle_soc.h",
+      "\"osapi.h",
+      "<Arduino.h"
+     ],
+     "src/Ticker.h": [
+      "<Arduino.h",
+      "<Schedule.h",
+      "<chrono",
+      "<ets_sys.h",
+      "<functional",
+      "<memory",
+      "<variant"
+     ]
+    },
+    "sources": [
+     "src/Ticker.cpp"
+    ],
+    "order": 200029
+   }
+  },
+  {
+   "name": "ESP8266",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/esp8266/src"
+   ],
+   "headers": [
+    "dummy.h"
+   ],
+   "deps": [],
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/esp8266",
+    "files": {
+     "src/dummy.h": []
+    },
+    "sources": [],
+    "order": 200031
+   }
+  },
+  {
+   "name": "lwIP_enc28j60",
+   "version": "1",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/lwIP_enc28j60/src"
+   ],
+   "headers": [
+    "ENC28J60lwIP.h",
+    "utility/enc28j60.h"
+   ],
+   "deps": [
+    "SPI"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib8eb/liblwIP_enc28j60.a",
+    "file": "files/94409d0c022375b4cfbc0e4e889c014f.a",
+    "size": 21730,
+    "sha256": "94409d0c022375b4cfbc0e4e889c014ff667bce45bb34c313573c23fe504ea08"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/lwIP_enc28j60",
+    "files": {
+     "src/ENC28J60lwIP.h": [
+      "<LwipIntfDev.h",
+      "<utility/enc28j60.h"
+     ],
+     "src/utility/enc28j60.cpp": [
+      "\"enc28j60.h",
+      "<Arduino.h",
+      "<SPI.h",
+      "<stdarg.h",
+      "<stdint.h",
+      "<stdio.h",
+      "<string.h"
+     ],
+     "src/utility/enc28j60.h": [
+      "<SPI.h"
+     ]
+    },
+    "sources": [
+     "src/utility/enc28j60.cpp"
+    ],
+    "order": 200034
+   }
+  },
+  {
+   "name": "lwIP_w5100",
+   "version": "1",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/lwIP_w5100/src"
+   ],
+   "headers": [
+    "W5100lwIP.h",
+    "utility/w5100.h"
+   ],
+   "deps": [
+    "SPI"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib0f8/liblwIP_w5100.a",
+    "file": "files/4100bac5651bb957254176141d5a219d.a",
+    "size": 15602,
+    "sha256": "4100bac5651bb957254176141d5a219d118ea4d9f46c921b854ed056679f1224"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/lwIP_w5100",
+    "files": {
+     "src/W5100lwIP.h": [
+      "<LwipIntfDev.h",
+      "<utility/w5100.h"
+     ],
+     "src/utility/w5100.cpp": [
+      "\"w5100.h",
+      "<SPI.h"
+     ],
+     "src/utility/w5100.h": [
+      "<Arduino.h",
+      "<SPI.h",
+      "<stdint.h"
+     ]
+    },
+    "sources": [
+     "src/utility/w5100.cpp"
+    ],
+    "order": 200035
+   }
+  },
+  {
+   "name": "lwIP_w5500",
+   "version": "1",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/lwIP_w5500/src"
+   ],
+   "headers": [
+    "W5500lwIP.h",
+    "utility/w5500.h"
+   ],
+   "deps": [
+    "SPI"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/liba16/liblwIP_w5500.a",
+    "file": "files/ba96cac1bead68e67486c965862caf50.a",
+    "size": 21320,
+    "sha256": "ba96cac1bead68e67486c965862caf5044aa4b1b572b0464bde6ada7091bc873"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/lwIP_w5500",
+    "files": {
+     "src/W5500lwIP.h": [
+      "<LwipIntfDev.h",
+      "<utility/w5500.h"
+     ],
+     "src/utility/w5500.cpp": [
+      "\"w5500.h",
+      "<SPI.h"
+     ],
+     "src/utility/w5500.h": [
+      "<Arduino.h",
+      "<SPI.h",
+      "<stdint.h"
+     ]
+    },
+    "sources": [
+     "src/utility/w5500.cpp"
+    ],
+    "order": 200036
+   }
+  },
+  {
+   "name": "lwIP_Ethernet",
+   "version": "1",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/lwIP_Ethernet/src"
+   ],
+   "headers": [
+    "EthernetCompat.h",
+    "LwipEthernet.h"
+   ],
+   "deps": [
+    "ESP8266WiFi",
+    "lwIP_enc28j60",
+    "lwIP_w5100",
+    "lwIP_w5500",
+    "SPI"
+   ],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib6bb/liblwIP_Ethernet.a",
+    "file": "files/48757eaca4757751801a28d6072adf21.a",
+    "size": 2054,
+    "sha256": "48757eaca4757751801a28d6072adf21c8aea56e55c2d27701fb1c7705aa2322"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/lwIP_Ethernet",
+    "files": {
+     "src/EthernetCompat.h": [
+      "<ArduinoWiFiServer.h",
+      "<LwipEthernet.h",
+      "<WiFiClient.h",
+      "<WiFiUdp.h"
+     ],
+     "src/LwipEthernet.cpp": [
+      "<LwipEthernet.h",
+      "<SPI.h"
+     ],
+     "src/LwipEthernet.h": [
+      "<ENC28J60lwIP.h",
+      "<ESP8266WiFi.h",
+      "<W5100lwIP.h",
+      "<W5500lwIP.h",
+      "<debug.h"
+     ]
+    },
+    "sources": [
+     "src/LwipEthernet.cpp"
+    ],
+    "order": 200032
+   }
+  },
+  {
+   "name": "lwIP_PPP",
+   "version": "1",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduinoespressif8266/libraries/lwIP_PPP/src"
+   ],
+   "headers": [
+    "PPPServer.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/d1-mini/lib183/liblwIP_PPP.a",
+    "file": "files/c913e98ae51c26a8a37c9be222019bd4.a",
+    "size": 11810,
+    "sha256": "c913e98ae51c26a8a37c9be222019bd47a7c1d96454dd04af362aeb2dd9e1d04"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduinoespressif8266/libraries/lwIP_PPP",
+    "files": {
+     "src/PPPServer.cpp": [
+      "\"PPPServer.h",
+      "<Arduino.h",
+      "<IPAddress.h",
+      "<Schedule.h",
+      "<lwip/dns.h"
+     ],
+     "src/PPPServer.h": [
+      "<Arduino.h",
+      "<IPAddress.h",
+      "<lwip/netif.h",
+      "<netif/ppp/ppp.h",
+      "<netif/ppp/pppos.h"
+     ]
+    },
+    "sources": [
+     "src/PPPServer.cpp"
+    ],
+    "order": 200033
+   }
+  }
+ ],
+ "link": {
+  "ld": [
+   "--no-demangle",
+   "-o",
+   "${ELF}",
+   "-u",
+   "app_entry",
+   "-u",
+   "_printf_float",
+   "-u",
+   "_scanf_float",
+   "-u",
+   "_DebugExceptionVector",
+   "-u",
+   "_DoubleExceptionVector",
+   "-u",
+   "_KernelExceptionVector",
+   "-u",
+   "_NMIExceptionVector",
+   "-u",
+   "_UserExceptionVector",
+   "-L.pio/build/d1-mini",
+   "-L.pio/build/d1-mini/ld",
+   "-L/opt/pio/packages/framework-arduinoespressif8266/tools/sdk/lib",
+   "-L/opt/pio/packages/framework-arduinoespressif8266/tools/sdk/ld",
+   "-L/opt/pio/packages/framework-arduinoespressif8266/tools/sdk/lib/NONOSDK22x_190703",
+   "-L/opt/pio/packages/toolchain-xtensa/bin/../lib/gcc/xtensa-lx106-elf/10.3.0",
+   "-L/opt/pio/packages/toolchain-xtensa/bin/../lib/gcc",
+   "-L/opt/pio/packages/toolchain-xtensa/bin/../lib/gcc/xtensa-lx106-elf/10.3.0/../../../../xtensa-lx106-elf/lib",
+   "--no-check-sections",
+   "-static",
+   "--gc-sections",
+   "-wrap",
+   "system_restart_local",
+   "-wrap",
+   "spi_flash_read",
+   "${OBJS}",
+   "--start-group",
+   "${LIBS}",
+   ".pio/build/d1-mini/libFrameworkArduinoVariant.a",
+   ".pio/build/d1-mini/libFrameworkArduino.a",
+   "-lhal",
+   "-lphy",
+   "-lpp",
+   "-lnet80211",
+   "-llwip2-536-feat",
+   "-lwpa",
+   "-lcrypto",
+   "-lmain",
+   "-lwps",
+   "-lbearssl",
+   "-lespnow",
+   "-lsmartconfig",
+   "-lairkiss",
+   "-lwpa2",
+   "-lstdc++",
+   "-lm",
+   "-lc",
+   "-lgcc",
+   "--end-group",
+   "-T",
+   "eagle.flash.4m1m.ld"
+  ],
+  "files": [
+   {
+    "path": "/opt/pio/packages/framework-arduinoespressif8266/tools/sdk/ld/eagle.flash.4m1m.ld",
+    "file": "files/15b1dd0f3a7b475a55a7da36728a46cc.ld",
+    "size": 932,
+    "sha256": "15b1dd0f3a7b475a55a7da36728a46cc2876bdf9eb8ffeff9609c6bf1b022ecd"
+   },
+   {
+    "path": "/work/project/.pio/build/d1-mini/ld/local.eagle.app.v6.common.ld",
+    "file": "files/ab79da57ed86d6d2574cd6d524fb271f.ld",
+    "size": 9144,
+    "sha256": "ab79da57ed86d6d2574cd6d524fb271fd119c8eed546036dd314c792ed7eb306"
+   },
+   {
+    "path": "/opt/pio/packages/framework-arduinoespressif8266/tools/sdk/ld/eagle.rom.addr.v6.ld",
+    "file": "files/0ec3902b6b35e553f5bbc6daff297e11.ld",
+    "size": 14942,
+    "sha256": "0ec3902b6b35e553f5bbc6daff297e11afaa7227436200b60b438cba1dccbba7"
+   }
+  ],
+  "lazy": {
+   "index": {
+    "file": "files/8f205ed8bde757a2a9cd39c8bdc89bc9.json",
+    "size": 844491,
+    "sha256": "8f205ed8bde757a2a9cd39c8bdc89bc9f7ea9f689b4d61474bf5ac4f87729aca"
+   },
+   "base": {
+    "file": "files/63519d8f7cd89969b654f7482b0dc36d.awb",
+    "size": 2473417,
+    "sha256": "63519d8f7cd89969b654f7482b0dc36d7413f08780fb84fc2812eea0e1751880"
+   }
+  }
+ },
+ "output": {
+  "kind": "esp8266-image",
+  "image": {
+   "flashMode": "dio",
+   "flashFreq": "40",
+   "flashSize": "4M"
+  },
+  "eboot": {
+   "file": "files/814875af83e57a794c164a799fb9f08e.elf",
+   "size": 89068,
+   "sha256": "814875af83e57a794c164a799fb9f08e931e687bc0fb99989ab52ae2aa5e7e99"
+  },
+  "appAddress": 0
+ },
+ "size": {
+  "family": "esp8266",
+  "flashMax": 1044464,
+  "ramMax": 81920
+ },
+ "stats": {
+  "tool:cc1plus": {
+   "raw": 14008673,
+   "brotli": 3643324
+  },
+  "tool:cc1": {
+   "raw": 12749012,
+   "brotli": 3286860
+  },
+  "tool:as": {
+   "raw": 997960,
+   "brotli": 325805
+  },
+  "tool:ld": {
+   "raw": 1171893,
+   "brotli": 331537
+  },
+  "headers": {
+   "raw": 10432239,
+   "brotli": 1266355
+  },
+  "headerIndex": {
+   "raw": 174796,
+   "brotli": 40967
+  },
+  "rebuildIndex": {
+   "raw": 3127810,
+   "brotli": 292736
+  },
+  "libraries": {
+   "raw": 4149610,
+   "brotli": 735032
+  },
+  "linkFiles": {
+   "raw": 25018,
+   "brotli": 5519
+  },
+  "lazyIndex": {
+   "raw": 844491,
+   "brotli": 139643
+  },
+  "lazyBase": {
+   "raw": 2473417,
+   "brotli": 563815
+  },
+  "images": {
+   "raw": 89068,
+   "brotli": 15013
+  }
+ },
+ "headers": [
+  {
+   "file": "files/f2453d4a0d6b37407a5dcbf89abcac11.awb",
+   "size": 10430539,
+   "sha256": "f2453d4a0d6b37407a5dcbf89abcac119933010de97d05b5226324b3a089ed4d"
+  },
+  {
+   "file": "files/c3a49674f0bddba3a25394a69a5bc443.awb",
+   "size": 1700,
+   "sha256": "c3a49674f0bddba3a25394a69a5bc443fe0cffe29e2223dd6e83412f3a742fe5"
+  }
+ ]
+}

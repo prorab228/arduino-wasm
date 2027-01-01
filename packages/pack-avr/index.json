@@ -1,0 +1,12 @@
+{
+ "format": 1,
+ "packVersion": "2026.12.14",
+ "boards": {
+  "uno": "boards/uno.json",
+  "nano": "boards/nano.json",
+  "nano-old": "boards/nano-old.json",
+  "mega": "boards/mega.json",
+  "leonardo": "boards/leonardo.json"
+ },
+ "licenses": "licenses.json"
+}

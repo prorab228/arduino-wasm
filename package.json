@@ -1,9 +1,12 @@
 {
-    "name": "arduino-wasm",
+    "name": "@prorab228/arduino-wasm",
     "version": "0.1.0",
     "description": "Compile Arduino/ESP32 sketches in the browser: GCC/binutils as WebAssembly, prebuilt packs, PlatformIO-identical output.",
     "type": "module",
     "private": true,
+    "workspaces": [
+        "packages/*"
+    ],
     "types": "./index.ts",
     "main": "./index.ts",
     "exports": {

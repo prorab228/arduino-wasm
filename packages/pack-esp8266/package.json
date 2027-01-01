@@ -1,0 +1,22 @@
+{
+  "name": "@prorab228/arduino-wasm-pack-esp8266",
+  "version": "0.1.0",
+  "description": "Prebuilt ESP8266 pack for @prorab228/arduino-wasm (nodemcu, d1-mini)",
+  "private": false,
+  "files": [
+    "index.json",
+    "licenses.json",
+    "boards",
+    "files",
+    "README.md"
+  ],
+  "license": "SEE LICENSE IN licenses.json",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prorab228/arduino-wasm.git",
+    "directory": "packages/pack-esp8266"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

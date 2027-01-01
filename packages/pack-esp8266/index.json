@@ -1,0 +1,9 @@
+{
+ "format": 1,
+ "packVersion": "2026.12.14",
+ "boards": {
+  "nodemcu": "boards/nodemcu.json",
+  "d1-mini": "boards/d1-mini.json"
+ },
+ "licenses": "licenses.json"
+}

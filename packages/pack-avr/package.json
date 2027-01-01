@@ -1,0 +1,22 @@
+{
+  "name": "@prorab228/arduino-wasm-pack-avr",
+  "version": "0.1.0",
+  "description": "Prebuilt AVR pack for @prorab228/arduino-wasm (uno, nano, nano-old, mega, leonardo)",
+  "private": false,
+  "files": [
+    "index.json",
+    "licenses.json",
+    "boards",
+    "files",
+    "README.md"
+  ],
+  "license": "SEE LICENSE IN licenses.json",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prorab228/arduino-wasm.git",
+    "directory": "packages/pack-avr"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

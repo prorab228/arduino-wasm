@@ -1,0 +1,3 @@
+# Pack files are content-addressed: their bytes must match the manifest sha256
+# on every platform, so never convert line endings inside them.
+packages/*/files/** -text

@@ -1,0 +1,153 @@
+{
+ "note": "Source offer: the exact sources and patches of every GPL component are listed here; the build recipes are in the arduino-wasm repository (toolchains/).",
+ "components": [
+  {
+   "component": "framework-arduino-avr",
+   "version": "5.4.0",
+   "license": "LGPL-2.1-or-later",
+   "role": "Arduino core / ESP-IDF prebuilt libraries and headers"
+  },
+  {
+   "component": "toolchain-atmelavr",
+   "version": "1.70300.191015",
+   "license": "GPL-2.0-or-later",
+   "role": "target libraries (libgcc, libc/newlib, libstdc++, crt, linker scripts, headers)"
+  },
+  {
+   "component": "framework-arduinoespressif32",
+   "version": "3.3.9",
+   "license": "LGPL-2.1-or-later",
+   "role": "Arduino core / ESP-IDF prebuilt libraries and headers"
+  },
+  {
+   "component": "toolchain-xtensa-esp-elf",
+   "version": "14.2.0+20260121",
+   "license": "GPL-2.0-or-later",
+   "role": "target libraries (libgcc, libc/newlib, libstdc++, crt, linker scripts, headers)"
+  },
+  {
+   "component": "framework-arduinoespressif32-libs",
+   "version": "5.5.4+sha.735507283d",
+   "license": "LGPL-2.1-or-later",
+   "role": "Arduino core / ESP-IDF prebuilt libraries and headers"
+  },
+  {
+   "component": "toolchain-riscv32-esp",
+   "version": "14.2.0+20260121",
+   "license": "GPL-2.0-or-later",
+   "role": "target libraries (libgcc, libc/newlib, libstdc++, crt, linker scripts, headers)"
+  },
+  {
+   "component": "framework-arduinoespressif8266",
+   "version": "3.30102.0",
+   "license": "LGPL-2.1-or-later",
+   "role": "Arduino core / ESP-IDF prebuilt libraries and headers"
+  },
+  {
+   "component": "toolchain-xtensa",
+   "version": "2.100300.220621",
+   "license": "GPL-2.0-or-later",
+   "role": "target libraries (libgcc, libc/newlib, libstdc++, crt, linker scripts, headers)"
+  },
+  {
+   "component": "ESP-IDF 5.5.4 (prebuilt in framework-arduinoespressif32-libs)",
+   "license": "Apache-2.0",
+   "source": "https://github.com/espressif/esp-idf/tree/v5.5.4"
+  },
+  {
+   "component": "library Adafruit BusIO",
+   "version": "1.17.4",
+   "license": "see library (BSD/MIT)",
+   "source": "PlatformIO registry: Adafruit BusIO@1.17.4"
+  },
+  {
+   "component": "library Adafruit GFX Library",
+   "version": "1.13.0",
+   "license": "see library (BSD/MIT)",
+   "source": "PlatformIO registry: Adafruit GFX Library@1.13.0"
+  },
+  {
+   "component": "library Adafruit NeoPixel",
+   "version": "1.15.5",
+   "license": "see library (BSD/MIT)",
+   "source": "PlatformIO registry: Adafruit NeoPixel@1.15.5"
+  },
+  {
+   "component": "library Adafruit SSD1306",
+   "version": "2.5.17",
+   "license": "see library (BSD/MIT)",
+   "source": "PlatformIO registry: Adafruit SSD1306@2.5.17"
+  },
+  {
+   "component": "library Adafruit Unified Sensor",
+   "version": "1.1.15",
+   "license": "see library (BSD/MIT)",
+   "source": "PlatformIO registry: Adafruit Unified Sensor@1.1.15"
+  },
+  {
+   "component": "library DHT sensor library",
+   "version": "1.4.7",
+   "license": "see library (BSD/MIT)",
+   "source": "PlatformIO registry: DHT sensor library@1.4.7"
+  },
+  {
+   "component": "library Keyboard",
+   "version": "1.0.6",
+   "license": "see library (BSD/MIT)",
+   "source": "PlatformIO registry: Keyboard@1.0.6"
+  },
+  {
+   "component": "library LiquidCrystal_I2C",
+   "version": "1.1.4",
+   "license": "see library (BSD/MIT)",
+   "source": "PlatformIO registry: LiquidCrystal_I2C@1.1.4"
+  },
+  {
+   "component": "library Mouse",
+   "version": "1.0.1",
+   "license": "see library (BSD/MIT)",
+   "source": "PlatformIO registry: Mouse@1.0.1"
+  },
+  {
+   "component": "library ESP32Servo",
+   "version": "3.2.1",
+   "license": "see library (BSD/MIT)",
+   "source": "PlatformIO registry: ESP32Servo@3.2.1"
+  },
+  {
+   "component": "GCC 7.3.0 + Atmel/Arduino patches (avr cc1, cc1plus as WebAssembly)",
+   "license": "GPL-3.0-or-later",
+   "source": "https://ftp.gnu.org/gnu/gcc/gcc-7.3.0/gcc-7.3.0.tar.xz + https://github.com/arduino/toolchain-avr/tree/7.3.0-atmel3.6.1-arduino7; build recipe toolchains/avr/"
+  },
+  {
+   "component": "binutils 2.26 Atmel 3.6.1 (avr as, ld as WebAssembly)",
+   "license": "GPL-3.0-or-later",
+   "source": "http://downloads.arduino.cc/tools/opensource/Atmel-AVR-GNU-Toolchain/3.6.1/avr-binutils.tar.bz2 + toolchains/avr/binutils-2.26-wasm-fnptr.patch"
+  },
+  {
+   "component": "GCC 14.2.0 esp-14.2.0_20260121 (xtensa/riscv32 cc1, cc1plus as WebAssembly)",
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/espressif/gcc tag esp-14.2.0_20260121 + xtensa-overlays dd1cf19 + toolchains/esp14/patches/"
+  },
+  {
+   "component": "binutils 2.43.1 esp-2.43.1_20260121 (as, ld as WebAssembly)",
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/espressif/binutils-gdb tag esp-2.43.1_20260121 + toolchains/esp14/patches/"
+  },
+  {
+   "component": "GCC 10.3.0 + esp-quick-toolchain patches (xtensa-lx106 cc1, cc1plus as WebAssembly)",
+   "license": "GPL-3.0-or-later",
+   "source": "https://ftp.gnu.org/gnu/gcc/gcc-10.3.0/gcc-10.3.0.tar.xz + https://github.com/earlephilhower/esp-quick-toolchain/tree/e5f9fec6c7fa8399c52015eea27f0836f8cccfe9 + toolchains/esp8266/"
+  },
+  {
+   "component": "binutils 2.32 (xtensa-lx106 as, ld as WebAssembly)",
+   "license": "GPL-3.0-or-later",
+   "source": "https://github.com/gnutools/binutils-gdb/tree/a9d9a104dde6a749f40ce5c4576a0042a7d52d1f + lx106-hal e4bcc63"
+  },
+  {
+   "component": "GMP / MPFR / MPC",
+   "license": "LGPL-3.0-or-later",
+   "source": "https://ftp.gnu.org/gnu/"
+  }
+ ]
+}

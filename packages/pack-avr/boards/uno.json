@@ -1,0 +1,1498 @@
+{
+ "format": 1,
+ "packVersion": "2026.12.14",
+ "id": "uno",
+ "name": "Arduino Uno",
+ "arch": "avr",
+ "platform": "atmelavr@5.3.0",
+ "board": "uno",
+ "framework": "arduino",
+ "env": "uno",
+ "tools": {
+  "cc1plus": {
+   "js": {
+    "file": "files/500d9923e3f23dddddc4b9fdf82b6af8.js",
+    "size": 117497,
+    "sha256": "500d9923e3f23dddddc4b9fdf82b6af80bb9dc555f928effd5186d50e09657c6"
+   },
+   "wasm": {
+    "file": "files/4ad2e1ee01e766094af2ec70a3486c4a.wasm",
+    "size": 11336569,
+    "sha256": "4ad2e1ee01e766094af2ec70a3486c4a1c4b0868a1bfa8d01ea05eb4fbf9f5c3"
+   },
+   "thisProgram": "/opt/pio/packages/toolchain-atmelavr/bin/../libexec/gcc/avr/7.3.0/cc1plus"
+  },
+  "cc1": {
+   "js": {
+    "file": "files/be564a64232a9e0544e9451dd468644c.js",
+    "size": 116293,
+    "sha256": "be564a64232a9e0544e9451dd468644c863361ab7ae18f2d54a2a0e0deb5d5af"
+   },
+   "wasm": {
+    "file": "files/f5a3dca14ca59321c9cff447dd61d623.wasm",
+    "size": 10268307,
+    "sha256": "f5a3dca14ca59321c9cff447dd61d6239bae9fad668ea441a440f940f985a8ed"
+   },
+   "thisProgram": "/opt/pio/packages/toolchain-atmelavr/bin/../libexec/gcc/avr/7.3.0/cc1"
+  },
+  "as": {
+   "js": {
+    "file": "files/6e47f87342e5335ab035ce0899ed2859.js",
+    "size": 75086,
+    "sha256": "6e47f87342e5335ab035ce0899ed2859a340b15f2eb79fac8ec3d867d5feda8a"
+   },
+   "wasm": {
+    "file": "files/0f1f12c410da71c10c44a50cea26a678.wasm",
+    "size": 606787,
+    "sha256": "0f1f12c410da71c10c44a50cea26a67848dc6846e7ad24920142adb493503671"
+   },
+   "thisProgram": "/opt/pio/packages/toolchain-atmelavr/bin/../lib/gcc/avr/7.3.0/../../../../avr/bin/as"
+  },
+  "ld": {
+   "js": {
+    "file": "files/2912daab0e0ea4649de48805f2299103.js",
+    "size": 75012,
+    "sha256": "2912daab0e0ea4649de48805f22991039913a1deb9a4aa63ece54b35e4d9d025"
+   },
+   "wasm": {
+    "file": "files/c75804d978b46f73c02939810bbbc807.wasm",
+    "size": 1016626,
+    "sha256": "c75804d978b46f73c02939810bbbc807efe75126919793f6323c808d17cbc01f"
+   },
+   "thisProgram": "/opt/pio/packages/toolchain-atmelavr/avr/bin/ld"
+  }
+ },
+ "fs": {
+  "cwd": "/work/project",
+  "srcDir": "/work/project/src",
+  "buildDir": ".pio/build/uno",
+  "mkdirs": [
+   "/opt/pio/packages/toolchain-atmelavr/bin"
+  ]
+ },
+ "compile": {
+  "cpp": {
+   "cc1plus": [
+    "-quiet",
+    "-I",
+    "src",
+    "${LIBINC}",
+    "-I",
+    "/opt/pio/packages/framework-arduino-avr/cores/arduino",
+    "-I",
+    "/opt/pio/packages/framework-arduino-avr/variants/standard",
+    "-imultilib",
+    "avr5",
+    "-iprefix",
+    "/opt/pio/packages/toolchain-atmelavr/bin/../lib/gcc/avr/7.3.0/",
+    "-D__AVR_ATmega328P__",
+    "-D__AVR_DEVICE_NAME__=atmega328p",
+    "-D",
+    "PLATFORMIO=60200",
+    "-D",
+    "ARDUINO_AVR_UNO",
+    "-D",
+    "F_CPU=16000000L",
+    "-D",
+    "ARDUINO_ARCH_AVR",
+    "-D",
+    "ARDUINO=10808",
+    "${SRC}",
+    "-mn-flash=1",
+    "-mno-skip-bug",
+    "-quiet",
+    "-dumpbase",
+    "${DUMPBASE}",
+    "-mmcu=avr5",
+    "-auxbase-strip",
+    "${OBJ}",
+    "-Os",
+    "-Wall",
+    "-std=gnu++11",
+    "-fno-exceptions",
+    "-fno-threadsafe-statics",
+    "-fpermissive",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-mn-flash=1",
+    "-mno-skip-bug",
+    "-fno-rtti",
+    "-fno-enforce-eh-specs",
+    "-fno-exceptions",
+    "-o",
+    "${ASM}"
+   ],
+   "as": [
+    "-mmcu=avr5",
+    "-mno-skip-bug",
+    "-o",
+    "${OBJ}",
+    "${ASM}"
+   ],
+   "flagPos": {
+    "i": 4,
+    "d": 18,
+    "post": {
+     "1": 43,
+     "3": 33,
+     "4": 34,
+     "6": 46
+    }
+   }
+  },
+  "c": {
+   "cc1": [
+    "-quiet",
+    "-I",
+    "src",
+    "${LIBINC}",
+    "-I",
+    "/opt/pio/packages/framework-arduino-avr/cores/arduino",
+    "-I",
+    "/opt/pio/packages/framework-arduino-avr/variants/standard",
+    "-imultilib",
+    "avr5",
+    "-iprefix",
+    "/opt/pio/packages/toolchain-atmelavr/bin/../lib/gcc/avr/7.3.0/",
+    "-D__AVR_ATmega328P__",
+    "-D__AVR_DEVICE_NAME__=atmega328p",
+    "-D",
+    "PLATFORMIO=60200",
+    "-D",
+    "ARDUINO_AVR_UNO",
+    "-D",
+    "F_CPU=16000000L",
+    "-D",
+    "ARDUINO_ARCH_AVR",
+    "-D",
+    "ARDUINO=10808",
+    "${SRC}",
+    "-mn-flash=1",
+    "-mno-skip-bug",
+    "-quiet",
+    "-dumpbase",
+    "${DUMPBASE}",
+    "-mmcu=avr5",
+    "-auxbase-strip",
+    "${OBJ}",
+    "-Os",
+    "-Wall",
+    "-std=gnu11",
+    "-fno-fat-lto-objects",
+    "-ffunction-sections",
+    "-fdata-sections",
+    "-o",
+    "${ASM}"
+   ],
+   "as": [
+    "-mmcu=avr5",
+    "-mno-skip-bug",
+    "-o",
+    "${OBJ}",
+    "${ASM}"
+   ],
+   "flagPos": {
+    "i": 4,
+    "d": 18,
+    "post": {
+     "1": 31,
+     "3": 33,
+     "4": 34,
+     "6": 37
+    }
+   }
+  }
+ },
+ "compileAsm": {
+  "S": {
+   "cc1": [
+    "-E",
+    "-lang-asm",
+    "-quiet",
+    "-I",
+    "src",
+    "${LIBINC}",
+    "-I",
+    "/opt/pio/packages/framework-arduino-avr/cores/arduino",
+    "-I",
+    "/opt/pio/packages/framework-arduino-avr/variants/standard",
+    "-imultilib",
+    "avr5",
+    "-iprefix",
+    "/opt/pio/packages/toolchain-atmelavr/bin/../lib/gcc/avr/7.3.0/",
+    "-D__AVR_ATmega328P__",
+    "-D__AVR_DEVICE_NAME__=atmega328p",
+    "-D",
+    "PLATFORMIO=60200",
+    "-D",
+    "ARDUINO_AVR_UNO",
+    "-D",
+    "F_CPU=16000000L",
+    "-D",
+    "ARDUINO_ARCH_AVR",
+    "-D",
+    "ARDUINO=10808",
+    "${SRC}",
+    "-mn-flash=1",
+    "-mno-skip-bug",
+    "-mmcu=avr5",
+    "-fno-directives-only",
+    "-o",
+    "${ASM}"
+   ],
+   "as": [
+    "-mmcu=avr5",
+    "-mno-skip-bug",
+    "-o",
+    "${OBJ}",
+    "${ASM}"
+   ],
+   "flagPos": {
+    "i": 6,
+    "d": 20
+   }
+  },
+  "s": {
+   "as": [
+    "-mmcu=atmega328p",
+    "-o",
+    "${OBJ}",
+    "${SRC}"
+   ]
+  }
+ },
+ "registry": {
+  "platform": "atmelavr",
+  "framework": "arduino",
+  "libArchive": true,
+  "builtinNames": [
+   "ArduinoOTA",
+   "BLE",
+   "BluetoothSerial",
+   "Console",
+   "DNSServer",
+   "EEPROM",
+   "ESP Insights",
+   "ESP RainMaker",
+   "ESP32",
+   "ESP32 Async UDP",
+   "ESP8266",
+   "ESP8266AVRISP",
+   "ESP8266HTTPClient",
+   "ESP8266HTTPUpdateServer",
+   "ESP8266LLMNR",
+   "ESP8266NetBIOS",
+   "ESP8266SSDP",
+   "ESP8266SdFat",
+   "ESP8266WebServer",
+   "ESP8266WiFi",
+   "ESP8266WiFiMesh",
+   "ESP8266httpUpdate",
+   "ESP8266mDNS",
+   "ESP_HostedOTA",
+   "ESP_I2S",
+   "ESP_NOW",
+   "ESP_SR",
+   "ESPmDNS",
+   "EspSoftwareSerial",
+   "Ethernet",
+   "FFat",
+   "FS",
+   "FSTools",
+   "GDBStub",
+   "HID",
+   "HTTPClient",
+   "HTTPUpdate",
+   "HTTPUpdateServer",
+   "Hash",
+   "I2S",
+   "LittleFS",
+   "Matter",
+   "NetBIOS",
+   "NetDump",
+   "NetworkClientSecure",
+   "Networking",
+   "OpenThread",
+   "PPP",
+   "Preferences",
+   "SD",
+   "SDFS",
+   "SD_MMC",
+   "SPI",
+   "SPIFFS",
+   "SPISlave",
+   "Servo",
+   "SimpleBLE",
+   "SoftwareSerial",
+   "TFT_Touch_Shield_V2",
+   "Ticker",
+   "USB",
+   "Update",
+   "WebServer",
+   "WiFi",
+   "WiFiProv",
+   "Wire",
+   "Zigbee",
+   "lwIP_Ethernet",
+   "lwIP_PPP",
+   "lwIP_enc28j60",
+   "lwIP_w5100",
+   "lwIP_w5500"
+  ],
+  "libdepsDir": ".pio/libdeps/uno"
+ },
+ "headerIndex": {
+  "file": "files/985067ff472e82a8501e87f8bc12b4b3.json",
+  "size": 31890,
+  "sha256": "985067ff472e82a8501e87f8bc12b4b334852297f45f87d27e344648ce236bee"
+ },
+ "rebuild": {
+  "file": "files/87047711b72c08cc67a446b5068abfb3.json",
+  "size": 217882,
+  "sha256": "87047711b72c08cc67a446b5068abfb329d3b818a21f0751e440617a5b154a5c"
+ },
+ "sourceDateEpoch": 1795132800,
+ "libraries": [
+  {
+   "name": "Wire",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduino-avr/libraries/Wire/src"
+   ],
+   "headers": [
+    "Wire.h",
+    "utility/twi.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/uno/lib52a/libWire.a",
+    "file": "files/b3a4e9b67cce766a2ac1aa41668c5073.a",
+    "size": 23396,
+    "sha256": "b3a4e9b67cce766a2ac1aa41668c507313ecf0ab7b5779ded30c7012ec2c6d25"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduino-avr/libraries/Wire",
+    "files": {
+     "src/Wire.cpp": [
+      "\"Wire.h",
+      "\"utility/twi.h",
+      "<inttypes.h",
+      "<stdlib.h",
+      "<string.h"
+     ],
+     "src/Wire.h": [
+      "\"Stream.h",
+      "<inttypes.h"
+     ],
+     "src/utility/twi.c": [
+      "\"Arduino.h",
+      "\"pins_arduino.h",
+      "\"twi.h",
+      "<avr/interrupt.h",
+      "<avr/io.h",
+      "<compat/twi.h",
+      "<inttypes.h",
+      "<math.h",
+      "<stdlib.h",
+      "<util/delay.h"
+     ],
+     "src/utility/twi.h": [
+      "<inttypes.h"
+     ]
+    },
+    "sources": [
+     "src/Wire.cpp",
+     "src/utility/twi.c"
+    ],
+    "order": 200004
+   }
+  },
+  {
+   "name": "SPI",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduino-avr/libraries/SPI/src"
+   ],
+   "headers": [
+    "SPI.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/uno/lib57e/libSPI.a",
+    "file": "files/fcca1cf5d0565454a35294a668990907.a",
+    "size": 3300,
+    "sha256": "fcca1cf5d0565454a35294a6689909077a1add0168405c65bc13eb46791a2b4e"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduino-avr/libraries/SPI",
+    "files": {
+     "src/SPI.cpp": [
+      "\"SPI.h"
+     ],
+     "src/SPI.h": [
+      "<Arduino.h"
+     ]
+    },
+    "sources": [
+     "src/SPI.cpp"
+    ],
+    "order": 200002
+   }
+  },
+  {
+   "name": "Adafruit BusIO",
+   "version": "1.17.4",
+   "owner": "adafruit",
+   "origin": "allowed",
+   "includeDirs": [
+    "/opt/pio-libs/all/Adafruit BusIO"
+   ],
+   "headers": [
+    "Adafruit_BusIO_Register.h",
+    "Adafruit_I2CRegister.h",
+    "Adafruit_I2CDevice.h",
+    "Adafruit_SPIDevice.h",
+    "Adafruit_GenericDevice.h"
+   ],
+   "deps": [
+    "Wire",
+    "SPI"
+   ],
+   "archive": {
+    "path": ".pio/build/uno/libb8c/libAdafruit BusIO.a",
+    "file": "files/d82486dbb0140f55c5c14d2423d68fbf.a",
+    "size": 26164,
+    "sha256": "d82486dbb0140f55c5c14d2423d68fbf2fb529a08601a8ddfa73363b69203770"
+   },
+   "scan": {
+    "root": "/opt/pio-libs/all/Adafruit BusIO",
+    "files": {
+     "Adafruit_BusIO_Register.cpp": [
+      "<Adafruit_BusIO_Register.h"
+     ],
+     "Adafruit_BusIO_Register.h": [
+      "<Adafruit_GenericDevice.h",
+      "<Adafruit_I2CDevice.h",
+      "<Adafruit_SPIDevice.h",
+      "<Arduino.h"
+     ],
+     "Adafruit_GenericDevice.cpp": [
+      "\"Adafruit_GenericDevice.h"
+     ],
+     "Adafruit_GenericDevice.h": [
+      "<Arduino.h"
+     ],
+     "Adafruit_I2CDevice.cpp": [
+      "\"Adafruit_I2CDevice.h"
+     ],
+     "Adafruit_I2CDevice.h": [
+      "<Arduino.h",
+      "<Wire.h"
+     ],
+     "Adafruit_I2CRegister.h": [
+      "<Adafruit_BusIO_Register.h",
+      "<Arduino.h"
+     ],
+     "Adafruit_SPIDevice.cpp": [
+      "\"Adafruit_SPIDevice.h"
+     ],
+     "Adafruit_SPIDevice.h": [
+      "<Arduino.h",
+      "<SPI.h"
+     ]
+    },
+    "sources": [
+     "Adafruit_BusIO_Register.cpp",
+     "Adafruit_GenericDevice.cpp",
+     "Adafruit_I2CDevice.cpp",
+     "Adafruit_SPIDevice.cpp"
+    ],
+    "order": 0
+   }
+  },
+  {
+   "name": "Adafruit GFX Library",
+   "version": "1.13.0",
+   "owner": "adafruit",
+   "origin": "allowed",
+   "includeDirs": [
+    "/opt/pio-libs/all/Adafruit GFX Library"
+   ],
+   "headers": [
+    "Adafruit_SPITFT.h",
+    "gfxfont.h",
+    "Adafruit_GrayOLED.h",
+    "Fonts/FreeMonoBold9pt7b.h",
+    "Fonts/Org_01.h",
+    "Fonts/FreeSans12pt7b.h",
+    "Fonts/FreeSerifBoldItalic9pt7b.h",
+    "Fonts/FreeSans24pt7b.h",
+    "Fonts/FreeSansBoldOblique9pt7b.h",
+    "Fonts/FreeSansBold18pt7b.h",
+    "Fonts/FreeMono24pt7b.h",
+    "Fonts/FreeSansOblique9pt7b.h",
+    "Fonts/Picopixel.h",
+    "Fonts/FreeSerifBoldItalic12pt7b.h",
+    "Fonts/FreeMonoOblique24pt7b.h",
+    "Fonts/FreeSerifBold12pt7b.h",
+    "Fonts/FreeMono12pt7b.h",
+    "Fonts/FreeSerifBold18pt7b.h",
+    "Fonts/FreeMonoBoldOblique12pt7b.h",
+    "Fonts/TomThumb.h",
+    "Fonts/FreeMono18pt7b.h",
+    "Fonts/FreeSansBoldOblique24pt7b.h",
+    "Fonts/FreeSansOblique24pt7b.h",
+    "Fonts/FreeSerifBoldItalic18pt7b.h",
+    "Fonts/FreeMonoBold18pt7b.h",
+    "Fonts/FreeSerifItalic12pt7b.h",
+    "Fonts/FreeMonoBold12pt7b.h",
+    "Fonts/FreeSansBoldOblique12pt7b.h",
+    "Fonts/FreeSansBoldOblique18pt7b.h",
+    "Fonts/FreeSans18pt7b.h",
+    "Fonts/FreeMonoBoldOblique24pt7b.h",
+    "Fonts/FreeSerif24pt7b.h",
+    "Fonts/FreeSerifItalic18pt7b.h",
+    "Fonts/FreeSansBold24pt7b.h",
+    "Fonts/FreeSerifBoldItalic24pt7b.h",
+    "Fonts/FreeSerifItalic9pt7b.h",
+    "Fonts/FreeSerifBold9pt7b.h",
+    "Fonts/FreeSansBold9pt7b.h",
+    "Fonts/FreeSerifItalic24pt7b.h",
+    "Fonts/Tiny3x3a2pt7b.h",
+    "Fonts/FreeMonoBold24pt7b.h",
+    "Fonts/FreeSansOblique12pt7b.h",
+    "Fonts/FreeSans9pt7b.h",
+    "Fonts/FreeSerifBold24pt7b.h",
+    "Fonts/FreeSansBold12pt7b.h",
+    "Fonts/FreeMonoOblique9pt7b.h",
+    "Fonts/FreeMonoOblique12pt7b.h",
+    "Fonts/FreeSerif18pt7b.h",
+    "Fonts/FreeSansOblique18pt7b.h",
+    "Fonts/FreeMonoBoldOblique9pt7b.h",
+    "Fonts/FreeMono9pt7b.h",
+    "Fonts/FreeMonoOblique18pt7b.h",
+    "Fonts/FreeSerif9pt7b.h",
+    "Fonts/FreeSerif12pt7b.h",
+    "Fonts/FreeMonoBoldOblique18pt7b.h",
+    "Adafruit_SPITFT_Macros.h",
+    "Adafruit_GFX.h"
+   ],
+   "deps": [
+    "Adafruit BusIO",
+    "SPI",
+    "Wire"
+   ],
+   "archive": {
+    "path": ".pio/build/uno/libc2f/libAdafruit GFX Library.a",
+    "file": "files/443aeb362565d0a64161a0db72842040.a",
+    "size": 94650,
+    "sha256": "443aeb362565d0a64161a0db72842040e991fb2b152af6ab2cd5a55568fe3031"
+   },
+   "scan": {
+    "root": "/opt/pio-libs/all/Adafruit GFX Library",
+    "files": {
+     "Adafruit_GFX.cpp": [
+      "\"Adafruit_GFX.h",
+      "\"glcdfont.c",
+      "<avr/pgmspace.h",
+      "<pgmspace.h"
+     ],
+     "Adafruit_GFX.h": [
+      "\"Arduino.h",
+      "\"Print.h",
+      "\"WProgram.h",
+      "\"gfxfont.h",
+      "<Adafruit_I2CDevice.h",
+      "<Adafruit_SPIDevice.h"
+     ],
+     "Adafruit_GrayOLED.cpp": [
+      "\"Adafruit_GrayOLED.h",
+      "<Adafruit_GFX.h"
+     ],
+     "Adafruit_GrayOLED.h": [
+      "<Adafruit_GFX.h",
+      "<Adafruit_I2CDevice.h",
+      "<Adafruit_SPIDevice.h",
+      "<SPI.h",
+      "<Wire.h"
+     ],
+     "Adafruit_SPITFT.cpp": [
+      "\"Adafruit_SPITFT.h",
+      "\"wiring_private.h",
+      "<Adafruit_ZeroDMA.h",
+      "<malloc.h"
+     ],
+     "Adafruit_SPITFT.h": [
+      "\"Adafruit_GFX.h",
+      "<Adafruit_ZeroDMA.h",
+      "<SPI.h"
+     ],
+     "Adafruit_SPITFT_Macros.h": [],
+     "Fonts/FreeMono12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMono18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMono24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMono9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoBold12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoBold18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoBold24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoBold9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoBoldOblique12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoBoldOblique18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoBoldOblique24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoBoldOblique9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoOblique12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoOblique18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoOblique24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeMonoOblique9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSans12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSans18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSans24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSans9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansBold12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansBold18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansBold24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansBold9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansBoldOblique12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansBoldOblique18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansBoldOblique24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansBoldOblique9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansOblique12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansOblique18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansOblique24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSansOblique9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerif12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerif18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerif24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerif9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifBold12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifBold18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifBold24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifBold9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifBoldItalic12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifBoldItalic18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifBoldItalic24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifBoldItalic9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifItalic12pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifItalic18pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifItalic24pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/FreeSerifItalic9pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/Org_01.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/Picopixel.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/Tiny3x3a2pt7b.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "Fonts/TomThumb.h": [
+      "<Adafruit_GFX.h"
+     ],
+     "fontconvert/fontconvert.c": [
+      "\"../gfxfont.h",
+      "<ctype.h",
+      "<ft2build.h",
+      "<stdint.h",
+      "<stdio.h"
+     ],
+     "gfxfont.h": [],
+     "glcdfont.c": [
+      "<avr/io.h",
+      "<avr/pgmspace.h",
+      "<pgmspace.h"
+     ]
+    },
+    "sources": [
+     "Adafruit_GFX.cpp",
+     "Adafruit_GrayOLED.cpp",
+     "Adafruit_SPITFT.cpp",
+     "glcdfont.c"
+    ],
+    "order": 1
+   }
+  },
+  {
+   "name": "Adafruit NeoPixel",
+   "version": "1.15.5",
+   "owner": "adafruit",
+   "origin": "allowed",
+   "includeDirs": [
+    "/opt/pio-libs/all/Adafruit NeoPixel"
+   ],
+   "headers": [
+    "Adafruit_NeoPixel.h",
+    "rp2040_pio.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/uno/lib106/libAdafruit NeoPixel.a",
+    "file": "files/bda5f448d481de5f79d879eb927fbee3.a",
+    "size": 15096,
+    "sha256": "bda5f448d481de5f79d879eb927fbee39c2057210a5995d8aa3af6b31d38ff27"
+   },
+   "scan": {
+    "root": "/opt/pio-libs/all/Adafruit NeoPixel",
+    "files": {
+     "Adafruit_NeoPixel.cpp": [
+      "\"Adafruit_NeoPixel.h",
+      "\"mbed.h",
+      "\"nrf.h",
+      "<pinDefinitions.h",
+      "<time.h"
+     ],
+     "Adafruit_NeoPixel.h": [
+      "\"hardware/clocks.h",
+      "\"hardware/pio.h",
+      "\"rp2040_pio.h",
+      "<Adafruit_TinyUSB.h",
+      "<Arduino.h",
+      "<Arduino.h",
+      "<stdlib.h"
+     ],
+     "Adafruit_Neopixel_RP2.cpp": [
+      "\"Adafruit_NeoPixel.h"
+     ],
+     "esp.c": [
+      "\"driver/rmt.h",
+      "<Arduino.h"
+     ],
+     "esp8266.c": [
+      "<Arduino.h",
+      "<eagle_soc.h"
+     ],
+     "kendyte_k210.c": [
+      "\"sysctl.h",
+      "<Arduino.h"
+     ],
+     "psoc6.c": [
+      "\"Arduino.h",
+      "\"cy_syslib.h",
+      "\"cyhal_gpio.h",
+      "\"cyhal_system.h"
+     ],
+     "rp2040_pio.h": [
+      "\"hardware/clocks.h",
+      "\"hardware/pio.h"
+     ]
+    },
+    "sources": [
+     "Adafruit_NeoPixel.cpp",
+     "Adafruit_Neopixel_RP2.cpp",
+     "esp.c",
+     "esp8266.c",
+     "kendyte_k210.c",
+     "psoc6.c"
+    ],
+    "order": 2
+   }
+  },
+  {
+   "name": "Adafruit SSD1306",
+   "version": "2.5.17",
+   "owner": "adafruit",
+   "origin": "allowed",
+   "includeDirs": [
+    "/opt/pio-libs/all/Adafruit SSD1306"
+   ],
+   "headers": [
+    "Adafruit_SSD1306.h",
+    "splash.h"
+   ],
+   "deps": [
+    "Adafruit GFX Library",
+    "SPI",
+    "Wire"
+   ],
+   "archive": {
+    "path": ".pio/build/uno/lib7e6/libAdafruit SSD1306.a",
+    "file": "files/854cd5d424482c551a2bcb7f0489121c.a",
+    "size": 27268,
+    "sha256": "854cd5d424482c551a2bcb7f0489121c66368046d7f4d9124d2ace0e310d1489"
+   },
+   "scan": {
+    "root": "/opt/pio-libs/all/Adafruit SSD1306",
+    "files": {
+     "Adafruit_SSD1306.cpp": [
+      "\"Adafruit_SSD1306.h",
+      "\"splash.h",
+      "<Adafruit_GFX.h",
+      "<api/deprecated-avr-comp/avr/pgmspace.h",
+      "<avr/pgmspace.h",
+      "<pgmspace.h",
+      "<util/delay.h"
+     ],
+     "Adafruit_SSD1306.h": [
+      "<Adafruit_GFX.h",
+      "<SPI.h",
+      "<Wire.h"
+     ],
+     "splash.h": []
+    },
+    "sources": [
+     "Adafruit_SSD1306.cpp"
+    ],
+    "order": 3
+   }
+  },
+  {
+   "name": "Adafruit Unified Sensor",
+   "version": "1.1.15",
+   "owner": "adafruit",
+   "origin": "allowed",
+   "includeDirs": [
+    "/opt/pio-libs/all/Adafruit Unified Sensor"
+   ],
+   "headers": [
+    "Adafruit_Sensor.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/uno/lib358/libAdafruit Unified Sensor.a",
+    "file": "files/7d23b182daad6b8c4a0860eed3ea3c7e.a",
+    "size": 12884,
+    "sha256": "7d23b182daad6b8c4a0860eed3ea3c7e53c6ee0f92232d2f38f0ad44f05f7ae4"
+   },
+   "scan": {
+    "root": "/opt/pio-libs/all/Adafruit Unified Sensor",
+    "files": {
+     "Adafruit_Sensor.cpp": [
+      "\"Adafruit_Sensor.h"
+     ],
+     "Adafruit_Sensor.h": [
+      "\"Arduino.h",
+      "\"Print.h",
+      "\"WProgram.h",
+      "<stdint.h"
+     ]
+    },
+    "sources": [
+     "Adafruit_Sensor.cpp"
+    ],
+    "order": 4
+   }
+  },
+  {
+   "name": "DHT sensor library",
+   "version": "1.4.7",
+   "owner": "adafruit",
+   "origin": "allowed",
+   "includeDirs": [
+    "/opt/pio-libs/all/DHT sensor library"
+   ],
+   "headers": [
+    "DHT.h",
+    "DHT_U.h"
+   ],
+   "deps": [
+    "Adafruit Unified Sensor"
+   ],
+   "archive": {
+    "path": ".pio/build/uno/libb9c/libDHT sensor library.a",
+    "file": "files/92fee564f9bec6f84c18b1a8754701f3.a",
+    "size": 15478,
+    "sha256": "92fee564f9bec6f84c18b1a8754701f3ea1ae74c866ec2d8e24495096a657c6a"
+   },
+   "scan": {
+    "root": "/opt/pio-libs/all/DHT sensor library",
+    "files": {
+     "DHT.cpp": [
+      "\"DHT.h"
+     ],
+     "DHT.h": [
+      "\"Arduino.h"
+     ],
+     "DHT_U.cpp": [
+      "\"DHT_U.h"
+     ],
+     "DHT_U.h": [
+      "<Adafruit_Sensor.h",
+      "<DHT.h"
+     ]
+    },
+    "sources": [
+     "DHT.cpp",
+     "DHT_U.cpp"
+    ],
+    "order": 5
+   }
+  },
+  {
+   "name": "EEPROM",
+   "version": "2.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduino-avr/libraries/EEPROM/src"
+   ],
+   "headers": [
+    "EEPROM.h"
+   ],
+   "deps": [],
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduino-avr/libraries/EEPROM",
+    "files": {
+     "src/EEPROM.h": [
+      "<avr/eeprom.h",
+      "<avr/io.h",
+      "<inttypes.h"
+     ]
+    },
+    "sources": [],
+    "order": 200000
+   }
+  },
+  {
+   "name": "HID",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduino-avr/libraries/HID/src"
+   ],
+   "headers": [
+    "HID.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/uno/libcba/libHID.a",
+    "file": "files/984729bf38db5ea351788a45e42003e0.a",
+    "size": 792,
+    "sha256": "984729bf38db5ea351788a45e42003e014114fc89b0c00a14414d627cc794248"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduino-avr/libraries/HID",
+    "files": {
+     "src/HID.cpp": [
+      "\"HID.h"
+     ],
+     "src/HID.h": [
+      "\"PluggableUSB.h",
+      "<Arduino.h",
+      "<stdint.h"
+     ]
+    },
+    "sources": [
+     "src/HID.cpp"
+    ],
+    "order": 200001
+   }
+  },
+  {
+   "name": "Keyboard",
+   "version": "1.0.6",
+   "owner": "arduino-libraries",
+   "origin": "allowed",
+   "includeDirs": [
+    "/opt/pio-libs/avr/Keyboard/src"
+   ],
+   "headers": [
+    "Keyboard.h",
+    "Keyboard_pt_PT.h",
+    "Keyboard_hu_HU.h",
+    "Keyboard_es_ES.h",
+    "Keyboard_sv_SE.h",
+    "Keyboard_it_IT.h",
+    "Keyboard_da_DK.h",
+    "Keyboard_de_DE.h",
+    "Keyboard_fr_FR.h",
+    "KeyboardLayout.h"
+   ],
+   "deps": [
+    "HID"
+   ],
+   "archive": {
+    "path": ".pio/build/uno/lib457/libKeyboard.a",
+    "file": "files/eea5ac92570326324d1616d0a9146e2d.a",
+    "size": 10114,
+    "sha256": "eea5ac92570326324d1616d0a9146e2d6061a675c56802010d813732c0038c24"
+   },
+   "scan": {
+    "root": "/opt/pio-libs/avr/Keyboard",
+    "files": {
+     "src/Keyboard.cpp": [
+      "\"Keyboard.h",
+      "\"KeyboardLayout.h"
+     ],
+     "src/Keyboard.h": [
+      "\"HID.h"
+     ],
+     "src/KeyboardLayout.h": [
+      "<Arduino.h"
+     ],
+     "src/KeyboardLayout_da_DK.cpp": [
+      "\"KeyboardLayout.h"
+     ],
+     "src/KeyboardLayout_de_DE.cpp": [
+      "\"KeyboardLayout.h"
+     ],
+     "src/KeyboardLayout_en_US.cpp": [
+      "\"KeyboardLayout.h"
+     ],
+     "src/KeyboardLayout_es_ES.cpp": [
+      "\"KeyboardLayout.h"
+     ],
+     "src/KeyboardLayout_fr_FR.cpp": [
+      "\"KeyboardLayout.h"
+     ],
+     "src/KeyboardLayout_hu_HU.cpp": [
+      "\"KeyboardLayout.h"
+     ],
+     "src/KeyboardLayout_it_IT.cpp": [
+      "\"KeyboardLayout.h"
+     ],
+     "src/KeyboardLayout_pt_PT.cpp": [
+      "\"KeyboardLayout.h"
+     ],
+     "src/KeyboardLayout_sv_SE.cpp": [
+      "\"KeyboardLayout.h"
+     ],
+     "src/Keyboard_da_DK.h": [
+      "\"HID.h"
+     ],
+     "src/Keyboard_de_DE.h": [
+      "\"HID.h"
+     ],
+     "src/Keyboard_es_ES.h": [
+      "\"HID.h"
+     ],
+     "src/Keyboard_fr_FR.h": [
+      "\"HID.h"
+     ],
+     "src/Keyboard_hu_HU.h": [
+      "\"HID.h"
+     ],
+     "src/Keyboard_it_IT.h": [
+      "\"HID.h"
+     ],
+     "src/Keyboard_pt_PT.h": [
+      "\"HID.h"
+     ],
+     "src/Keyboard_sv_SE.h": [
+      "\"HID.h"
+     ]
+    },
+    "sources": [
+     "src/Keyboard.cpp",
+     "src/KeyboardLayout_da_DK.cpp",
+     "src/KeyboardLayout_de_DE.cpp",
+     "src/KeyboardLayout_en_US.cpp",
+     "src/KeyboardLayout_es_ES.cpp",
+     "src/KeyboardLayout_fr_FR.cpp",
+     "src/KeyboardLayout_hu_HU.cpp",
+     "src/KeyboardLayout_it_IT.cpp",
+     "src/KeyboardLayout_pt_PT.cpp",
+     "src/KeyboardLayout_sv_SE.cpp"
+    ],
+    "order": 100000
+   }
+  },
+  {
+   "name": "LiquidCrystal_I2C",
+   "version": "1.1.4",
+   "owner": "marcoschwartz",
+   "origin": "allowed",
+   "includeDirs": [
+    "/opt/pio-libs/all/LiquidCrystal_I2C"
+   ],
+   "headers": [
+    "LiquidCrystal_I2C.h"
+   ],
+   "deps": [
+    "Wire"
+   ],
+   "archive": {
+    "path": ".pio/build/uno/lib812/libLiquidCrystal_I2C.a",
+    "file": "files/e05770626812f431c1a099bfe34ba582.a",
+    "size": 14676,
+    "sha256": "e05770626812f431c1a099bfe34ba5822cb6f8701a4bed3cee6958a5f1668325"
+   },
+   "scan": {
+    "root": "/opt/pio-libs/all/LiquidCrystal_I2C",
+    "files": {
+     "LiquidCrystal_I2C.cpp": [
+      "\"Arduino.h",
+      "\"LiquidCrystal_I2C.h",
+      "\"WProgram.h",
+      "\"Wire.h",
+      "<inttypes.h"
+     ],
+     "LiquidCrystal_I2C.h": [
+      "\"Print.h",
+      "<Wire.h",
+      "<inttypes.h"
+     ]
+    },
+    "sources": [
+     "LiquidCrystal_I2C.cpp"
+    ],
+    "order": 6
+   }
+  },
+  {
+   "name": "Mouse",
+   "version": "1.0.1",
+   "owner": "arduino-libraries",
+   "origin": "allowed",
+   "includeDirs": [
+    "/opt/pio-libs/avr/Mouse/src"
+   ],
+   "headers": [
+    "Mouse.h"
+   ],
+   "deps": [
+    "HID"
+   ],
+   "archive": {
+    "path": ".pio/build/uno/lib045/libMouse.a",
+    "file": "files/0ad0b2f1c35da56c3392d29cc521e138.a",
+    "size": 792,
+    "sha256": "0ad0b2f1c35da56c3392d29cc521e1383c15f9235ed348715e7eb195ba5972a8"
+   },
+   "scan": {
+    "root": "/opt/pio-libs/avr/Mouse",
+    "files": {
+     "src/Mouse.cpp": [
+      "\"Mouse.h"
+     ],
+     "src/Mouse.h": [
+      "\"HID.h"
+     ]
+    },
+    "sources": [
+     "src/Mouse.cpp"
+    ],
+    "order": 100001
+   }
+  },
+  {
+   "name": "SoftwareSerial",
+   "version": "1.0",
+   "origin": "framework",
+   "includeDirs": [
+    "/opt/pio/packages/framework-arduino-avr/libraries/SoftwareSerial/src"
+   ],
+   "headers": [
+    "SoftwareSerial.h"
+   ],
+   "deps": [],
+   "archive": {
+    "path": ".pio/build/uno/lib519/libSoftwareSerial.a",
+    "file": "files/bcf8234a4dd984e873e34493b391171b.a",
+    "size": 8938,
+    "sha256": "bcf8234a4dd984e873e34493b391171b7cc68e06bbe9b459e0d0baad79d583fb"
+   },
+   "scan": {
+    "root": "/opt/pio/packages/framework-arduino-avr/libraries/SoftwareSerial",
+    "files": {
+     "src/SoftwareSerial.cpp": [
+      "<Arduino.h",
+      "<SoftwareSerial.h",
+      "<avr/interrupt.h",
+      "<avr/pgmspace.h",
+      "<util/delay_basic.h"
+     ],
+     "src/SoftwareSerial.h": [
+      "<Stream.h",
+      "<inttypes.h"
+     ]
+    },
+    "sources": [
+     "src/SoftwareSerial.cpp"
+    ],
+    "order": 200003
+   }
+  }
+ ],
+ "link": {
+  "ld": [
+   "-mavr5",
+   "-Tdata",
+   "0x800100",
+   "-o",
+   "${ELF}",
+   "/opt/pio/packages/toolchain-atmelavr/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avr5/crtatmega328p.o",
+   "-L.pio/build/uno",
+   "-L/opt/pio/packages/toolchain-atmelavr/bin/../lib/gcc/avr/7.3.0/avr5",
+   "-L/opt/pio/packages/toolchain-atmelavr/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avr5",
+   "-L/opt/pio/packages/toolchain-atmelavr/bin/../lib/gcc/avr/7.3.0",
+   "-L/opt/pio/packages/toolchain-atmelavr/bin/../lib/gcc",
+   "-L/opt/pio/packages/toolchain-atmelavr/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib",
+   "--gc-sections",
+   "${OBJS}",
+   "--start-group",
+   "${LIBS}",
+   ".pio/build/uno/libFrameworkArduinoVariant.a",
+   ".pio/build/uno/libFrameworkArduino.a",
+   "--end-group",
+   "-lgcc",
+   "-lm",
+   "--start-group",
+   "-lgcc",
+   "-lm",
+   "-lc",
+   "-latmega328p",
+   "--end-group"
+  ],
+  "files": [
+   {
+    "path": "/opt/pio/packages/toolchain-atmelavr/avr/lib/avr5/crtatmega328p.o",
+    "file": "files/7fdd5f27fb4e84e27537fac2f86466a4.o",
+    "size": 2460,
+    "sha256": "7fdd5f27fb4e84e27537fac2f86466a49ee31978252a8b374eff4e9eb4d2e06f"
+   },
+   {
+    "path": "/work/project/.pio/build/uno/libFrameworkArduinoVariant.a",
+    "file": "files/f0a17a43c74d2fe5474fa2fd29c8f147.a",
+    "size": 8,
+    "sha256": "f0a17a43c74d2fe5474fa2fd29c8f14799e777d7d75a2cc4d11c20a6e7b161c5"
+   },
+   {
+    "path": "/work/project/.pio/build/uno/libFrameworkArduino.a",
+    "file": "files/ae537104f776f9545cecd3f078c90852.a",
+    "size": 91048,
+    "sha256": "ae537104f776f9545cecd3f078c9085238b4a2b5fb5ddb7b9440d0423d06eb3d"
+   },
+   {
+    "path": "/opt/pio/packages/toolchain-atmelavr/lib/gcc/avr/7.3.0/avr5/libgcc.a",
+    "file": "files/5b003471d30aa595fe4dc5e18e8992ba.a",
+    "size": 1012862,
+    "sha256": "5b003471d30aa595fe4dc5e18e8992ba775da2271afd3cd2767277ecd8ae3b8e"
+   },
+   {
+    "path": "/opt/pio/packages/toolchain-atmelavr/avr/lib/avr5/libm.a",
+    "file": "files/67f1829b5b3dd208e2d5013db8a2fafc.a",
+    "size": 65952,
+    "sha256": "67f1829b5b3dd208e2d5013db8a2fafc034939f918eecc2e1f0e4bdd36da43f1"
+   },
+   {
+    "path": "/opt/pio/packages/toolchain-atmelavr/avr/lib/avr5/libc.a",
+    "file": "files/67129accbab285c44467aa3ce4434b90.a",
+    "size": 289010,
+    "sha256": "67129accbab285c44467aa3ce4434b90339024da4b19adeab591b37db82e5621"
+   },
+   {
+    "path": "/opt/pio/packages/toolchain-atmelavr/avr/lib/avr5/libatmega328p.a",
+    "file": "files/91db9fda59054a7a2ee5ce13664cb29d.a",
+    "size": 10632,
+    "sha256": "91db9fda59054a7a2ee5ce13664cb29df4d758ed9bd3fffdca98fd51f7db0a51"
+   },
+   {
+    "path": "/opt/pio/packages/toolchain-atmelavr/avr/lib/ldscripts/avr5.xn",
+    "file": "files/dee5ff6f3485554dce3a75f17a1968ff.x",
+    "size": 8162,
+    "sha256": "dee5ff6f3485554dce3a75f17a1968ff65e75ab9c22f0c23978338037dafea5a"
+   },
+   {
+    "path": "/opt/pio/packages/toolchain-atmelavr/avr/bin/ldscripts/avr5.xn",
+    "file": "files/dee5ff6f3485554dce3a75f17a1968ff.x",
+    "size": 8162,
+    "sha256": "dee5ff6f3485554dce3a75f17a1968ff65e75ab9c22f0c23978338037dafea5a"
+   },
+   {
+    "path": "/opt/pio/packages/toolchain-atmelavr/avr/lib/ldscripts/avr5.xbn",
+    "file": "files/27be41528a6e54fbd929dd034852aef2.x",
+    "size": 8180,
+    "sha256": "27be41528a6e54fbd929dd034852aef235bd6b565d222e6e4250c82fee5c2d93"
+   },
+   {
+    "path": "/opt/pio/packages/toolchain-atmelavr/avr/bin/ldscripts/avr5.xbn",
+    "file": "files/27be41528a6e54fbd929dd034852aef2.x",
+    "size": 8180,
+    "sha256": "27be41528a6e54fbd929dd034852aef235bd6b565d222e6e4250c82fee5c2d93"
+   },
+   {
+    "path": "/opt/pio/packages/toolchain-atmelavr/avr/lib/ldscripts/avr5.xu",
+    "file": "files/1b05bda39fa344880091ba3766a6c9f2.x",
+    "size": 6930,
+    "sha256": "1b05bda39fa344880091ba3766a6c9f2af1f6e39ed633f0577c0008356511a57"
+   },
+   {
+    "path": "/opt/pio/packages/toolchain-atmelavr/avr/bin/ldscripts/avr5.xu",
+    "file": "files/1b05bda39fa344880091ba3766a6c9f2.x",
+    "size": 6930,
+    "sha256": "1b05bda39fa344880091ba3766a6c9f2af1f6e39ed633f0577c0008356511a57"
+   },
+   {
+    "path": "/opt/pio/packages/toolchain-atmelavr/avr/lib/ldscripts/avr5.x",
+    "file": "files/df2577b98877ee308b0fed8716c3e2ef.x",
+    "size": 8162,
+    "sha256": "df2577b98877ee308b0fed8716c3e2efe110c12dc0a2d4420a0c85157eeab516"
+   },
+   {
+    "path": "/opt/pio/packages/toolchain-atmelavr/avr/bin/ldscripts/avr5.x",
+    "file": "files/df2577b98877ee308b0fed8716c3e2ef.x",
+    "size": 8162,
+    "sha256": "df2577b98877ee308b0fed8716c3e2efe110c12dc0a2d4420a0c85157eeab516"
+   },
+   {
+    "path": "/opt/pio/packages/toolchain-atmelavr/avr/lib/ldscripts/avr5.xr",
+    "file": "files/eb90733623d507858b18001fa1c9294f.x",
+    "size": 6721,
+    "sha256": "eb90733623d507858b18001fa1c9294f32d3d4ef73b72c1d1d32dc7061098b6b"
+   },
+   {
+    "path": "/opt/pio/packages/toolchain-atmelavr/avr/bin/ldscripts/avr5.xr",
+    "file": "files/eb90733623d507858b18001fa1c9294f.x",
+    "size": 6721,
+    "sha256": "eb90733623d507858b18001fa1c9294f32d3d4ef73b72c1d1d32dc7061098b6b"
+   }
+  ]
+ },
+ "output": {
+  "kind": "hex",
+  "remove": [
+   ".eeprom"
+  ]
+ },
+ "size": {
+  "family": "avr",
+  "flashMax": 32256,
+  "ramMax": 2048
+ },
+ "stats": {
+  "tool:cc1plus": {
+   "raw": 11454066,
+   "brotli": 3070858
+  },
+  "tool:cc1": {
+   "raw": 10384600,
+   "brotli": 2770784
+  },
+  "tool:as": {
+   "raw": 681873,
+   "brotli": 237454
+  },
+  "tool:ld": {
+   "raw": 1091638,
+   "brotli": 295325
+  },
+  "headers": {
+   "raw": 2238375,
+   "brotli": 305353
+  },
+  "headerIndex": {
+   "raw": 31890,
+   "brotli": 11833
+  },
+  "rebuildIndex": {
+   "raw": 217882,
+   "brotli": 31314
+  },
+  "libraries": {
+   "raw": 253548,
+   "brotli": 59402
+  },
+  "linkFiles": {
+   "raw": 1548282,
+   "brotli": 138455
+  }
+ },
+ "headers": [
+  {
+   "file": "files/f173eebf64739f2351aa4add4fbd5dde.awb",
+   "size": 2211282,
+   "sha256": "f173eebf64739f2351aa4add4fbd5dded54994de6541e2cb78eee1e489ea9750"
+  },
+  {
+   "file": "files/890a9ed703357c77881f5cb1f1bbae92.awb",
+   "size": 27093,
+   "sha256": "890a9ed703357c77881f5cb1f1bbae925e1a20291b3939177e679cc50d25811b"
+  }
+ ]
+}

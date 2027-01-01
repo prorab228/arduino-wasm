@@ -1,0 +1,22 @@
+{
+  "name": "@prorab228/arduino-wasm-pack-esp32",
+  "version": "0.1.0",
+  "description": "Prebuilt ESP32 pack for @prorab228/arduino-wasm (esp32dev, esp32-s3, esp32-c3, esp32-c6, nano-esp32)",
+  "private": false,
+  "files": [
+    "index.json",
+    "licenses.json",
+    "boards",
+    "files",
+    "README.md"
+  ],
+  "license": "SEE LICENSE IN licenses.json",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/prorab228/arduino-wasm.git",
+    "directory": "packages/pack-esp32"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
