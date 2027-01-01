@@ -26,15 +26,18 @@ Pack-пакеты собраны из upstream-релиза `pack-2026.12.14` к
 ## Релизы
 
 В релизных архивах только нужные для работы файлы, в формате, совместимом с npm;
-туда не входят тесты, сборщик pack’ов, toolchains и docs. `v0.1.0` содержит
-`prorab228-arduino-wasm-0.1.0.tgz` и полные
-`prorab228-arduino-wasm-pack-{avr,esp8266,esp32}-0.1.0.tgz`, а также `SHA256SUMS.txt`
-и `release-manifest.json`.
+туда не входят тесты, сборщик pack’ов, toolchains и docs. `v0.1.0` — полный набор:
+`prorab228-arduino-wasm-0.1.0.tgz`, `...-pack-avr-0.1.0.tgz`,
+`...-pack-esp8266-0.1.0.tgz`, а ESP32-архив разбит на части
+`...-pack-esp32-0.1.0.tgz.part-aa` и `.part-ab`. В набор также входят
+`SHA256SUMS.txt` и `release-manifest.json`.
 
 `v0.1.0-editor` — облегчённый набор для блочного редактора: pack-avr без `nano-old`,
 pack-esp32 только с `esp32dev`, `esp32-s3` и `esp32-c3`, pack-esp8266 целиком.
-Из-за лимита GitVerse в 100 МБ на файл ESP32-архив разбит на части
-`.tgz.part-aa` и `.tgz.part-ab`. Перед распаковкой склейте их:
+Во всех релизах на GitHub и GitVerse ESP32-архив разбит на две части
+`.tgz.part-aa` и `.tgz.part-ab`: так удобнее скачивать, и каждый файл укладывается
+в лимит GitVerse 100 МБ. Перед распаковкой скачайте обе части в одну папку и склейте
+их (пример для `v0.1.0-editor`; для `v0.1.0` имена без `-editor`):
 
 ```sh
 cat prorab228-arduino-wasm-pack-esp32-0.1.0-editor.tgz.part-aa \
@@ -42,8 +45,8 @@ cat prorab228-arduino-wasm-pack-esp32-0.1.0-editor.tgz.part-aa \
     > prorab228-arduino-wasm-pack-esp32-0.1.0-editor.tgz
 ```
 
-В `cmd.exe` то же самое: `copy /b part-aa + part-ab full.tgz`. Целый архив
-`v0.1.0-editor` доступен в GitHub Release.
+В `cmd.exe` то же самое: `copy /b part-aa + part-ab full.tgz`. Затем распакуйте
+полученный `prorab228-arduino-wasm-pack-esp32-0.1.0-editor.tgz` как обычный архив.
 
 Компиляция Arduino-скетчей для AVR (Uno, Nano, Nano-old, Mega 2560, Leonardo), ESP32 с Arduino-ESP32 3.x (esp32, esp32-s3, esp32-c3, esp32-c6, Arduino Nano ESP32) и ESP8266 (NodeMCU, D1 mini) полностью в браузере — GCC и binutils скомпилированы в WebAssembly, сервер сборки не нужен. Результат побайтово совпадает с нативной сборкой PlatformIO с той же конфигурацией (AVR собирается без LTO).
 
