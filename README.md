@@ -1,13 +1,13 @@
 # arduino-wasm
 
-This is a personal fork (`prorab228/arduino-wasm`) of
+Это личный форк (`prorab228/arduino-wasm`) проекта
 [hfg-protolab/arduino-wasm](https://github.com/hfg-protolab/arduino-wasm)
-at commit `563b6bb`. The runtime source stays under the MIT license (see `LICENSE`).
+на коммите `563b6bb`. Исходный код runtime остаётся под лицензией MIT (см. `LICENSE`).
 
-## Packages in this fork
+## Пакеты этого форка
 
-- `@prorab228/arduino-wasm` — this root package: TypeScript runtime, compiler driver,
-  pack loading and worker pool. No prebuilt toolchain data.
+- `@prorab228/arduino-wasm` — корневой пакет: TypeScript-runtime, драйвер компилятора,
+  загрузка pack’ов и пул worker’ов. Без предсобранных данных тулчейна.
 - `@prorab228/arduino-wasm-pack-avr` — `packages/pack-avr`: Uno, Nano, Nano-old,
   Mega 2560, Leonardo.
 - `@prorab228/arduino-wasm-pack-esp32` — `packages/pack-esp32`: ESP32 DevKit,
@@ -15,40 +15,54 @@ at commit `563b6bb`. The runtime source stays under the MIT license (see `LICENS
 - `@prorab228/arduino-wasm-pack-esp8266` — `packages/pack-esp8266`: NodeMCU,
   WeMos D1 mini.
 
-The pack packages are generated from upstream release `pack-2026.12.14` by
-`node scripts/split-pack.mjs <unpacked-pack-dir> --out packages`. Only files reachable
-from each family's board manifests are included. Every pack has its own `index.json`,
-`boards/`, `files/` and `licenses.json`; point `packBaseUrl` at that directory.
-The pack data contains prebuilt GCC/binutils and Arduino/ESP-IDF components under
-their own licenses (see each `licenses.json`) — the MIT license covers the runtime
-source, not those third-party binaries.
+Pack-пакеты собраны из upstream-релиза `pack-2026.12.14` командой
+`node scripts/split-pack.mjs <unpacked-pack-dir> --out packages`. В каждый входят только
+файлы, достижимые из манифестов его плат. У каждого pack’а свои `index.json`,
+`boards/`, `files/` и `licenses.json`; `packBaseUrl` указывает на этот каталог.
+Данные pack’ов содержат предсобранные GCC/binutils и компоненты Arduino/ESP-IDF под их
+собственными лицензиями (см. `licenses.json`). MIT относится к исходному коду runtime,
+а не к этим сторонним бинарникам.
 
-## Releases
+## Релизы
 
-Tagged releases contain npm-compatible tarballs only: the core runtime without tests,
-pack builder, toolchains or docs, and one tarball per family pack without unrelated
-families. Release `v0.1.0` contains `prorab228-arduino-wasm-0.1.0.tgz` and
-`prorab228-arduino-wasm-pack-{avr,esp8266,esp32}-0.1.0.tgz`, plus `SHA256SUMS.txt`
-and `release-manifest.json`.
+В релизных архивах только нужные для работы файлы, в формате, совместимом с npm;
+туда не входят тесты, сборщик pack’ов, toolchains и docs. `v0.1.0` содержит
+`prorab228-arduino-wasm-0.1.0.tgz` и полные
+`prorab228-arduino-wasm-pack-{avr,esp8266,esp32}-0.1.0.tgz`, а также `SHA256SUMS.txt`
+и `release-manifest.json`.
 
-Compile Arduino sketches for AVR (Uno, Nano, Mega 2560, Leonardo), ESP32 with Arduino-ESP32 3.x (esp32, esp32-s3, esp32-c3, esp32-c6, Arduino Nano ESP32) and ESP8266 (NodeMCU, D1 mini) entirely in the browser — GCC and binutils compiled to WebAssembly, no build server. The output is byte-identical to a native PlatformIO build of the same configuration (AVR built without LTO).
+`v0.1.0-editor` — облегчённый набор для блочного редактора: pack-avr без `nano-old`,
+pack-esp32 только с `esp32dev`, `esp32-s3` и `esp32-c3`, pack-esp8266 целиком.
+Из-за лимита GitVerse в 100 МБ на файл ESP32-архив разбит на части
+`.tgz.part-aa` и `.tgz.part-ab`. Перед распаковкой склейте их:
 
-Status: phase 1 (pack builder) and phase 2 (runtime) work end to end in Node/Bun and headless Chrome for all twelve boards (`uno`, `nano`, `nano-old`, `mega`, `leonardo`, `esp32dev`, `esp32-s3`, `esp32-c3`, `esp32-c6`, `nano-esp32`, `nodemcu`, `d1-mini`). ESP32 boards use pioarduino 55.03.39 (Arduino-ESP32 3.3.9, ESP-IDF 5.5.4, GCC 14.2), ESP8266 boards espressif8266@4.2.1 (Arduino ESP8266 3.1.2, GCC 10.3). The pack builder skips boards whose WebAssembly toolchain is missing from `.build/toolchains/`.
+```sh
+cat prorab228-arduino-wasm-pack-esp32-0.1.0-editor.tgz.part-aa \
+    prorab228-arduino-wasm-pack-esp32-0.1.0-editor.tgz.part-ab \
+    > prorab228-arduino-wasm-pack-esp32-0.1.0-editor.tgz
+```
 
-## How it works
+В `cmd.exe` то же самое: `copy /b part-aa + part-ab full.tgz`. Целый архив
+`v0.1.0-editor` доступен в GitHub Release.
 
-- **Toolchain:** the real GCC/binutils of the Arduino/PlatformIO toolchains (same versions), compiled to WebAssembly with Emscripten (`toolchains/`). Only `cc1`/`cc1plus`, `as` and `ld` — the driver is TypeScript; the command lines are the native driver's `-###` output, stored in the pack. The AVR `ld` also emulates the section ids GCC's LTO plugin consumes in a native link (the Mega's `.trampolines` are ordered by them; `toolchains/avr/binutils-2.26-lto-plugin-ids.patch`).
-- **Packs** (`pack/`, format in [docs/pack-format.md](docs/pack-format.md)): per board, built ahead of time from a native PlatformIO install — precompiled core and libraries (debug-stripped), the framework archives split into content-addressed members with a symbol index (ESP32), a header bundle, a precompiled `Arduino.h` (ESP32), the constant flash images. Served from any static host.
-- **Runtime** (`src/`): `.ino` → `.cpp` exactly like PlatformIO, library selection like PlatformIO's chain LDF, `cc1plus` + `as` per translation unit (in a Web Worker, cached per TU), lazy linking (only the archive members `ld` will load are fetched), `ld`, then Intel HEX, the ESP32 app image (`elf2image` port of esptool 5.3.0) or the ESP8266 image (`elf2bin.py` port) and PlatformIO's size report.
+Компиляция Arduino-скетчей для AVR (Uno, Nano, Nano-old, Mega 2560, Leonardo), ESP32 с Arduino-ESP32 3.x (esp32, esp32-s3, esp32-c3, esp32-c6, Arduino Nano ESP32) и ESP8266 (NodeMCU, D1 mini) полностью в браузере — GCC и binutils скомпилированы в WebAssembly, сервер сборки не нужен. Результат побайтово совпадает с нативной сборкой PlatformIO с той же конфигурацией (AVR собирается без LTO).
 
-## Using it
+Статус: фаза 1 (сборщик pack’ов) и фаза 2 (runtime) работают end-to-end в Node/Bun и headless Chrome для всех двенадцати плат (`uno`, `nano`, `nano-old`, `mega`, `leonardo`, `esp32dev`, `esp32-s3`, `esp32-c3`, `esp32-c6`, `nano-esp32`, `nodemcu`, `d1-mini`). Для плат ESP32 используется pioarduino 55.03.39 (Arduino-ESP32 3.3.9, ESP-IDF 5.5.4, GCC 14.2), для ESP8266 — espressif8266@4.2.1 (Arduino ESP8266 3.1.2, GCC 10.3). Сборщик pack’ов пропускает платы, для которых в `.build/toolchains/` нет WebAssembly-тулчейна.
+
+## Как это работает
+
+- **Тулчейн:** настоящие GCC/binutils из тулчейнов Arduino/PlatformIO (тех же версий), скомпилированные в WebAssembly через Emscripten (`toolchains/`). Только `cc1`/`cc1plus`, `as` и `ld`; драйвер написан на TypeScript, а командные строки взяты из вывода нативного драйвера с `-###` и хранятся в pack’е. AVR `ld` также эмулирует идентификаторы секций, которые использует LTO-плагин GCC (`.trampolines` для Mega упорядочиваются по ним; см. `toolchains/avr/binutils-2.26-lto-plugin-ids.patch`).
+- **Pack’и** (`pack/`, формат в [docs/pack-format.md](docs/pack-format.md)): заранее собраны из нативной установки PlatformIO — предсобранное ядро и библиотеки (без debug-информации), архивы framework’ов, разбитые на content-addressed элементы с индексом символов (ESP32), бандл заголовков, предсобранный `Arduino.h` (ESP32) и постоянные flash-образы. Раздаются с любого статического хоста.
+- **Runtime** (`src/`): `.ino` → `.cpp` точно как в PlatformIO, выбор библиотек как в цепочке LDF PlatformIO, `cc1plus` + `as` на каждую единицу трансляции (в Web Worker’е, с кэшем по TU), ленивая линковка (загружаются только те элементы архива, которые загрузит `ld`), `ld`, затем Intel HEX, образ приложения ESP32 (порт `elf2image` из esptool 5.3.0) или образ ESP8266 (порт `elf2bin.py`) и отчёт о размере как в PlatformIO.
+
+## Использование
 
 ```ts
 import { compileFirmware, prewarm } from "@prorab228/arduino-wasm";
 
 const packBaseUrl = "https://static.example/arduino-wasm/2026.11.18-1/";
 
-// optional, while the user is still typing: download the pack and compile the tools
+// необязательно: пока пользователь набирает код, скачать pack и скомпилировать инструменты
 await prewarm("esp32dev", { packBaseUrl });
 
 const res = await compileFirmware(
@@ -59,7 +73,8 @@ if (res.ok) flash(res.files); // [{ name: "firmware.bin", address: 0x10000, data
 else show(res.errors);        // [{ file: "Blink.ino", line: 5, column: 3, message: "…" }]
 ```
 
-In a page, run it off the main thread: bundle `src/worker.ts` (e.g. `bun build src/worker.ts --target browser`) and use
+Чтобы запускать в браузере вне главного потока, соберите `src/worker.ts` (например,
+`bun build src/worker.ts --target browser`) и используйте:
 
 ```ts
 import { createCompilerWorker } from "@prorab228/arduino-wasm/pool";
@@ -67,17 +82,31 @@ const compiler = createCompilerWorker("/worker.js");
 const res = await compiler.compile(request, { packBaseUrl, onProgress });
 ```
 
-The worker compiles the translation units of a multi-file sketch in parallel in a small pool of nested workers (`poolSize`, default `min(4, cores − 1)`).
+Worker компилирует единицы трансляции многофайлового скетча параллельно в небольшом
+пуле вложенных worker’ов (`poolSize`, по умолчанию `min(4, cores − 1)`).
 
-Options of `compileFirmware`: `fetch` (custom fetch, e.g. from disk in tests), `cacheStorage` (keep pack files in Cache Storage, default on where available), `cache` (object cache per TU, default on), `usePch` (default on), `executor` (tool runner), `keepIntermediates` (objects/ELF in the result, for tests).
+Опции `compileFirmware`: `fetch` (свой fetch, например чтение с диска в тестах),
+`cacheStorage` (хранить файлы pack’а в Cache Storage, по умолчанию включено там, где
+доступно), `cache` (кэш объектных файлов по TU, по умолчанию включён), `usePch`
+(по умолчанию включён), `executor` (запуск инструментов), `keepIntermediates`
+(объекты/ELF в результате, для тестов).
 
-Caching: pack files are content-addressed (serve `files/` with `Cache-Control: immutable`), kept in Cache Storage (offline after the first compile), tools are compiled with `WebAssembly.compileStreaming` (Chrome caches the machine code), compiled modules and unpacked headers stay in memory, and objects are cached by `sha256(pack version, board, argv, sources)`.
+Кэширование: файлы pack’а адресуются по содержимому (отдавайте `files/` с
+`Cache-Control: immutable`), хранятся в Cache Storage (после первой компиляции
+работают офлайн), инструменты компилируются через `WebAssembly.compileStreaming`
+(Chrome кэширует машинный код), скомпилированные модули и распакованные заголовки
+остаются в памяти, а объектники кэшируются по
+`sha256(pack version, board, argv, sources)`.
 
-The tool glue is evaluated with `new Function` (it must not detect Node): a page with a Content-Security-Policy needs `'unsafe-eval'` (or `'wasm-unsafe-eval'` plus a CSP-friendly loader) for the worker script.
+Склеивающий код инструментов исполняется через `new Function` (он не должен
+обнаруживать Node): странице с Content-Security-Policy нужен `'unsafe-eval'`
+(либо `'wasm-unsafe-eval'` и CSP-совместимый загрузчик) для worker-скрипта.
 
-## PlatformIO registry libraries (`lib_deps`)
+## Библиотеки из реестра PlatformIO (`lib_deps`)
 
-Put a `platformio.ini` next to the sketch files; its `lib_deps` (`[env]` plus the first `[env:*]`) name libraries of the PlatformIO registry, which are fetched, built and linked in the browser exactly like `pio run` would:
+Положите `platformio.ini` рядом с файлами скетча; его `lib_deps` (`[env]` и первый
+`[env:*]`) задают библиотеки из реестра PlatformIO, которые скачиваются, собираются и
+линкуются в браузере точно так же, как сделал бы `pio run`:
 
 ```ts
 const res = await compileFirmware(
@@ -88,25 +117,30 @@ if (res.problem) show(res.problem);            // { kind: "libNotFound" | "libVe
 if (res.missingHeaders) suggest(res.missingHeaders); // [{ header, file, line, suggestions: [{ owner, name, version, description }] }]
 ```
 
-- **Resolving** follows PlatformIO 6.2 (`pio pkg install` for the env, then the LDF's own install step): owner/name specs with semver requirements, manifest dependencies (library.json `dependencies`, library.properties `depends`), framework libraries never installed, the same versions and directory names. Owner-less specs are LDF hints, as in PlatformIO. Git/URL specs are not supported (`libUnsupported`).
-- **Building** ports PlatformIO's library builders (`piolib.py`): library.json `build.flags/unflags/srcFilter/srcDir/includeDir/libArchive/libLDFMode/libCompatMode`, library.properties, `src`/`utility` layouts; the compile lines are the pack's (`compile.*` without the project's `-I src`, `compileAsm` for `.S`/`.s`), the include path PlatformIO's (SCons `PrependUnique` over the dependency graph); AVR/ESP8266 libraries become `lib<Name>.a`, pioarduino links their objects one by one. The pack's precompiled libraries stay the fast path: lib_extra_dirs come before `.pio/libdeps` in PlatformIO's storage order, so a pack library of the same name wins unless `lib_deps` pins another version.
-- **Hosting:** with `registryBase`, metadata comes from `${registryBase}api/v3/<path>?<query>` (a pass-through to `https://api.registry.platformio.org/v3/`) and packages from `${registryBase}dl/<sha256>?url=<encodeURIComponent(download_url)>` (the `.tar.gz`; the sha256 is checked here too). Without it, the registry is called directly (Node; browsers cannot follow the registry's download redirect, whose CORS header is duplicated).
-- **Caching:** tarballs (by sha256), the resolved lock (used when the registry is unreachable) and library objects (key: pack version, board, argv, package sha256s) are kept in Cache Storage.
-- **Framework headers** the closure bundle lacks are fetched one by one from the pack's `headerIndex` when the compiler reports them missing, and the translation unit is compiled again.
-- Not supported: library.json `extraScript` (Python at build time), precompiled libraries (`precompiled=true`), linker flags in library flags, `.asm` sources, `chain+`/`deep+` LDF modes are treated as `chain`/`deep` (no preprocessor evaluation).
-- Registry corpus (`CORPUS_REGISTRY_TOP=30 CORPUS_REGISTRY_EXAMPLES=2`, uno/esp32dev/esp32-c3/nodemcu, 184 cases): 119 byte-identical to `pio run`, 55 fail in both, 10 open: FastLED on uno (the AVR wasm `cc1plus` traps, `call_indirect` signature mismatch), FastLED ×2 on esp32dev (264 B less flash), RadioLib ×2 on nodemcu (`chain+` approximated as `chain`), ArduinoJson ×2 and FastLED Animartrix on nodemcu (2-byte codegen difference in the sketch TU), SH110X/ST7796S on esp32dev (`pio run` itself fails at `checkprogsize`).
-- For a library dialog: `searchLibraries(registryBase, query, { platform })`, `parsePlatformioIni`, `setLibDeps`, `serializeLibDep`.
+- **Разрешение зависимостей** повторяет PlatformIO 6.2 (`pio pkg install` для окружения, затем собственный шаг установки LDF): спецификации owner/name с semver-требованиями, зависимости из манифестов (`dependencies` в library.json, `depends` в library.properties), библиотеки framework’а никогда не устанавливаются, версии и имена каталогов те же. Спецификации без owner’а — подсказки LDF, как в PlatformIO. Git/URL-спецификации не поддерживаются (`libUnsupported`).
+- **Сборка** — порт библиотечных сборщиков PlatformIO (`piolib.py`): `build.flags/unflags/srcFilter/srcDir/includeDir/libArchive/libLDFMode/libCompatMode` из library.json, library.properties, раскладка `src`/`utility`; командные строки — из pack’а (`compile.*` без проектного `-I src`, `compileAsm` для `.S`/`.s`), include-пути — как в PlatformIO (SCons `PrependUnique` по графу зависимостей). Библиотеки AVR/ESP8266 становятся `lib<Name>.a`, pioarduino линкует их объекты по одному. Предсобранные библиотеки pack’а остаются быстрым путём: `lib_extra_dirs` идут раньше `.pio/libdeps` в порядке хранения PlatformIO, так что библиотека pack’а с тем же именем побеждает, если `lib_deps` не закрепляет другую версию.
+- **Хостинг:** при заданном `registryBase` метаданные берутся из `${registryBase}api/v3/<path>?<query>` (проксирование `https://api.registry.platformio.org/v3/`), а пакеты — из `${registryBase}dl/<sha256>?url=<encodeURIComponent(download_url)>` (`.tar.gz`; sha256 проверяется и здесь). Без него реестр вызывается напрямую (Node; браузеры не могут следовать редиректу загрузки реестра, у которого дублируется CORS-заголовок).
+- **Кэширование:** tarball’ы (по sha256), разрешённый lock (используется, когда реестр недоступен) и объекты библиотек (ключ: версия pack’а, плата, argv, sha256 пакетов) хранятся в Cache Storage.
+- **Заголовки framework’а**, которых нет в бандле замыкания, по одному запрашиваются из `headerIndex` pack’а, когда компилятор сообщает об их отсутствии, после чего единица трансляции компилируется заново.
+- Не поддерживаются: `extraScript` в library.json (Python на этапе сборки), предкомпилированные библиотеки (`precompiled=true`), флаги линкера в флагах библиотеки, `.asm`-исходники; режимы LDF `chain+`/`deep+` трактуются как `chain`/`deep` (без вычисления препроцессора).
+- Корпус реестра (`CORPUS_REGISTRY_TOP=30 CORPUS_REGISTRY_EXAMPLES=2`, uno/esp32dev/esp32-c3/nodemcu, 184 случая): 119 побайтово совпали с `pio run`, 55 падают в обоих, 10 открытых: FastLED на uno (AVR wasm `cc1plus` падает, несовпадение сигнатуры `call_indirect`), FastLED ×2 на esp32dev (на 264 Б меньше flash), RadioLib ×2 на nodemcu (`chain+` приближён как `chain`), ArduinoJson ×2 и FastLED Animartrix на nodemcu (различие кодогенерации в 2 байта в TU скетча), SH110X/ST7796S на esp32dev (`pio run` сам падает на `checkprogsize`).
+- Для диалога библиотек: `searchLibraries(registryBase, query, { platform })`, `parsePlatformioIni`, `setLibDeps`, `serializeLibDep`.
 
-## Project layout: `include/` and `lib/`
+## Структура проекта: `include/` и `lib/`
 
-Besides the sketch (`src/`, or files without a directory), a request may carry PlatformIO's other project directories, built as in `pio run`:
+Кроме скетча (`src/` или файлы без каталога), запрос может нести остальные каталоги
+проекта PlatformIO, собираемые как в `pio run`:
 
-- **`include/<…>.h`** (headers): on the project sources' command line before `src/` (`-Iinclude -Isrc`), only when present; the LDF also follows the libraries they include. Libraries do not see it, as natively.
-- **`lib/<name>/…`** (private libraries, any files incl. `library.json` / `library.properties`): PlatformIO's `PROJECT_LIB_DIR` — a library storage the LDF searches before `lib_deps`, each library compiled in the browser like a registry one (their own include dir only, `lib_archive` as configured). At most 16 MB in all.
+- **`include/<…>.h`** (заголовки): в командной строке исходников проекта перед `src/` (`-Iinclude -Isrc`), только если каталог существует; LDF также следует за библиотеками, которые они включают. Библиотеки его не видят, как и в нативной сборке.
+- **`lib/<name>/…`** (приватные библиотеки, любые файлы, включая `library.json` / `library.properties`): `PROJECT_LIB_DIR` из PlatformIO — хранилище библиотек, которое LDF просматривает раньше `lib_deps`; каждая библиотека собирается в браузере как библиотека из реестра (только собственный include-каталог, `lib_archive` как настроено). Всего не более 16 МБ.
 
 ## `build_flags`
 
-`build_flags` of the platformio.ini (`[env]` plus the first `[env:*]`) apply like in `pio run`: to the sketch, to `lib_deps` libraries, **and to the Arduino core and the pack's libraries** — e.g. `-DARDUINO_USB_MODE=1 -DARDUINO_USB_CDC_ON_BOOT=1` for an ESP32-S3/C3 board whose only USB port is the chip's own (Serial is then `HWCDCSerial`, which lives in the core), or `-DCORE_DEBUG_LEVEL=5`.
+`build_flags` из platformio.ini (`[env]` и первый `[env:*]`) применяются как в `pio run`:
+к скетчу, к библиотекам `lib_deps`, **а также к ядру Arduino и библиотекам pack’а** —
+например, `-DARDUINO_USB_MODE=1 -DARDUINO_USB_CDC_ON_BOOT=1` для платы ESP32-S3/C3,
+у которой единственный USB-порт встроен в чип (Serial тогда — `HWCDCSerial` из ядра),
+или `-DCORE_DEBUG_LEVEL=5`.
 
 ```ts
 const ini = "[env:esp32-s3]\nbuild_flags =\n  -DARDUINO_USB_MODE=1\n  -DARDUINO_USB_CDC_ON_BOOT=1\n";
@@ -114,73 +148,74 @@ const res = await compileFirmware({ board: "esp32-s3", files: [{ path: "main.ino
 res.stats.rebuilt; // { groups: ["FrameworkArduino"], units: 59, compiled: 59, cached: 0 }
 ```
 
-- **Where they go:** SCons' split as in PlatformIO — `-D`/`-U` (‑U after every define), `-I` (relative to the project), `-include`, `-std=…++…` C++ only, other `-std` C only, `-Wa,` to `as`, `-Wp,` to the preprocessor, everything else to C and C++ — and inside each compiler command line where GCC's driver puts them (`src/flags.ts`: `%{I*} … %{D*&U*} %{i*} src … %{m*} %{g*} %{O*} %{W*} %{std*} %{f*}`, the project's after the board's, so `-O2` beats the board's `-Os`).
-- **Core and pack libraries:** the pack ships them precompiled, plus a rebuild index (docs/pack-format.md): every translation unit's compile line, source and the macros its preprocessing depends on (`-dU`). A unit is compiled again in the browser only when the flags can change it — every unit for code generation flags (`-O`, `-f`, `-m`, `-std`, `-include`); for `-D`/`-U` only the units that use the macro (`-DMY_OPTION=3` compiles nothing again, `ARDUINO_USB_CDC_ON_BOOT` most of the core). Only libraries the sketch uses are considered. The new objects replace the pack's (same archive member, same order), compiled objects are cached in Cache Storage per flag set; the first ESP32 compile with core-changing flags compiles ~60 core units (≈ 30–60 s in a 4-worker pool), later ones come from the cache. Without build_flags nothing changes (same objects, same PCH, byte-identical output as before).
-- **Not applied** (a warning names them): linker flags (`-Wl,`, `-l`, `-L`, `-T`, …), flags that select another multilib of the toolchain (`-frtti`, `-mfix-esp32-psram-cache-issue`, `-march`, `-mabi`, `-mmcu`). With build_flags the sketch is compiled without the precompiled `Arduino.h` (the PCH was made without them). Packs without a rebuild index (before 2026.12.14) apply only `-D`/`-U`, to the sketch and lib_deps libraries.
+- **Куда попадают флаги:** разделение как у SCons в PlatformIO — `-D`/`-U` (`-U` после каждого define), `-I` (относительно проекта), `-include`, `-std=…++…` только C++, другие `-std` только C, `-Wa,` — в `as`, `-Wp,` — в препроцессор, всё остальное — и в C, и в C++. Внутри командной строки компилятора они стоят там же, куда их ставит драйвер GCC (`src/flags.ts`: `%{I*} … %{D*&U*} %{i*} src … %{m*} %{g*} %{O*} %{W*} %{std*} %{f*}`, проектные после платовых, поэтому `-O2` перекрывает платовый `-Os`).
+- **Ядро и библиотеки pack’а:** pack поставляет их предсобранными и rebuild-индекс (docs/pack-format.md): командную строку каждой единицы трансляции, исходник и макросы, от которых зависит её препроцессинг (`-dU`). Единица перекомпилируется в браузере, только если флаги могут на неё повлиять: все единицы при флагах кодогенерации (`-O`, `-f`, `-m`, `-std`, `-include`); при `-D`/`-U` только единицы, которые используют макрос (`-DMY_OPTION=3` не перекомпилирует ничего, `ARDUINO_USB_CDC_ON_BOOT` — большую часть ядра). Рассматриваются только библиотеки, которые использует скетч. Новые объекты заменяют объекты pack’а (тот же элемент архива, тот же порядок), скомпилированные объекты кэшируются в Cache Storage по набору флагов; первая компиляция ESP32 с флагами, меняющими ядро, собирает ≈60 единиц ядра (≈30–60 с в пуле из 4 worker’ов), последующие берутся из кэша. Без build_flags ничего не меняется (те же объекты, тот же PCH, побайтово тот же результат, что раньше).
+- **Не применяются** (с предупреждением, где они названы): флаги линкера (`-Wl,`, `-l`, `-L`, `-T`, …), флаги, выбирающие другой multilib тулчейна (`-frtti`, `-mfix-esp32-psram-cache-issue`, `-march`, `-mabi`, `-mmcu`). При build_flags скетч компилируется без предсобранного `Arduino.h` (PCH сделан без них). Pack’и без rebuild-индекса (до 2026.12.14) применяют только `-D`/`-U` к скетчу и библиотекам lib_deps.
 
-## Building a pack
+## Сборка pack’а
 
-Needs PlatformIO (`~/.platformio`, or `PLATFORMIO_CORE_DIR` / `PLATFORMIO_PACKAGES_DIR` / `PIO`; allowed libraries under `PACK_LIBS`, default `.build/pack-work/libs`) with the platforms of `pack/config.json` and the WebAssembly toolchains in `.build/toolchains/<toolchain>/{cc1plus,cc1,as,ld}.{js,wasm}` (built by `toolchains/*/Dockerfile`). Then:
+Нужны PlatformIO (`~/.platformio`, либо `PLATFORMIO_CORE_DIR` / `PLATFORMIO_PACKAGES_DIR` / `PIO`; разрешённые библиотеки в `PACK_LIBS`, по умолчанию `.build/pack-work/libs`) с платформами из `pack/config.json` и WebAssembly-тулчейны в `.build/toolchains/<toolchain>/{cc1plus,cc1,as,ld}.{js,wasm}` (собираются через `toolchains/*/Dockerfile`). Затем:
 
 ```sh
-bun pack/build.ts                         # every board with a toolchain → .build/packs/<packVersion>/
+bun pack/build.ts                         # все платы с тулчейном → .build/packs/<packVersion>/
 bun pack/build.ts --boards uno,nano,nano-old,mega,leonardo
 ```
 
-`pack/config.json` holds the boards (PlatformIO platform@version, board, framework, toolchain, `noLto`, `pch`, `lazyLink`, `keepDebug`), the allowed libraries (PlatformIO specs, grouped like the AI Hub image's `/opt/pio-libs/<dir>`), the curated extra ESP-IDF headers (a proposal — see "Open decisions") and the C/C++ standard headers of the header closure. Build all boards of a family (AVR, ESP32, ESP8266) in one run: the shared header blob is computed across the boards of that run.
+В `pack/config.json` хранятся платы (PlatformIO platform@version, board, framework, toolchain, `noLto`, `pch`, `lazyLink`, `keepDebug`), разрешённые библиотеки (спецификации PlatformIO, сгруппированные как в образе AI Hub `/opt/pio-libs/<dir>`), отобранные дополнительные заголовки ESP-IDF (предложение — см. «Open decisions») и заголовки C/C++ из замыкания. Собирайте все платы семейства (AVR, ESP32, ESP8266) за один запуск: общий блоб заголовков вычисляется по платам этого запуска.
 
-The probe build runs with marker flags (`build_flags = -DARDUINO_WASM_BUILD_FLAGS -I/arduino-wasm-build-flags`, an unused macro and a missing directory change no object): their place in each compile line is where a project's build_flags go, recorded as `flagPos` and left out of the templates. Rebuild a pack with `--force-probe` once its probe projects have been through a builder run: the assembler probe (`asmTemplates`) rebuilds the project incrementally and leaves it without some archives.
+Пробная сборка идёт с флагами-маркерами (`build_flags = -DARDUINO_WASM_BUILD_FLAGS -I/arduino-wasm-build-flags`; неиспользуемый макрос и отсутствующий каталог не меняют объект): их место в каждой командной строке — это место, куда попадают build_flags проекта; оно записывается как `flagPos` и не попадает в шаблоны. Пересоберите pack с `--force-probe`, если пробные проекты уже прошли через сборщик: пробник ассемблера (`asmTemplates`) пересобирает проект инкрементально и оставляет его без части архивов.
 
-What the builder does per board: a probe build (`pio run -v`, one TU per library header so every library is compiled), `-###` of the sketch compile, a `.c` compile and the link, mapping of every native path onto the AI Hub image's layout (`/opt/pio/packages`, `/opt/pio-libs`, `/work/project`), `--strip-debug` of every shipped archive and object, the symbol index and base blob for lazy linking, the rebuild index for build_flags (every core/library unit's line, `-E -dU` macros and headers, sources), the header closure (`-M` of every candidate after `#include <Arduino.h>`), the PCH (generated by the wasm `cc1plus` itself — a `.gch` only works with the binary that wrote it), the flash images and size limits, and `licenses.json` with the source offer for the GPL tools.
+Что делает сборщик для каждой платы: пробная сборка (`pio run -v`, по одной TU на заголовок библиотеки, чтобы скомпилировалась каждая библиотека), `-###` компиляции скетча, компиляции `.c` и линковки, отображение всех нативных путей на раскладку образа AI Hub (`/opt/pio/packages`, `/opt/pio-libs`, `/work/project`), `--strip-debug` каждого поставляемого архива и объекта, индекс символов и базовый блоб для ленивой линковки, rebuild-индекс для build_flags (строка каждой единицы ядра/библиотеки, макросы и заголовки из `-E -dU`, исходники), замыкание заголовков (`-M` каждого кандидата после `#include <Arduino.h>`), PCH (генерируется самим wasm `cc1plus` — `.gch` работает только с тем бинарником, что его записал), flash-образы и лимиты размера, а также `licenses.json` с предложением исходников для GPL-инструментов.
 
-Arduino-ESP32 3.x (pioarduino) differs from 2.x in three ways the builder handles: libraries are linked as single objects (`lib_archive = no`, `LibraryEntry.objects`; a framework library that does not link in the board's default configuration, e.g. Zigbee, is left out of the pack); `pio run -v` crashes after the link while printing the app's `elf2image` action (SCons `TypeError`), so the app image flags come from the board JSON with pioarduino's rules and reference builds run without `-v`; the Xtensa tools keep `-mdynconfig=`/`--dynconfig=` (the wasm build has the chip built in). The app goes to the `ota_0` partition (0x10000 on every board here).
+Arduino-ESP32 3.x (pioarduino) отличается от 2.x тремя вещами, которые обрабатывает сборщик: библиотеки линкуются как отдельные объекты (`lib_archive = no`, `LibraryEntry.objects`; библиотека framework’а, которая не линкуется в конфигурации платы по умолчанию, например Zigbee, исключается из pack’а); `pio run -v` падает после линковки при печати действия `elf2image` приложения (SCons `TypeError`), поэтому флаги образа приложения берутся из JSON платы по правилам pioarduino, а эталонные сборки запускаются без `-v`; инструменты Xtensa сохраняют `-mdynconfig=`/`--dynconfig=` (в wasm-сборке чип встроен). Приложение идёт в раздел `ota_0` (0x10000 на всех платах здесь).
 
-Production packs (and the test fixtures, `scripts/generate-fixtures.sh`) are built inside the PlatformIO image in `pack/pio-image/`, which has PlatformIO, the platforms and allowed libraries at the pack's virtual paths, and bun: `__FILE__` strings and debug paths in the core and libraries carry the build machine's paths, and in that image they are `/opt/pio/…` and `/opt/pio-libs/…` instead of a developer's home directory.
+Рабочие pack’и (и тестовые фикстуры, `scripts/generate-fixtures.sh`) собираются в образе PlatformIO в `pack/pio-image/`, где есть PlatformIO, платформы и разрешённые библиотеки по виртуальным путям pack’а, а также bun: строки `__FILE__` и debug-пути в ядре и библиотеках содержат пути сборочной машины, и в этом образе это `/opt/pio/…` и `/opt/pio-libs/…` вместо домашнего каталога разработчика.
 
 ```sh
 docker build -t arduino-wasm-pio pack/pio-image
 docker run --rm -u 0 -v "$PWD:/src" -v arduino-wasm-work:/src/.build/pack-work -w /src arduino-wasm-pio bun pack/build.ts
 ```
 
-The image was the AI Hub's server-side firmware build (`aihub-pio`), retired once compiling moved to the browser; its platform pins and `libraries.txt` must match `pack/config.json`. Tests that compare against `pio run` (`test/e2e.test.ts`, the corpus) must run in the same environment as the pack build (same paths in `__FILE__`), i.e. in the image for a production pack.
+Образ был серверной сборкой прошивки AI Hub (`aihub-pio`), выведенной из работы после переноса компиляции в браузер; его версии платформ и `libraries.txt` должны совпадать с `pack/config.json`. Тесты, сравнивающие с `pio run` (`test/e2e.test.ts`, корпус), должны запускаться в том же окружении, что и сборка pack’а (те же пути в `__FILE__`), то есть в образе для рабочего pack’а.
 
-### Hosting a pack
+### Раздача pack’а
 
-A pack is static files. Serve `files/*` immutable and the JSON files briefly cached, with `application/wasm` for `.wasm`. Precompress with `bun pack/compress.ts <packDir>` (writes `<file>.br`; `--br-only` also drops the raw copies) and let the host send them as `Content-Encoding: br`. To hand a pack to a deployment, attach it to a GitHub release:
+Pack — это статические файлы. Отдавайте `files/*` с `immutable`, JSON-файлы с коротким кэшем, а `.wasm` — с `application/wasm`. Предсожмите через `bun pack/compress.ts <packDir>` (пишет `<file>.br`; `--br-only` также удаляет исходные копии) и настройте хост отправлять их с `Content-Encoding: br`. Чтобы передать pack в развёртывание, прикрепите его к релизу GitHub:
 
 ```sh
-bun pack/compress.ts .build/packs/<packVersion> --br-only   # once per pack; Brotli q11 is slow and memory-hungry
+bun pack/compress.ts .build/packs/<packVersion> --br-only   # один раз на pack; Brotli q11 медленный и прожорливый по памяти
 tar -czf pack.tar.gz -C .build/packs/<packVersion> .
 gh release create pack-<packVersion> pack.tar.gz
 ```
 
-(The AI Hub's frontend image takes the checkout and that release as Docker build contexts and serves the pack itself.)
+(Фронтенд-образ AI Hub принимает checkout и этот релиз как контексты сборки Docker и сам раздаёт pack.)
 
-## Tests and benchmarks
+## Тесты и бенчмарки
 
 ```sh
-bun test src                     # unit tests (ino, elf, hex, esp-image, esp8266-image, size, ar, resolve, ldf, driver, bundle)
-bun test test/e2e.test.ts        # end to end against .build/packs/<version> (skipped without a pack)
-bun test/browser/server.ts       # headless Chrome: compileFirmware in a Web Worker, packs over HTTP (port 8765)
-bun run test:corpus              # verification corpus (below); --board uno,esp32dev --sketch Blink,lib/Adafruit* --slots 3 --list
+bun test src                     # юнит-тесты (ino, elf, hex, esp-image, esp8266-image, size, ar, resolve, ldf, driver, bundle)
+bun test test/e2e.test.ts        # end-to-end против .build/packs/<version> (пропускается без pack)
+bun test/browser/server.ts       # headless Chrome: compileFirmware в Web Worker, pack’и по HTTP (порт 8765)
+bun run test:corpus              # проверочный корпус (ниже); --board uno,esp32dev --sketch Blink,lib/Adafruit* --slots 3 --list
 ```
 
-The end-to-end test compiles Blink, an SSD1306 sketch and a multi-file sketch (`.ino` + `.cpp` + `.c` + `.h`) for `uno` (Blink also for `nano`/`nano-old`/`mega`/`leonardo`), Blink and a WiFi/HTTP sketch for `esp32dev`, `esp32-s3`, `esp32-c3`, `esp32-c6` and `nano-esp32`, Blink and a WiFi/HTTP sketch for `nodemcu`, Blink for `d1-mini`, and checks
-1. the ELF against a native `ld` over the same stripped pack files (full archives instead of the lazily reduced ones) — byte-identical, except that on ESP32 `ld` names `crtbegin.o`/`crtend.o` symbols after the path it opened (the native link runs under another root), so there the stripped ELF and the symbol list are compared;
-2. against `pio run` (`test/reference-build.ts`, same `platformio.ini` as the AI Hub, AVR without LTO): `.hex` identical; ESP32 app image identical outside the ELF-SHA-256 field (0xb0), checksum and appended digest — except bytes inside `.eh_frame`; ESP8266 `firmware.bin` identical, the known effect of `--strip-debug` on FDEs of discarded COMDAT copies (spike/link/FINDINGS.md, pitfall 1);
-3. diagnostics (file/line/column in the sketch's own files, linker errors) and `prewarm`.
+End-to-end тест компилирует Blink, скетч SSD1306 и многофайловый скетч (`.ino` + `.cpp` + `.c` + `.h`) для `uno` (Blink также для `nano`/`nano-old`/`mega`/`leonardo`), Blink и WiFi/HTTP-скетч для `esp32dev`, `esp32-s3`, `esp32-c3`, `esp32-c6` и `nano-esp32`, Blink и WiFi/HTTP-скетч для `nodemcu`, Blink для `d1-mini`, и проверяет:
 
-The verification corpus (`test/corpus/`) runs every example of the allowed libraries and their dependencies, Arduino's built-in examples 01–04 (vendored; 09.USB Keyboard/Mouse on boards with native USB, i.e. `leonardo`) and arduino-esp32's ESP32/WiFi/Preferences examples on every applicable board, the ESP8266 core's esp8266/ESP8266WiFi/EEPROM/Servo/Ticker examples on the ESP8266 boards (≈ 1 490 cases on 12 boards), plus deliberately broken sketches, and checks per case: byte identity with a native `ld` over the same pack files; the image against `pio run` (ESP32 masked like above; differences inside `.eh_frame` are recorded, any other difference fails; a sketch that expands `__FILE__` is compared with a pio build that maps its project dir to `/work/project`); equal size report; for broken sketches the same errors as native gcc/ld. Sketches that do not compile natively are skipped; sketches that compile natively but include a header the pack lacks are listed as header-bundle gaps. In the pio-image, run the ESP8266 boards in a container of their own: espressif8266 reinstalls the `tool-esptoolpy` package pioarduino uses (`--board nodemcu,d1-mini` separately); pioarduino's own esptool check has a 5 s timeout, so run with `-e PYTHONDONTWRITEBYTECODE=` and precompile the penv first (`/opt/pio/penv/bin/python -m compileall -q /opt/pio/penv/lib /opt/pio/packages/tool-esptoolpy`); reference builds that still trip over it are retried. Native builds run with `SOURCE_DATE_EPOCH` = the pack version's date (`pioEnv`): Arduino-ESP32 3.x's precompiled core embeds `__DATE__`/`__TIME__`. Reference builds run in a few reused PlatformIO projects per board and are cached in `.build/corpus-ref/<packVersion>/` (first run ≈ 40 min, later runs only the wasm side); results go to `.build/corpus/results.json`.
+1. ELF против нативного `ld` по тем же stripped-файлам pack’а (полные архивы вместо лениво сокращённых) — побайтово, кроме того, что на ESP32 `ld` называет символы `crtbegin.o`/`crtend.o` по пути, который открыл (нативная линковка идёт из другого корня), поэтому там сравниваются stripped ELF и список символов;
+2. против `pio run` (`test/reference-build.ts`, тот же platformio.ini, что в AI Hub, AVR без LTO): `.hex` идентичен; образ приложения ESP32 идентичен вне поля ELF-SHA-256 (0xb0), checksum и добавленного digest — кроме байтов внутри `.eh_frame`; `firmware.bin` ESP8266 идентичен, известный эффект `--strip-debug` на FDE отброшенных COMDAT-копий (spike/link/FINDINGS.md, pitfall 1);
+3. диагностику (файл/строка/столбец в собственных файлах скетча, ошибки линкера) и `prewarm`.
 
-## Layout
+Проверочный корпус (`test/corpus/`) запускает все примеры разрешённых библиотек и их зависимостей, встроенные примеры Arduino 01–04 (vendored; 09.USB Keyboard/Mouse на платах с нативным USB, т.е. `leonardo`) и примеры Arduino-ESP32 ESP32/WiFi/Preferences на каждой подходящей плате, примеры ядра ESP8266 esp8266/ESP8266WiFi/EEPROM/Servo/Ticker на платах ESP8266 (≈ 1490 случаев на 12 платах), плюс заведомо сломанные скетчи, и проверяет для каждого случая: побайтовое совпадение с нативным `ld` по тем же файлам pack’а; образ против `pio run` (ESP32 маскируется как выше; различия внутри `.eh_frame` записываются, любое другое различие — провал; скетч, раскрывающий `__FILE__`, сравнивается с pio-сборкой, которая отображает каталог проекта в `/work/project`); равенство отчёта о размере; для сломанных скетчей — те же ошибки, что у нативных gcc/ld. Скетчи, которые не компилируются нативно, пропускаются; скетчи, которые компилируются нативно, но включают отсутствующий в pack’е заголовок, попадают в список пробелов бандла заголовков. В pio-image запускайте платы ESP8266 в отдельном контейнере: espressif8266 переустанавливает пакет `tool-esptoolpy`, используемый pioarduino (`--board nodemcu,d1-mini` отдельно); собственная проверка esptool у pioarduino имеет таймаут 5 с, поэтому запускайте с `-e PYTHONDONTWRITEBYTECODE=` и сначала скомпилируйте penv (`/opt/pio/penv/bin/python -m compileall -q /opt/pio/penv/lib /opt/pio/packages/tool-esptoolpy`); эталонные сборки, которые всё ещё на ней спотыкаются, повторяются. Нативные сборки идут с `SOURCE_DATE_EPOCH` = датой версии pack’а (`pioEnv`): предсобранное ядро Arduino-ESP32 3.x встраивает `__DATE__`/`__TIME__`. Эталонные сборки идут в нескольких переиспользуемых проектах PlatformIO на плату и кэшируются в `.build/corpus-ref/<packVersion>/` (первый запуск ≈ 40 мин, последующие — только wasm-часть); результаты — в `.build/corpus/results.json`.
 
-- `toolchains/<arch>/` — Dockerfiles that build the WebAssembly toolchains
-- `pack/` — pack builder (`build.ts`, `probe.ts`, `config.json`)
-- `src/` — runtime library (browser-safe; `compile.ts`, `driver.ts`, `ldf.ts`, `resolve.ts`, `cache.ts`, `worker.ts`, `pool.ts`, plus `ino`, `elf`, `hex`, `esp-image`, `size`, `ar`)
-- `docs/pack-format.md` — the pack format
-- `test/` — end-to-end test, reference builds, browser harness
-- `spike/` — phase 0 spikes and findings
+## Устройство репозитория
 
-## Licenses
+- `toolchains/<arch>/` — Dockerfile’ы, собирающие WebAssembly-тулчейны
+- `pack/` — сборщик pack’ов (`build.ts`, `probe.ts`, `config.json`)
+- `src/` — библиотека runtime (безопасно для браузера; `compile.ts`, `driver.ts`, `ldf.ts`, `resolve.ts`, `cache.ts`, `worker.ts`, `pool.ts`, а также `ino`, `elf`, `hex`, `esp-image`, `size`, `ar`)
+- `docs/pack-format.md` — формат pack’а
+- `test/` — end-to-end тест, эталонные сборки, браузерный стенд
+- `spike/` — эксперименты фазы 0 и выводы
 
-The code in this repository: MIT (`LICENSE`). The WebAssembly builds of GCC and binutils are GPL; each pack's `licenses.json` lists the exact upstream sources and patches. Arduino cores (LGPL), ESP-IDF (Apache-2.0) and libraries keep their own licenses, listed per pack.
+## Лицензии
+
+Код в этом репозитории — MIT (`LICENSE`). WebAssembly-сборки GCC и binutils — GPL; в `licenses.json` каждого pack’а перечислены точные upstream-исходники и патчи. Ядра Arduino (LGPL), ESP-IDF (Apache-2.0) и библиотеки сохраняют собственные лицензии, перечисленные для каждого pack’а.
