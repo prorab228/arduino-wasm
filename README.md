@@ -23,6 +23,14 @@ The pack data contains prebuilt GCC/binutils and Arduino/ESP-IDF components unde
 their own licenses (see each `licenses.json`) — the MIT license covers the runtime
 source, not those third-party binaries.
 
+## Releases
+
+Tagged releases contain npm-compatible tarballs only: the core runtime without tests,
+pack builder, toolchains or docs, and one tarball per family pack without unrelated
+families. Release `v0.1.0` contains `prorab228-arduino-wasm-0.1.0.tgz` and
+`prorab228-arduino-wasm-pack-{avr,esp8266,esp32}-0.1.0.tgz`, plus `SHA256SUMS.txt`
+and `release-manifest.json`.
+
 Compile Arduino sketches for AVR (Uno, Nano, Mega 2560, Leonardo), ESP32 with Arduino-ESP32 3.x (esp32, esp32-s3, esp32-c3, esp32-c6, Arduino Nano ESP32) and ESP8266 (NodeMCU, D1 mini) entirely in the browser — GCC and binutils compiled to WebAssembly, no build server. The output is byte-identical to a native PlatformIO build of the same configuration (AVR built without LTO).
 
 Status: phase 1 (pack builder) and phase 2 (runtime) work end to end in Node/Bun and headless Chrome for all twelve boards (`uno`, `nano`, `nano-old`, `mega`, `leonardo`, `esp32dev`, `esp32-s3`, `esp32-c3`, `esp32-c6`, `nano-esp32`, `nodemcu`, `d1-mini`). ESP32 boards use pioarduino 55.03.39 (Arduino-ESP32 3.3.9, ESP-IDF 5.5.4, GCC 14.2), ESP8266 boards espressif8266@4.2.1 (Arduino ESP8266 3.1.2, GCC 10.3). The pack builder skips boards whose WebAssembly toolchain is missing from `.build/toolchains/`.
