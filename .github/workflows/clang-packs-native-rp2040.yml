@@ -1,0 +1,47 @@
+name: clang-packs-native-rp2040
+
+# Native-pack experiment for RP2040 Pico: install arduino-pico 6.0.0 and the
+# native arm-none-eabi toolchain on the runner, build a canary with arduino-cli,
+# harvest real GCC objects/flags and package them via the MIT reference builder.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rp2040:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: danish9661/arduino-compiler-wasm
+          ref: 485a2359495d5bfa601d838ac961fb34346ffab3
+          path: ref
+          sparse-checkout: |
+            packs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install arduino-cli, arduino-pico 6.0.0 and native ARM GCC
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/bin"
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/bin" sh
+          "$HOME/bin/arduino-cli" version
+          URL=https://github.com/earlephilhower/arduino-pico/releases/download/global/package_rp2040_index.json
+          "$HOME/bin/arduino-cli" core update-index --additional-urls "$URL"
+          "$HOME/bin/arduino-cli" core install rp2040:rp2040@6.0.0 --additional-urls "$URL"
+      - name: Build RP2040 Pico core pack with native GCC harvest
+        working-directory: ref
+        run: |
+          set -euo pipefail
+          node packs/build-cores.mjs --family rp2040 --fqbn rp2040:rp2040:rpipico --core 6.0.0 --out dist/packs
+          find dist/packs -type f | sort | head -40
+      - name: Upload rebuilt RP2040 Pico pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: clang-native-rp2040-pico
+          path: ref/dist/packs
+          retention-days: 30
