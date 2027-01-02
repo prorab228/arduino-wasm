@@ -37,6 +37,7 @@ jobs:
         working-directory: ref
         run: |
           set -euo pipefail
+          mkdir -p /tmp/opencode
           node packs/build-cores.mjs --family rp2040 --fqbn rp2040:rp2040:rpipico --core 6.0.0 --out dist/packs
           find dist/packs -type f | sort | head -40
       - name: Upload rebuilt RP2040 Pico pack
