@@ -1,0 +1,48 @@
+name: clang-packs-native-mik32
+
+# MIK32 bootstrap check: install Elron BSP and verify that native
+# riscv-none-elf-gcc can build a Blink sketch for all six boards.
+# Pack builder / clang branch comes next; this workflow is the toolchain probe.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install arduino-cli and Elron MIK32 core 0.5.4
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/bin"
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/bin" sh
+          URL=https://elron.tech/files/package_elbear_beta_index.json
+          "$HOME/bin/arduino-cli" core update-index --additional-urls "$URL"
+          "$HOME/bin/arduino-cli" core install Elron:MIK32_Amur@0.5.4 --additional-urls "$URL"
+      - name: Native compile Blink for all six MIK32 boards
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/mik32-blink
+          cat > /tmp/mik32-blink/mik32-blink.ino <<'INO'
+          #include <Arduino.h>
+          void setup() { pinMode(LED_BUILTIN, OUTPUT); }
+          void loop() { digitalWrite(LED_BUILTIN, HIGH); delay(100); digitalWrite(LED_BUILTIN, LOW); delay(100); }
+          INO
+          for board in aceUno8Mb aceUno16Mb aceUno32Mb aceNano elsomik start-mik32-v1; do
+            echo "=== $board"
+            "$HOME/bin/arduino-cli" compile --fqbn "Elron:MIK32_Amur:$board" \
+              --build-path "/tmp/mik32-build/$board" --output-dir "/tmp/mik32-out/$board" /tmp/mik32-blink
+          done
+      - name: Upload MIK32 native build evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: mik32-native-probe
+          path: /tmp/mik32-out
+          retention-days: 30
