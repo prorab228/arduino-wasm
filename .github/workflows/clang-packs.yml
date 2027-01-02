@@ -1,0 +1,29 @@
+name: clang-packs
+
+# Первичная (bootstrap) сборка минимальных паков для Clang-пути.
+# Пока берёт hash-pinned паки пилотных Pico/Blue Pill из MIT-референса и
+# перекодирует .tar.br -> .tar.gz. Следующий шаг — собственный native GCC
+# build ядер; workflow и контракт имён файлов для этого уже готовы.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Prepare minimal clang packs (pinned + sha256-verified)
+        run: node scripts/fetch-clang-packs.mjs
+      - name: Upload minimal clang packs
+        uses: actions/upload-artifact@v4
+        with:
+          name: clang-packs-minimal
+          path: .build/clang-packs
+          retention-days: 30
