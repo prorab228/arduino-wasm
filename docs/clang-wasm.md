@@ -22,9 +22,15 @@
 `workflow_dispatch` workflow `.github/workflows/clang-packs.yml` вызывает
 `scripts/fetch-clang-packs.mjs`: он фиксирует коммит референса, проверяет
 SHA-256 исходных `.tar.br` и перекодирует паки в `.tar.gz` для браузера.
-Сейчас это bootstrap-подготовка минимальных паков Pico/Blue Pill. Следующий
-этап — заменить её собственным native GCC build ядер (STM32duino / RP2040
-core), с теми же именами и манифестом.
+Это bootstrap-подготовка минимальных паков Pico/Blue Pill.
+
+Собственные native GCC паки теперь собираются в GitHub Actions:
+
+- `clang-packs-native.yml` — STM32F103C8 Blue Pill: ставит STM32 core 2.12.0
+  с arm-none-eabi-gcc 14.2.1, пересобирает пак из native GCC harvest;
+- `clang-packs-native-rp2040.yml` — RP2040 Pico: ставит arduino-pico 6.0.0,
+  собирает canary нативным GCC, исправляет include-дерево (C++ заголовки без
+  расширения и ArduinoCore-API) и публикует готовый пак.
 
 ## Что дальше
 
