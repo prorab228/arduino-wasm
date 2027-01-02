@@ -1,0 +1,42 @@
+name: clang-packs-native
+
+# Native-pack experiment: rebuild STM32F103C8 core pack from arduino-compiler-wasm's
+# committed harvest of a real arm-none-eabi-gcc build (MIT pack scripts).
+# Requires the reference repo's eval/m0/stm32/f1 artifacts; not part of app CI.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  stm32f1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: danish9661/arduino-compiler-wasm
+          ref: 485a2359495d5bfa601d838ac961fb34346ffab3
+          path: ref
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /packs/
+            /eval/m0/stm32/f1/
+            /eval/m0/stm32/f1-seam.json
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Rebuild STM32F103C8 core pack (native GCC objects)
+        working-directory: ref
+        run: |
+          set -euo pipefail
+          ls eval/m0/stm32/f1
+          SOURCE_DATE_EPOCH=0 node packs/build-core-f1.mjs
+          find dist/packs -type f | sort | head -40
+      - name: Upload rebuilt STM32F103C8 pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: clang-native-stm32f1
+          path: ref/dist/packs
+          retention-days: 30
