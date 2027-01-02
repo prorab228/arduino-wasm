@@ -1,0 +1,43 @@
+name: clang-packs-native-rudiron
+
+# Rudiron bootstrap check: install official 2.5.0 core/toolchain from the
+# GitFlic distribution's package index and verify a native Blink build.
+# (Public files.рудирон.рф index is stale at 2.1.4 and lacks board rudiron.)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install arduino-cli and Rudiron core 2.5.0
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/bin"
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/bin" sh
+          URL='https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=setup%2Fpackage_Rudiron_index.json'
+          "$HOME/bin/arduino-cli" core update-index --additional-urls "$URL"
+          "$HOME/bin/arduino-cli" core install Rudiron:MDR32F9Qx@2.5.0 --additional-urls "$URL"
+          "$HOME/bin/arduino-cli" core list
+      - name: Native compile Blink for Rudiron
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/rudiron-blink
+          cat > /tmp/rudiron-blink/rudiron-blink.ino <<'INO'
+          #include <Arduino.h>
+          void setup() { pinMode(0, OUTPUT); }
+          void loop() { digitalWrite(0, HIGH); delay(100); digitalWrite(0, LOW); delay(100); }
+          INO
+          "$HOME/bin/arduino-cli" compile --fqbn Rudiron:MDR32F9Qx:rudiron \
+            --build-path /tmp/rudiron-build --output-dir /tmp/rudiron-out /tmp/rudiron-blink
+      - name: Upload Rudiron native probe
+        uses: actions/upload-artifact@v4
+        with:
+          name: rudiron-native-probe
+          path: /tmp/rudiron-out
+          retention-days: 30
