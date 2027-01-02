@@ -90,20 +90,28 @@ function sectionLoadAddress(elf, s) {
   return null;
 }
 
-export function flashSections(elf, { ramBase, flashBase = 0 }) {
+export function flashSections(elf, { ramBase, ramSize, flashBase = 0, flashSize }) {
   const out = [];
+  // ramSize/flashSize are optional. Existing families pass only ramBase (AVR,
+  // STM32, Renesas all have RAM above flash), so their "anything >= ramBase"
+  // test stays exactly as before. MIK32 has Flash at 0x80000000 ABOVE RAM at
+  // 0x02000000: there the RAM test must be bounded by the real RAM size or
+  // every flash section would be misclassified as RAM (and dropped).
+  const inWindow = (address, base, size) => base !== undefined && address >= base
+    && (size === undefined || address < base + size);
   for (const s of elf.sections) {
     if (!(s.flags & SHF_ALLOC) || s.type === SHT_NOBITS || !s.size) continue;
     let address = s.addr;
-    if (ramBase !== undefined && s.addr >= ramBase) {
+    if (inWindow(s.addr, ramBase, ramSize)) {
       const lma = sectionLoadAddress(elf, s);
       // No PT_LOAD copy means there is no flash image for this section
       // (e.g. .eeprom); a RAM address must never be emitted into flash.
       if (lma === null) continue;
       address = lma;
     }
-    if (ramBase !== undefined && address >= ramBase) continue;
+    if (inWindow(address, ramBase, ramSize)) continue;
     if (flashBase !== undefined && address < flashBase) continue;
+    if (flashSize !== undefined && address >= flashBase + flashSize) continue;
     if (s.offset + s.size > elf.bytes.length) throw new Error(`section out of ELF bounds at 0x${s.addr.toString(16)}`);
     out.push({ address, bytes: elf.bytes.subarray(s.offset, s.offset + s.size) });
   }
@@ -228,6 +236,26 @@ export function packageELF(bytes, family, opts = {}) {
   if (family === 'rp2040') {
     const uf2 = uf2Image(elf, opts);
     return { kind: 'uf2', name: 'firmware.uf2', ...uf2 };
+  }
+  // Elron MIK32 (RV32IMC, SPIFI flash 0x80000000, RAM 0x02000000): the BSP's
+  // upload recipe is `objcopy -O ihex`, so emit the address-carrying Intel HEX.
+  // NOTE: flash sits ABOVE RAM in the address map, hence the bounded windows.
+  if (family === 'mik32') {
+    const secs = flashSections(elf, {
+      ramBase: 0x02000000, ramSize: 0x4000, flashBase: 0x80000000, flashSize: 0x10000000,
+    });
+    const hex = intelHex(secs);
+    return { kind: 'hex', name: 'firmware.hex', ...hex };
+  }
+  // Rudiron MDR32F9Qx (Cortex-M3, flash 0x08000000, RAM 0x20000000): the
+  // second official recipe is `arm-none-eabi-objcopy -O binary`; the image is
+  // relative to the first flash section (0x08000000 vector table).
+  if (family === 'rudiron') {
+    const secs = flashSections(elf, {
+      ramBase: 0x20000000, ramSize: 0x8000, flashBase: 0x08000000, flashSize: 0x20000,
+    });
+    const bin = binaryImage(secs);
+    return { kind: 'bin', name: 'firmware.bin', ...bin };
   }
   throw new Error(`no JS packaging writer for family ${family} (ELF kept)`);
 }

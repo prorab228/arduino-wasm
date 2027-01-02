@@ -1,0 +1,62 @@
+name: clang-packs-native-mik32-pack
+
+# Native GCC core packs for all six Elron MIK32 boards (Elron:MIK32_Amur 0.5.4,
+# riscv-none-elf-gcc 14.2.0-2): compile a canary with arduino-cli, harvest the
+# exact compile flags/defines/includes, the core.a + variant objects and the
+# RISC-V runtime archives, then serialize the arduino-compiler-wasm pack format
+# (meta.json/plan.json/flagsHash). A second workflow turns them into browser
+# artefacts; this one only builds and verifies the packs.
+#
+# The live elron.tech index no longer lists 0.5.4 (it rolled back to 0.5.3
+# after the probe run), so the verified 0.5.4 index snapshot is served to
+# arduino-cli from localhost. Its URLs still point at files.elron.tech; the BSP
+# zip SHA-256 64130173c91e53d62cef45bdf0e563fb357732fac9f76149deb90e35b63fb95d.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mik32-packs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install arduino-cli and Elron MIK32 core 0.5.4 (pinned index)
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/bin"
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/bin" sh
+          "$HOME/bin/arduino-cli" version
+          python3 -m http.server 8765 --bind 127.0.0.1 \
+            --directory "$GITHUB_WORKSPACE/scripts/clang-packs/indices" \
+            >"$RUNNER_TEMP/clang-index-http.log" 2>&1 &
+          sleep 1
+          curl -fsS http://127.0.0.1:8765/elron-0.5.4.json -o /dev/null
+          INDEX=http://127.0.0.1:8765/elron-0.5.4.json
+          "$HOME/bin/arduino-cli" core update-index --additional-urls "$INDEX"
+          "$HOME/bin/arduino-cli" core install Elron:MIK32_Amur@0.5.4 --additional-urls "$INDEX"
+          "$HOME/bin/arduino-cli" core list
+      - name: Build native GCC core packs for all six MIK32 boards
+        run: |
+          set -euo pipefail
+          SOURCE_DATE_EPOCH=0 node scripts/clang-packs/build-native-core.mjs \
+            --family mik32 --all-boards --core 0.5.4 --out dist/packs
+      - name: Verify packs offline and write manifest
+        run: |
+          set -euo pipefail
+          node scripts/clang-packs/verify-native-packs.mjs dist/packs \
+            --manifest dist/packs/native-packs.manifest.json
+          find dist/packs/cores -name pack.tar.br -printf '%p %s bytes\n' | sort
+      - name: Upload MIK32 native core packs
+        uses: actions/upload-artifact@v4
+        with:
+          name: clang-native-mik32-packs
+          path: |
+            dist/packs/cores
+            dist/packs/native-packs.manifest.json
+          retention-days: 30

@@ -1140,7 +1140,11 @@ export function makeFullBuilder(ctx) {
           state.files.set('/build/lv_conf.h', ctx.enc.encode('#ifndef LV_CONF_H\n#define LV_CONF_H\n#define LV_COLOR_DEPTH 16\n#define LV_USE_LOG 0\n#endif\n'));
         }
 
-        if (cfg.mode === 'generic-avr' || cfg.mode === 'generic-rp2040' || cfg.mode === 'generic-renesas') {
+        if (cfg.mode === 'generic-avr' || cfg.mode === 'generic-rp2040' || cfg.mode === 'generic-renesas'
+          || cfg.mode === 'generic-mik32' || cfg.mode === 'generic-rudiron') {
+          // Plan-driven families: the pack's plan.steps[] is the whole recipe.
+          // MIK32/Rudiron share this shape with AVR/RP2040/Renesas: it never
+          // invents an argv, only expands the documented placeholders.
           await planBuild(ctx, state, cfg, corePacks, libPacks);
         } else if (cfg.mode === 'stm32') {
           await stmBuild(ctx, state, cfg, corePacks, libPacks, source);
@@ -1181,7 +1185,10 @@ export function makeFullBuilder(ctx) {
               machine: elfBytes.length > 19 ? new DataView(elfBytes.buffer, elfBytes.byteOffset, elfBytes.byteLength).getUint16(18, true) : null,
               bytes: elfBytes.buffer,
             };
-            if (cfg.family === 'avr' || cfg.family === 'stm32' || cfg.family === 'rp2040' || cfg.family === 'renesas') {
+            if (cfg.family === 'avr' || cfg.family === 'stm32' || cfg.family === 'rp2040' || cfg.family === 'renesas'
+              || cfg.family === 'mik32' || cfg.family === 'rudiron') {
+              // MIK32 -> Intel HEX (0x80000000 flash, from the bounded
+              // flashSections window); Rudiron -> binary at 0x08000000.
               const t0 = performance.now();
               try {
                 let pkg;

@@ -1,0 +1,60 @@
+name: clang-packs-native-rudiron-pack
+
+# Native GCC core pack for Rudiron (Rudiron:MDR32F9Qx:rudiron, core 2.5.0,
+# arm-none-eabi-gcc 10.3-2021.10): same harvester as MIK32, target
+# thumbv7m-none-eabi (Cortex-M3), output binary at 0x08000000.
+#
+# The official GitFlic distribution index is snapshotted in
+# scripts/clang-packs/indices/rudiron-2.5.0.json and served to arduino-cli from
+# localhost (the public files.рудирон.рф index is stale at 2.1.4 and lacks the
+# `rudiron` board). The URLs in the snapshot are still the official GitFlic
+# raw-file links that the successful probe run used.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rudiron-pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install arduino-cli and Rudiron core 2.5.0 (pinned index)
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/bin"
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/bin" sh
+          "$HOME/bin/arduino-cli" version
+          python3 -m http.server 8766 --bind 127.0.0.1 \
+            --directory "$GITHUB_WORKSPACE/scripts/clang-packs/indices" \
+            >"$RUNNER_TEMP/clang-index-http.log" 2>&1 &
+          sleep 1
+          curl -fsS http://127.0.0.1:8766/rudiron-2.5.0.json -o /dev/null
+          INDEX=http://127.0.0.1:8766/rudiron-2.5.0.json
+          "$HOME/bin/arduino-cli" core update-index --additional-urls "$INDEX"
+          "$HOME/bin/arduino-cli" core install Rudiron:MDR32F9Qx@2.5.0 --additional-urls "$INDEX"
+          "$HOME/bin/arduino-cli" core list
+      - name: Build the native GCC core pack for Rudiron
+        run: |
+          set -euo pipefail
+          SOURCE_DATE_EPOCH=0 node scripts/clang-packs/build-native-core.mjs \
+            --family rudiron --board rudiron --core 2.5.0 --out dist/packs
+      - name: Verify pack offline and write manifest
+        run: |
+          set -euo pipefail
+          node scripts/clang-packs/verify-native-packs.mjs dist/packs \
+            --manifest dist/packs/native-packs.manifest.json
+          find dist/packs/cores -name pack.tar.br -printf '%p %s bytes\n' | sort
+      - name: Upload Rudiron native core pack
+        uses: actions/upload-artifact@v4
+        with:
+          name: clang-native-rudiron-pack
+          path: |
+            dist/packs/cores
+            dist/packs/native-packs.manifest.json
+          retention-days: 30

@@ -32,9 +32,25 @@ SHA-256 исходных `.tar.br` и перекодирует паки в `.tar
   собирает canary нативным GCC, исправляет include-дерево (C++ заголовки без
   расширения и ArduinoCore-API) и публикует готовый пак.
 
+## MIK32 и Rudiron (native GCC packs)
+
+- `clang-packs-native-mik32-pack.yml` — все 6 плат Elron MIK32 (BSP 0.5.4,
+  riscv-none-elf-gcc 14.2.0-2), artifact `clang-native-mik32-packs`;
+- `clang-packs-native-rudiron-pack.yml` — `Rudiron:MDR32F9Qx:rudiron` (ядро
+  2.5.0, arm-none-eabi-gcc 10.3-2021.10), artifact `clang-native-rudiron-pack`;
+- харвестер `scripts/clang-packs/build-native-core.mjs` (MIT-формат
+  arduino-compiler-wasm, `pack-format.mjs`), офлайн-верификатор
+  `scripts/clang-packs/verify-native-packs.mjs`; индексы закреплены в
+  `scripts/clang-packs/indices/` (живой Elron-индекс откатился на 0.5.3);
+- runtime: `full-worker.js` ведёт `generic-mik32`/`generic-rudiron` через
+  `planBuild`; `elf-package.js` получил ограниченные окна `flashSections`
+  (MIK32: flash выше RAM), `mik32 → Intel HEX`, `rudiron → BIN @ 0x08000000`;
+- детали, флаги и ABI-оговорки — `docs/clang-wasm-rudiron-mik32.md`.
+
 ## Что дальше
 
+- подключить паки в `index.js`/`toolchain.js` и UI (сейчас — artifacts +
+  plan-driven `cfg`);
+- библиотечные паки для MIK32/Rudiron, дедуп общих заголовков в family-layer;
 - собственный native GCC pack builder для STM32F1 и RP2040 (вместо bootstrap);
-- Rudiron (`rud_hub`/официальное ядро 2.5.0) и все платы MIK32 (ACE-UNO
-  8/16/32Mb, ACE-NANO, ELSOMIK, START-MIK32);
 - после стабилизации — опциональный перенос ESP32 на этот же Clang-путь.

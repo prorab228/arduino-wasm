@@ -1,0 +1,235 @@
+﻿{
+	"packages": [
+		{
+			"name": "Rudiron",
+			"maintainer": "Rudiron",
+			"websiteURL": "http://%D1%80%D1%83%D0%B4%D0%B8%D1%80%D0%BE%D0%BD.%D1%80%D1%84",
+			"platforms": [
+				{
+					"name": "Rudiron MDR32F9Qx MCU based boards",
+					"architecture": "MDR32F9Qx",
+					"version": "2.5.0",
+					"url": "https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=hardware%2FArduino_Core_Rudiron_MDR32F9Qx-2.5.0.zip",
+					"archiveFileName": "Arduino_Core_Rudiron_MDR32F9Qx-2.5.0.zip",
+					"checksum": "SHA-256:BCC5128DD6E4118B0337B692F305D0764F77DC9D18A6C29F01F58B86ED04CEAF",
+					"size": "5314535",
+					"boards": [
+						{
+							"name": "Rudiron_Buterbrod_R9_16MHz"
+						},
+						{
+							"name": "Rudiron_Buterbrod_R9_20MHz"
+						},
+						{
+							"name": "Rudiron_Buterbrod_R10_20MHz"
+						}
+					],
+					"toolsDependencies": [
+						{
+							"packager": "Rudiron",
+							"name": "gcc-arm-none-eabi",
+							"version": "default"
+						},
+						{
+							"packager": "Rudiron",
+							"name": "Rudiron Programmer",
+							"version": "default"
+						},
+						{
+							"packager": "Rudiron",
+							"name": "bootloaders",
+							"version": "default"
+						},
+						{
+							"packager": "Rudiron",
+							"name": "cmake",
+							"version": "default"
+						},
+						{
+							"packager": "Rudiron",
+							"name": "ninja",
+							"version": "default"
+						},
+						{
+							"packager": "Rudiron",
+							"name": "openocd",
+							"version": "default"
+						},
+						{
+							"packager": "Rudiron",
+							"name": "jlink",
+							"version": "default"
+						},
+						{
+							"packager": "Rudiron",
+							"name": "rudiron-tasks",
+							"version": "default"
+						}
+					]
+				}
+			],
+			"tools": [
+				{
+					"name": "gcc-arm-none-eabi",
+					"version": "default",
+					"systems": [
+						{
+							"host": "i686-mingw32",
+							"archiveFileName": "gcc-arm-none-eabi-10.3-2021.10-i686-mingw32.zip",
+							"url": "https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=tools%2Fi686-mingw32%2Fgcc-arm-none-eabi-10.3-2021.10-i686-mingw32.zip",
+							"checksum": "SHA-256:6EBB20C823DE97C32EC662A881E413D9C66986FF966B44A905AC9C803BD0B7A1",
+							"size": "206496845"
+						},
+						{
+							"host": "x86_64-pc-linux-gnu",
+							"archiveFileName": "gcc-arm-none-eabi-10.3-2021.10-x86_64-linux.tar.gz",
+							"url": "https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=tools%2Fx86_64-pc-linux-gnu%2Fgcc-arm-none-eabi-10.3-2021.10-x86_64-linux.tar.gz",
+							"checksum": "SHA-256:B3509F3327AA83455F6A11D2CC9F009A2DFE74423DF3FB174D373BA06FF019E0",
+							"size": "200585861"
+						}
+					]
+				},
+				{
+					"name": "Rudiron Programmer",
+					"version": "default",
+					"systems": [
+						{
+							"host": "i686-mingw32",
+							"archiveFileName": "Rudiron_Programmer-2.5.0-i686-mingw32.zip",
+							"url": "https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=tools%2Fi686-mingw32%2FRudiron_Programmer-2.5.0-i686-mingw32.zip",
+							"checksum": "SHA-256:31D591D414A86ADEA2D48BBC5B22BA67CD84A927023BC82FF0167137DC1BBE0A",
+							"size": "131517"
+						},
+						{
+							"host": "x86_64-pc-linux-gnu",
+							"archiveFileName": "Rudiron_Programmer-1.1.1.tar.gz",
+							"url": "https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=tools%2Fx86_64-pc-linux-gnu%2FRudiron_Programmer-1.1.1.tar.gz",
+							"checksum": "SHA-256:0E6B26E404AE31E49E35CA6B634B21C0F9ABE8F32B1865F0FFFD8AF0A295DED4",
+							"size": "17651609"
+						}
+					]
+				},
+				{
+					"name": "bootloaders",
+					"version": "default",
+					"systems": [
+						{
+							"host": "i686-mingw32",
+							"archiveFileName": "bootloaders-1.0.0-all.zip",
+							"url": "https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=tools%2Fbootloaders-1.0.0-all.zip",
+							"checksum": "SHA-256:BDF6E6FA3AE3FB310E46EEAC2F9841CED663112CE4DB4EC6BFE985974BAD5B31",
+							"size": "1307"
+						},
+						{
+							"host": "x86_64-pc-linux-gnu",
+							"archiveFileName": "bootloaders-1.0.0-all.zip",
+							"url": "https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=tools%2Fbootloaders-1.0.0-all.zip",
+							"checksum": "SHA-256:BDF6E6FA3AE3FB310E46EEAC2F9841CED663112CE4DB4EC6BFE985974BAD5B31",
+							"size": "1307"
+						}
+					]
+				},
+				{
+					"name": "cmake",
+					"version": "default",
+					"systems": [
+						{
+							"host": "i686-mingw32",
+							"archiveFileName": "cmake-3.27.6-i686-mingw32.zip",
+							"url": "https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=tools%2Fi686-mingw32%2Fcmake-3.27.6-i686-mingw32.zip",
+							"checksum": "SHA-256:7D5561EF5F1645216564FB273586D8663494FB8447EF93CF2FB275DD75472082",
+							"size": "31306283"
+						},
+						{
+							"host": "x86_64-pc-linux-gnu",
+							"archiveFileName": "cmake-3.27.6-linux-x86_64.tar.gz",
+							"url": "https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=tools%2Fx86_64-pc-linux-gnu%2Fcmake-3.27.6-linux-x86_64.tar.gz",
+							"checksum": "SHA-256:26373A283DAA8490D772DC8A179450CD6D391CB2A9DB8D4242FE09E361EFC42E",
+							"size": "51666616"
+						}
+					]
+				},
+				{
+					"name": "ninja",
+					"version": "default",
+					"systems": [
+						{
+							"host": "i686-mingw32",
+							"archiveFileName": "ninja-1.11.1-i686-mingw32.zip",
+							"url": "https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=tools%2Fi686-mingw32%2Fninja-1.11.1-i686-mingw32.zip",
+							"checksum": "SHA-256:241A29888AC349C4D871612D5D53AC943A0CE3DA07810744D44FE1906D483CC6",
+							"size": "583968"
+						},
+						{
+							"host": "x86_64-pc-linux-gnu",
+							"archiveFileName": "ninja-1.11.1.tar.gz",
+							"url": "https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=tools%2Fx86_64-pc-linux-gnu%2Fninja-1.11.1.tar.gz",
+							"checksum": "SHA-256:C3BDE45FCE5F372FD7D9A2FC9878911D08E7DB4DC4E854917FAD63B53CF6414E",
+							"size": "123099"
+						}
+					]
+				},
+				{
+					"name": "openocd",
+					"version": "default",
+					"systems": [
+						{
+							"host": "i686-mingw32",
+							"archiveFileName": "xpack-openocd-0.12.0-2-i686-mingw32.zip",
+							"url": "https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=tools%2Fi686-mingw32%2Fxpack-openocd-0.12.0-2-i686-mingw32.zip",
+							"checksum": "SHA-256:9C333541541F972CC6042DB7CF29C8B3BA8484F0E2EB8FAE3DCAB307D796B15E",
+							"size": "2971078"
+						},
+						{
+							"host": "x86_64-pc-linux-gnu",
+							"archiveFileName": "xpack-openocd-0.10.0-15.tar.gz",
+							"url": "https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=tools%2Fx86_64-pc-linux-gnu%2Fxpack-openocd-0.10.0-15.tar.gz",
+							"checksum": "SHA-256:2F0C0499BCEC0DB44DE755E9BADA72C1ABD6C1922188E773E7BCD55962E17E69",
+							"size": "3701620"
+						}
+					]
+				},
+				{
+					"name": "jlink",
+					"version": "default",
+					"systems": [
+						{
+							"host": "i686-mingw32",
+							"archiveFileName": "jlink-default-i686-mingw32.zip",
+							"url": "https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=tools%2Fi686-mingw32%2Fjlink-default-i686-mingw32.zip",
+							"checksum": "SHA-256:D4904A0FDA3590D29B1282E05419F446D79D266FFAE5115D66C7258FF243114A",
+							"size": "60985415"
+						},
+						{
+							"host": "x86_64-pc-linux-gnu",
+							"archiveFileName": "JLink_Linux_V792g_x86_64.tar.gz",
+							"url": "https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=tools%2Fx86_64-pc-linux-gnu%2FJLink_Linux_V792g_x86_64.tar.gz",
+							"checksum": "SHA-256:BB86D1B9E503B12BEE983AD12055F5C8C4340C18D9B6681F9F05174A0E38D17C",
+							"size": "37996681"
+						}
+					]
+				},
+				{
+					"name": "rudiron-tasks",
+					"version": "default",
+					"systems": [
+						{
+							"host": "i686-mingw32",
+							"archiveFileName": "rudiron-tasks-1.0.0.zip",
+							"url": "https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=rudiron-tasks%2Frudiron-tasks-1.0.0-all.zip",
+							"checksum": "SHA-256:57590BB04DC84B89030F2F0D407EEEB183683355325615A0F5813F9452D51D63",
+							"size": "911292"
+						},
+						{
+							"host": "x86_64-pc-linux-gnu",
+							"archiveFileName": "rudiron-tasks-1.0.0.zip",
+							"url": "https://gitflic.ru/project/akvarius-rudiron/rudiron-distr/blob/raw?file=rudiron-tasks%2Frudiron-tasks-1.0.0-all.zip",
+							"checksum": "SHA-256:57590BB04DC84B89030F2F0D407EEEB183683355325615A0F5813F9452D51D63",
+							"size": "911292"
+						}
+					]
+				}
+			]
+		}
+	]
+}

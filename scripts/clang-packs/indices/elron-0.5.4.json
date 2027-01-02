@@ -1,0 +1,772 @@
+{
+  "packages": [
+    {
+      "name": "Elron",
+      "websiteURL": "https://elron.tech/russian-arduino-compatible-board/",
+      "maintainer": "Elron",
+      "email": "info@elron.tech",
+      "help": {
+        "online": "https://elron.tech/"
+      },
+      "platforms": [
+        {
+          "name": "MIK32 Boards (Arduino BSP by Elron)",
+          "architecture": "MIK32_Amur",
+          "version": "0.5.4",
+          "category": "Contributed",
+          "url": "https://files.elron.tech/arduino_tools/bsp/elbear_arduino_bsp-v0.5.4.zip",
+          "archiveFileName": "elbear_arduino_bsp-v0.5.4.zip",
+          "checksum": "SHA-256:64130173c91e53d62cef45bdf0e563fb357732fac9f76149deb90e35b63fb95d",
+          "size": "7240581",
+          "boards": [
+          {
+            "name": "ELBEAR ACE-UNO 8 Mb"
+          },
+          {
+            "name": "ELBEAR ACE-UNO 16 Mb"
+          },
+          {
+            "name": "ELBEAR ACE-UNO 32 Mb"
+          },
+		      {
+            "name": "ELBEAR ACE-NANO"
+          },
+          {
+            "name": "ELSOMIK"
+          },
+          {
+            "name": "START-MIK32"
+          }
+          ],
+          "toolsDependencies": [
+          {
+            "packager": "Elron",
+            "name": "riscv",
+            "version": "14.2.0-2"
+          },
+          {
+            "packager": "Elron",
+            "name": "mik32_upload",
+            "version": "0.3.3"
+          },
+          {
+            "packager": "Elron",
+            "name": "elbear_uploader",
+            "version": "0.2.2"
+          },
+          {
+            "packager": "Elron",
+            "name": "openocd",
+            "version": "0.12.0-4"
+          }
+          ]
+        },
+        {
+          "name": "MIK32 Boards (Arduino BSP by Elron)",
+          "architecture": "MIK32_Amur",
+          "version": "0.5.3",
+          "category": "Contributed",
+          "url": "https://files.elron.tech/arduino_tools/bsp/elbear_arduino_bsp-v0.5.3.zip",
+          "archiveFileName": "elbear_arduino_bsp-v0.5.3.zip",
+          "checksum": "SHA-256:6c989d9b4807d18376b1fcb78c291c630652a462909b1c5916c519bb6589c85f",
+          "size": "7240358",
+          "boards": [
+          {
+            "name": "ELBEAR ACE-UNO 8 Mb"
+          },
+          {
+            "name": "ELBEAR ACE-UNO 16 Mb"
+          },
+          {
+            "name": "ELBEAR ACE-UNO 32 Mb"
+          },
+		      {
+            "name": "ELBEAR ACE-NANO"
+          },
+          {
+            "name": "ELSOMIK"
+          },
+          {
+            "name": "START-MIK32"
+          }
+          ],
+          "toolsDependencies": [
+          {
+            "packager": "Elron",
+            "name": "riscv",
+            "version": "14.2.0-2"
+          },
+          {
+            "packager": "Elron",
+            "name": "mik32_upload",
+            "version": "0.3.2"
+          },
+          {
+            "packager": "Elron",
+            "name": "elbear_uploader",
+            "version": "0.2.2"
+          },
+          {
+            "packager": "Elron",
+            "name": "openocd",
+            "version": "0.12.0-4"
+          }
+          ]
+        },
+        {
+          "name": "MIK32 Boards (Arduino BSP by Elron)",
+          "architecture": "MIK32_Amur",
+          "version": "0.5.2",
+          "category": "Contributed",
+          "url": "https://files.elron.tech/arduino_tools/bsp/elbear_arduino_bsp-v0.5.2.zip",
+          "archiveFileName": "elbear_arduino_bsp-v0.5.2.zip",
+          "checksum": "SHA-256:dc28ac4938873ee5641f9aee5199d1748b8f161337a548f2a694d3d9a13257ac",
+          "size": "7220002",
+          "boards": [
+          {
+            "name": "ELBEAR ACE-UNO 8 Mb"
+          },
+          {
+            "name": "ELBEAR ACE-UNO 16 Mb"
+          },
+          {
+            "name": "ELBEAR ACE-UNO 32 Mb"
+          },
+		      {
+            "name": "ELBEAR ACE-NANO"
+          },
+          {
+            "name": "ELSOMIK"
+          },
+          {
+            "name": "START-MIK32"
+          }
+          ],
+          "toolsDependencies": [
+          {
+            "packager": "Elron",
+            "name": "riscv",
+            "version": "14.2.0-2"
+          },
+          {
+            "packager": "Elron",
+            "name": "mik32_upload",
+            "version": "0.3.2"
+          },
+          {
+            "packager": "Elron",
+            "name": "elbear_uploader",
+            "version": "0.2.2"
+          },
+          {
+            "packager": "Elron",
+            "name": "openocd",
+            "version": "0.12.0-4"
+          }
+          ]
+        },
+        {
+          "name": "MIK32 Boards (Arduino BSP by Elron)",
+          "architecture": "MIK32_Amur",
+          "version": "0.5.1",
+          "category": "Contributed",
+          "url": "https://files.elron.tech/arduino_tools/bsp/elbear_arduino_bsp-v0.5.1.zip",
+          "archiveFileName": "elbear_arduino_bsp-v0.5.1.zip",
+          "checksum": "SHA-256:21da9fe1743ab0f8b565162ce961199fbc2dd0fd22e9fe4fbae180590d13be41",
+          "size": "7140055",
+          "boards": [
+          {
+            "name": "ELBEAR ACE-UNO 8 Mb"
+          },
+          {
+            "name": "ELBEAR ACE-UNO 16 Mb"
+          },
+          {
+            "name": "ELBEAR ACE-UNO 32 Mb"
+          },
+		      {
+            "name": "ELBEAR ACE-NANO"
+          },
+          {
+            "name": "ELSOMIK"
+          },
+          {
+            "name": "START-MIK32"
+          }
+          ],
+          "toolsDependencies": [
+          {
+            "packager": "Elron",
+            "name": "riscv",
+            "version": "14.2.0-2"
+          },
+          {
+            "packager": "Elron",
+            "name": "mik32_upload",
+            "version": "0.3.2"
+          },
+          {
+            "packager": "Elron",
+            "name": "elbear_uploader",
+            "version": "0.2.2"
+          },
+          {
+            "packager": "Elron",
+            "name": "openocd",
+            "version": "0.12.0-4"
+          }
+          ]
+        },
+        {
+          "name": "MIK32 Boards (Arduino BSP by Elron)",
+          "architecture": "MIK32_Amur",
+          "version": "0.5.0",
+          "category": "Contributed",
+          "url": "https://files.elron.tech/arduino_tools/bsp/elbear_arduino_bsp-v0.5.0.zip",
+          "archiveFileName": "elbear_arduino_bsp-v0.5.0.zip",
+          "checksum": "SHA-256:7f4627413c53392926b15ac8557207e1615193ed0c470917c94481faa0761536",
+          "size": "9538015",
+          "boards": [
+          {
+            "name": "ELBEAR ACE-UNO 8 Mb"
+          },
+          {
+            "name": "ELBEAR ACE-UNO 16 Mb"
+          },
+          {
+            "name": "ELBEAR ACE-UNO 32 Mb"
+          },
+		      {
+            "name": "ELBEAR ACE-NANO"
+          },
+          {
+            "name": "ELSOMIK"
+          },
+          {
+            "name": "START-MIK32"
+          }
+          ],
+          "toolsDependencies": [
+          {
+            "packager": "Elron",
+            "name": "riscv",
+            "version": "14.2.0-2"
+          },
+          {
+            "packager": "Elron",
+            "name": "mik32_upload",
+            "version": "0.3.2"
+          },
+          {
+            "packager": "Elron",
+            "name": "elbear_uploader",
+            "version": "0.2.2"
+          },
+          {
+            "packager": "Elron",
+            "name": "openocd",
+            "version": "0.12.0-4"
+          }
+          ]
+        },
+        {
+          "name": "MIK32 Boards (Arduino BSP by Elron)",
+          "architecture": "MIK32_Amur",
+          "version": "0.4.0",
+          "category": "Contributed",
+          "url": "https://files.elron.tech/arduino_tools/bsp/elbear_arduino_bsp-v0.4.0.zip",
+          "archiveFileName": "elbear_arduino_bsp-v0.4.0.zip",
+          "checksum": "SHA-256:0d38715aa1af7b9bd95a3413dca76a9ad381de9f670d935d6488d1f3c4fc107a",
+          "size": "3939358",
+          "boards": [
+          {
+            "name": "Elbear Ace-Uno 8 Mb"
+          },
+          {
+            "name": "Elbear Ace-Uno 16 Mb"
+          },
+          {
+            "name": "Elbear Ace-Uno 32 Mb"
+          },
+          {
+            "name": "START-MIK32 4 Mb"
+          }
+          ],
+          "toolsDependencies": [
+          {
+            "packager": "Elron",
+            "name": "riscv",
+            "version": "14.2.0-2"
+          },
+          {
+            "packager": "Elron",
+            "name": "mik32_upload",
+            "version": "0.3.2"
+          },
+          {
+            "packager": "Elron",
+            "name": "elbear_uploader",
+            "version": "0.2.2"
+          },
+          {
+            "packager": "Elron",
+            "name": "openocd",
+            "version": "0.12.0-4"
+          }
+          ]
+        },
+        {
+          "name": "ELBEAR Boards (MIK32 Amur by Mikron)",
+          "architecture": "MIK32_Amur",
+          "version": "0.3.0",
+          "category": "Contributed",
+          "url": "https://files.elron.tech/arduino_tools/bsp/elbear_arduino_bsp-v0.3.0.zip",
+          "archiveFileName": "elbear_arduino_bsp-v0.3.0.zip",
+          "checksum": "SHA-256:462b39000d0b643a93cd2126d4a75f00f2d38e129e2ee46e29913d59338f4730",
+          "size": "2409942",
+          "boards": [
+          {
+            "name": "Elbear Ace-Uno 8 Mb"
+          },
+          {
+            "name": "Elbear Ace-Uno 16 Mb"
+          },
+          {
+            "name": "Elbear Ace-Uno 32 Mb"
+          }
+          ],
+          "toolsDependencies": [
+          {
+            "packager": "Elron",
+            "name": "riscv",
+            "version": "14.2.0-2"
+          },
+          {
+            "packager": "Elron",
+            "name": "mik32_upload",
+            "version": "0.2.1"
+          },
+          {
+            "packager": "Elron",
+            "name": "elbear_uploader",
+            "version": "0.2.1"
+          },
+          {
+            "packager": "Elron",
+            "name": "openocd",
+            "version": "0.12.0-4"
+          }
+          ]
+        },
+        {
+          "name": "ELBEAR Boards (MIK32 Amur by Mikron)",
+          "architecture": "MIK32_Amur",
+          "version": "0.2.0",
+          "category": "Contributed",
+          "url": "https://files.elron.tech/arduino_tools/bsp/elbear_arduino_bsp-v0.2.0.zip",
+          "archiveFileName": "elbear_arduino_bsp-v0.2.0.zip",
+          "checksum": "SHA-256:7abc11c0c4c3669c740e2fe1195d1b50e45ded2df948f54f92a2673686426fe4",
+          "size": "830958",
+          "boards": [
+          {
+            "name": "Elbear Ace-Uno 8 Mb"
+          },
+          {
+            "name": "Elbear Ace-Uno 16 Mb"
+          },
+          {
+            "name": "Elbear Ace-Uno 32 Mb"
+          }
+          ],
+          "toolsDependencies": [
+          {
+            "packager": "Elron",
+            "name": "riscv",
+            "version": "14.2.0-1"
+          },
+          {
+            "packager": "Elron",
+            "name": "mik32_upload",
+            "version": "0.2.1"
+          },
+          {
+            "packager": "Elron",
+            "name": "elbear_uploader",
+            "version": "0.2.0"
+          },
+          {
+            "packager": "Elron",
+            "name": "openocd",
+            "version": "0.12.0-4"
+          }
+          ]
+        },
+        {
+          "name": "ELBEAR Boards (MIK32 Amur by Mikron)",
+          "architecture": "MIK32_Amur",
+          "version": "0.1.1",
+          "category": "Contributed",
+          "url": "https://files.elron.tech/arduino_tools/bsp/elbear_arduino_bsp-0.1.1.zip",
+          "archiveFileName": "elbear_arduino_bsp-0.1.1.zip",
+          "checksum": "SHA-256:823c7b693e255c4e1adc48fba25f784deb63b17848e3fb49bd94f413b4ace15f",
+          "size": "838127",
+          "boards": [
+          {
+            "name": "Elbear Ace-Uno 8 Mb"
+          },
+          {
+            "name": "Elbear Ace-Uno 16 Mb"
+          },
+          {
+            "name": "Elbear Ace-Uno 32 Mb"
+          }
+          ],
+          "toolsDependencies": [
+          {
+            "packager": "Elron",
+            "name": "riscv",
+            "version": "14.2.0-1"
+          },
+          {
+            "packager": "Elron",
+            "name": "mik32_upload",
+            "version": "0.2.0"
+          },
+          {
+            "packager": "Elron",
+            "name": "elbear_uploader",
+            "version": "0.1.0"
+          },
+          {
+            "packager": "Elron",
+            "name": "openocd",
+            "version": "0.12.0-4"
+          }
+          ]
+        },
+        {
+          "name": "ELBEAR Boards (MIK32 Amur by Mikron)",
+          "architecture": "MIK32_Amur",
+          "version": "0.1.0",
+          "category": "Contributed",
+          "url": "https://files.elron.tech/arduino_tools/bsp/elbear_arduino_bsp-0.1.0.zip",
+          "archiveFileName": "elbear_arduino_bsp-0.1.0.zip",
+          "checksum": "SHA-256:c97c1a53e7d88e623467e1e7c7c98a62bc2ccc5a78a81e03cfd170c19167f16a",
+          "size": "833439",
+          "boards": [
+          {
+            "name": "Elbear Ace-Uno"
+          }
+          ],
+          "toolsDependencies": [
+          {
+            "packager": "Elron",
+            "name": "riscv",
+            "version": "14.2.0-1"
+          },
+          {
+            "packager": "Elron",
+            "name": "mik32_upload",
+            "version": "0.2.0"
+          },
+          {
+            "packager": "Elron",
+            "name": "elbear_uploader",
+            "version": "0.1.0"
+          },
+          {
+            "packager": "Elron",
+            "name": "openocd",
+            "version": "0.12.0-4"
+          }
+          ]
+        }
+      ],
+      "tools": [
+        {
+          "name": "riscv",
+          "version": "14.2.0-2",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://files.elron.tech/arduino_tools/riscv/14.2.0-2/xpack-riscv-none-elf-gcc-14.2.0-2-win32-x64.zip",
+              "archiveFileName": "xpack-riscv-none-elf-gcc-14.2.0-2-win32-x64.zip",
+              "checksum": "SHA-256:30f44bbea58954c1679528a0ebba6cc117671f78412267f85dcee4cdc029c477",
+              "size": "363296811"
+            },
+            {
+              "host": "x86_64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/riscv/14.2.0-2/xpack-riscv-none-elf-gcc-14.2.0-2-linux-x64.tar.gz",
+              "archiveFileName": "xpack-riscv-none-elf-gcc-14.2.0-2-linux-x64.tar.gz",
+              "checksum": "SHA-256:0ab93937aab882c3a69f63eff4fe8fc6e360e4a23776004fa116ad692e699d23",
+              "size": "331200932"
+            },
+            {
+              "host": "aarch64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/riscv/14.2.0-2/xpack-riscv-none-elf-gcc-14.2.0-2-linux-arm64.tar.gz",
+              "archiveFileName": "xpack-riscv-none-elf-gcc-14.2.0-2-linux-arm64.tar.gz",
+              "checksum": "SHA-256:e1348fdd679131510f610a9aa42ec4e5d6bceb40115df4b57a44cb7186a7caa7",
+              "size": "326146927"
+            }
+          ]
+        },
+        {
+          "name": "riscv",
+          "version": "14.2.0-1",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://files.elron.tech/arduino_tools/riscv/14.2.0-1/xpack-riscv-none-elf-gcc-14.2.0-1-win32-x64.zip",
+              "archiveFileName": "xpack-riscv-none-elf-gcc-14.2.0-1-win32-x64.zip",
+              "checksum": "SHA-256:183d602dc1eb7de43eb43ac43afef492f02b665c26418733ca5bca959c1ee5c3",
+              "size": "644747712"
+            },
+            {
+              "host": "x86_64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/riscv/14.2.0-1/xpack-riscv-none-elf-gcc-14.2.0-1-linux-x64.tar.gz",
+              "archiveFileName": "xpack-riscv-none-elf-gcc-14.2.0-1-linux-x64.tar.gz",
+              "checksum": "SHA-256:a5eb707595e1424ff4127cc8b21b8b8cb076e6f0070b670485e72b9f74806200",
+              "size": "585052516"
+            },
+            {
+              "host": "aarch64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/riscv/14.2.0-1/xpack-riscv-none-elf-gcc-14.2.0-1-linux-arm64.tar.gz",
+              "archiveFileName": "xpack-riscv-none-elf-gcc-14.2.0-1-linux-arm64.tar.gz",
+              "checksum": "SHA-256:12b9f088733054628e75067456b670ac4da2cc452c0ce0466645d73f0dee14c2",
+              "size": "578925798"
+            }
+          ]
+        },
+        {
+          "name": "mik32_upload",
+          "version": "0.3.3",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://files.elron.tech/arduino_tools/mik32_upload/0.3.3/mik32-uploader-v0.3.3-win32-x64.zip",
+              "archiveFileName": "mik32-uploader-v0.3.2-win32-x64.zip",
+              "checksum": "SHA-256:fea9f60b70201cda260e32d7e0cb390c1f27beda4520103700e3a0a3e3e5f869",
+              "size": "13222163"
+            },
+            {
+              "host": "x86_64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/mik32_upload/0.3.3/mik32-uploader-v0.3.3_linux_x64.tar.gz",
+              "archiveFileName": "mik32-uploader-v0.3.2_linux_x64.tar.gz",
+              "checksum": "SHA-256:c72bfdea87c9224ec81c9182a701f4401c87c7e994fbe93263dcafb7f612ad6d",
+              "size": "5091550"
+            },
+            {
+              "host": "aarch64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/mik32_upload/0.3.3/mik32-uploader-v0.3.3_linux_arm64.tar.gz",
+              "archiveFileName": "mik32-uploader-v0.3.2_linux_arm64.tar.gz",
+              "checksum": "SHA-256:65cc02267af01d7dd65223a8dc09887acf07e4950c0e5e83ab6d0cb48aa650ef",
+              "size": "4806441"
+            }
+          ]
+        },
+        {
+          "name": "mik32_upload",
+          "version": "0.3.2",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://files.elron.tech/arduino_tools/mik32_upload/0.3.2/mik32-uploader-v0.3.2-win32-x64.zip",
+              "archiveFileName": "mik32-uploader-v0.3.2-win32-x64.zip",
+              "checksum": "SHA-256:57f1bb6619b2d4eb6e553fe3f118f7eecc3ec607250a85193108bfe5e36a1574",
+              "size": "11919156"
+            },
+            {
+              "host": "x86_64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/mik32_upload/0.3.2/mik32-uploader-v0.3.2_linux_x64.tar.gz",
+              "archiveFileName": "mik32-uploader-v0.3.2_linux_x64.tar.gz",
+              "checksum": "SHA-256:58265e3a35eed7584f4189ced22d31f5934beab7b186ae33f67d5ebe2915488e",
+              "size": "5087638"
+            },
+            {
+              "host": "aarch64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/mik32_upload/0.3.2/mik32-uploader-v0.3.2_linux_arm64.tar.gz",
+              "archiveFileName": "mik32-uploader-v0.3.2_linux_arm64.tar.gz",
+              "checksum": "SHA-256:e4def6c82063a372c6f25bf8acfc3b6eb5c9b2a500eeedf6e3683c5d7049df4b",
+              "size": "4805977"
+            }
+          ]
+        },
+        {
+          "name": "mik32_upload",
+          "version": "0.2.1",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://files.elron.tech/arduino_tools/mik32_upload/0.2.1/mik32-uploader-v0.2.1.zip",
+              "archiveFileName": "mik32-uploader-v0.2.1.zip",
+              "checksum": "SHA-256:7095037e2461f27e836e54a52050e706bea7039b0fa55db14c7d99a7d210e4e3",
+              "size": "13810014"
+            },
+            {
+              "host": "x86_64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/mik32_upload/0.2.1/mik32-uploader-v0.2.1.tar.gz",
+              "archiveFileName": "mik32-uploader-v0.2.1.tar.gz",
+              "checksum": "SHA-256:1d54140786945b0d19a4993d86595212e61ce89b91c47ec3e4849f33da6e634e",
+              "size": "5768913"
+            },
+            {
+              "host": "aarch64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/mik32_upload/0.2.1/mik32-uploader-aarch64-v0.2.1.tar.gz",
+              "archiveFileName": "mik32-uploader-aarch64-v0.2.1.tar.gz",
+              "checksum": "SHA-256:5d0ec1f2f9639b6bb031830faadce9705045de9dfbaa23e746af9d227e8120aa",
+              "size": "5720080"
+            }
+          ]
+        },
+		    {
+          "name": "mik32_upload",
+          "version": "0.2.0",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://files.elron.tech/arduino_tools/mik32_upload/0.2.0/mik32-uploader-0.2.0.zip",
+              "archiveFileName": "mik32-uploader-0.2.0.zip",
+              "checksum": "SHA-256:192d3fd3853b036b3dbafc8836ac10835e42e3b017a6067208795a2b5e9ac6ec",
+              "size": "5775470"
+            },
+            {
+              "host": "x86_64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/mik32_upload/0.2.0/mik32-uploader-0.2.0.tar.gz",
+              "archiveFileName": "mik32-uploader-0.2.0.tar.gz",
+              "checksum": "SHA-256:efdfc19764f7cb69959027ef8849d43a2619bcb4417bccb9c85b97d4008a5c0a",
+              "size": "4955285"
+            }
+          ]
+        },
+        {
+          "name": "elbear_uploader",
+          "version": "0.2.2",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://files.elron.tech/arduino_tools/elbear_uploader/0.2.2/elbear_uploader_win10_v0_2_2.zip",
+              "archiveFileName": "elbear_uploader_win10_v0_2_2.zip",
+              "checksum": "SHA-256:352e2cd2e688c691c37af7e83e5b21cb4ac5cafe5111e04ddb22edd93bd22b18",
+              "size": "5874745"
+            },
+            {
+              "host": "x86_64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/elbear_uploader/0.2.2/elbear_uploader_linux_v0_2_2.tar.gz",
+              "archiveFileName": "elbear_uploader_linux_v0_2_2.tar.gz",
+              "checksum": "SHA-256:943d9f66c52bacf04908175a8bef432c1ba00cf4977ec97e86430bb8e0de34ad",
+              "size": "3611392"
+            },
+            {
+              "host": "aarch64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/elbear_uploader/0.2.2/elbear_uploader_linux_aarch64_v0_2_2.tar.gz",
+              "archiveFileName": "elbear_uploader_linux_aarch64_v0_2_2.tar.gz",
+              "checksum": "SHA-256:ef746bfb960afd9e459f6049d783c761d8600c23c192ae3c0b3b6295c9425810",
+              "size": "4620519"
+            }
+          ]
+        },
+        {
+          "name": "elbear_uploader",
+          "version": "0.2.1",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://files.elron.tech/arduino_tools/elbear_uploader/0.2.1/elbear_uploader_win10_v0_2_1.zip",
+              "archiveFileName": "elbear_uploader_win10_v0_2_1.zip",
+              "checksum": "SHA-256:83d588bf3d53b9d54247431618abd6244bf350c7a8be7ad608b3e726b893fb3d",
+              "size": "5807199"
+            },
+            {
+              "host": "x86_64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/elbear_uploader/0.2.1/elbear_uploader_linux_v0_2_1.tar.gz",
+              "archiveFileName": "elbear_uploader_linux_v0_2_1.tar.gz",
+              "checksum": "SHA-256:dcf2490d9450ffe73d93c176057afdc7ba7b926681bafbe9f4c7439cd03e7ccc",
+              "size": "3609488" 
+            },
+            {
+              "host": "aarch64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/elbear_uploader/0.2.1/elbear_uploader_linux_aarch64_v0_2_1.tar.gz",
+              "archiveFileName": "elbear_uploader_linux_aarch64_v0_2_1.tar.gz",
+              "checksum": "SHA-256:e74ac18178c1c0f196bd2282cb15739c4b76a9f3e67fd84cbbfce702545855f8",
+              "size": "4621298"
+            }
+          ]
+        },
+        {
+          "name": "elbear_uploader",
+          "version": "0.2.0",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://files.elron.tech/arduino_tools/elbear_uploader/0.2.0/elbear_uploader_win10_v0_2_0.zip",
+              "archiveFileName": "elbear_uploader_win10_v0_2_0.zip",
+              "checksum": "SHA-256:9e37f4c5c23fc8d82f3777c4b06e35b2ed8af810e22deff732ac1c7eec12c1ef",
+              "size": "5850033"
+            },
+            {
+              "host": "x86_64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/elbear_uploader/0.2.0/elbear_uploader_linux_v0_2_0.tar.gz",
+              "archiveFileName": "elbear_uploader_linux_v0_2_0.tar.gz",
+              "checksum": "SHA-256:c2c96c15957d29687568572c7040228f04d2ccef66b0046a424e54aeef8affe7",
+              "size": "3608299" 
+            },
+            {
+              "host": "aarch64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/elbear_uploader/0.2.0/elbear_uploader_linux_aarch64_v0_2_0.tar.gz",
+              "archiveFileName": "elbear_uploader_linux_aarch64_v0_2_0.tar.gz",
+              "checksum": "SHA-256:4302cdba29e261808147cfd64f57be8e3b03d3d8f2f0dc9a331a85a849f57d8c",
+              "size": "5759074"
+            }
+          ]
+        },
+		    {
+          "name": "elbear_uploader",
+          "version": "0.1.0",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://files.elron.tech/arduino_tools/elbear_uploader/0.1.0/elbear_uploader_win10_r0_1_0.zip",
+              "archiveFileName": "elbear_uploader_win10_r0_1_0.zip",
+              "checksum": "SHA-256:dd9dffe869a88d953c0abe0d3c16703321e0ef290f601de3c04a381bf1870bff",
+              "size": "5839654"
+            },
+            {
+              "host": "x86_64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/elbear_uploader/0.1.0/elbear_uploader_linux_r0_1_0.tar.gz",
+              "archiveFileName": "elbear_uploader_linux_r0_1_0.tar.gz",
+              "checksum": "SHA-256:6c041a4b4c029d9788598b579b69e6aa229dbda659ff1fc4497a0e6af67a515c",
+              "size": "6648080"
+            }
+          ]
+        },
+		    {
+          "name": "openocd",
+          "version": "0.12.0-4",
+          "systems": [
+            {
+              "host": "i686-mingw32",
+              "url": "https://files.elron.tech/arduino_tools/openocd/0.12.0-4/xpack-openocd-0.12.0-4-win32-x64.zip",
+              "archiveFileName": "xpack-openocd-0.12.0-4-win32-x64.zip",
+              "checksum": "SHA-256:a9839185b0bd85351bbd66fc227458a23a5d642ab329871103c1f50ed2aef88a",
+              "size": "3060423"
+            },
+            {
+              "host": "x86_64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/openocd/0.12.0-4/xpack-openocd-0.12.0-4-linux-x64.tar.gz",
+              "archiveFileName": "xpack-openocd-0.12.0-4-linux-x64.tar.gz",
+              "checksum": "SHA-256:7bf7dcb87b0401f286d67814e56001cd202108062361b89162a86a1864918717",
+              "size": "2621027"
+            },
+            {
+              "host": "aarch64-linux-gnu",
+              "url": "https://files.elron.tech/arduino_tools/openocd/0.12.0-4/xpack-openocd-0.12.0-4-linux-arm64.tar.gz",
+              "archiveFileName": "xpack-openocd-0.12.0-4-linux-arm64.tar.gz",
+              "checksum": "SHA-256:75c6fa54112c8ec896ef9e4e83d0790a27d01c543d8f0378cfeeb53cdc418ab2",
+              "size": "2571961"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
