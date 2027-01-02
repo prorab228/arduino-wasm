@@ -47,6 +47,8 @@ jobs:
             eval/m0/stm32/f1-seam.json \
             eval/m0/stm32/f1/build/harvest/compile_commands.json \
             eval/m0/stm32/f1/build/harvest/link-line.txt
+          sed -i "s#/home/danish1075/Pictures/wasm-worktrees/stm32#$PWD#g" \
+            eval/m0/stm32/f1-seam.json
           SOURCE_DATE_EPOCH=0 node packs/build-core-f1.mjs
           find dist/packs -type f | sort | head -40
       - name: Upload rebuilt STM32F103C8 pack
