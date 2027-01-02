@@ -38,6 +38,23 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/opencode
+          # build-cores.mjs copies only .h/.hpp/.hh/.hxx/.inc headers from the
+          # GCC sysroot. C++ standard headers without an extension (cstdlib,
+          # vector, ...) are therefore missing from the pack; include the
+          # sysroot tree except object/archive leftovers.
+          node <<'NODE'
+          const fs = require('fs');
+          const file = 'packs/build-cores.mjs';
+          let text = fs.readFileSync(file, 'utf8');
+          const marker = '// gcc sysroot headers are discovered by the native driver, not database -I.';
+          const from = text.indexOf(marker);
+          const needle = 'if (!/\\.(h|hpp|hh|hxx|inc)$/i.test(f)) return;';
+          const at = text.indexOf(needle, from);
+          if (from < 0 || at < 0) throw new Error('sysroot walk needle not found');
+          text = text.slice(0, at) + 'if (/\\.(o|a|so|d)$/i.test(f)) return;' + text.slice(at + needle.length);
+          fs.writeFileSync(file, text);
+          console.log('patched sysroot header walk');
+          NODE
           node packs/build-cores.mjs --family rp2040 --fqbn rp2040:rp2040:rpipico --core 6.0.0 --out dist/packs
           find dist/packs -type f | sort | head -40
       - name: Upload rebuilt RP2040 Pico pack
