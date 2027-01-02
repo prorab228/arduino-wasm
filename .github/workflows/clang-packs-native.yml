@@ -27,11 +27,26 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install arduino-cli and STM32 core 2.12.0 (native GCC 14.2.1)
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/bin"
+          curl -fsSL https://raw.githubusercontent.com/arduino/arduino-cli/master/install.sh | BINDIR="$HOME/bin" sh
+          "$HOME/bin/arduino-cli" version
+          URL=https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json
+          "$HOME/bin/arduino-cli" core update-index --additional-urls "$URL"
+          "$HOME/bin/arduino-cli" core install STMicroelectronics:stm32@2.12.0 --additional-urls "$URL"
       - name: Rebuild STM32F103C8 core pack (native GCC objects)
         working-directory: ref
         run: |
           set -euo pipefail
-          ls eval/m0/stm32/f1
+          # Harvest/seam JSON still carry the reference author's HOME paths from
+          # the original native GCC build; point them at the toolchain installed
+          # above by this runner.
+          sed -i "s#/home/danish1075#$HOME#g" \
+            eval/m0/stm32/f1-seam.json \
+            eval/m0/stm32/f1/build/harvest/compile_commands.json \
+            eval/m0/stm32/f1/build/harvest/link-line.txt
           SOURCE_DATE_EPOCH=0 node packs/build-core-f1.mjs
           find dist/packs -type f | sort | head -40
       - name: Upload rebuilt STM32F103C8 pack
