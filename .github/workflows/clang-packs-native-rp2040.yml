@@ -57,6 +57,43 @@ jobs:
           NODE
           node packs/build-cores.mjs --family rp2040 --fqbn rp2040:rp2040:rpipico --core 6.0.0 --out dist/packs
           find dist/packs -type f | sort | head -40
+      - name: Merge missing standard C++/ArduinoCore headers from reference family layer
+        working-directory: ref
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/pico-family.tar.br \
+            https://raw.githubusercontent.com/danish9661/arduino-compiler-wasm/485a2359495d5bfa601d838ac961fb34346ffab3/dist/packs/family/rp2040/6.0.0/rp2040-family-full-08538b98/pack.tar.br
+          echo "0287f74608278cfc648c01ebb00823fa5457cc6d35cd1338502734d2b141ce8a  /tmp/pico-family.tar.br" | sha256sum -c -
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import { deserializePack, serializePack, fileHashes, planBytes } from './packs/pack-format.mjs';
+          function findPack(dir) {
+            for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+              const p = path.join(dir, e.name);
+              if (e.isDirectory()) { const hit = findPack(p); if (hit) return hit; }
+              else if (e.name === 'pack.tar.br') return p;
+            }
+            return null;
+          }
+          const nativePath = findPack('dist/packs');
+          if (!nativePath) throw new Error('native RP2040 pack not found');
+          const native = deserializePack(fs.readFileSync(nativePath));
+          const family = deserializePack(fs.readFileSync('/tmp/pico-family.tar.br'));
+          delete native.files['meta.json'];
+          delete native.files['plan.json'];
+          let added = 0;
+          for (const [p, bytes] of Object.entries(family.files)) {
+            if (p === 'meta.json' || p === 'plan.json' || native.files[p]) continue;
+            native.files[p] = bytes;
+            added++;
+          }
+          native.meta.counts.headers = Object.keys(native.files).filter(p => p.startsWith('include/')).length;
+          native.meta.files = fileHashes({ ...native.files, 'plan.json': planBytes(native.plan) });
+          fs.writeFileSync(nativePath, serializePack({ meta: native.meta, plan: native.plan, files: native.files }));
+          fs.writeFileSync(path.join(path.dirname(nativePath), 'meta.json'), JSON.stringify(native.meta, null, 2) + '\n');
+          console.log(`merged ${added} missing headers; total ${Object.keys(native.files).length + 2}`);
+          NODE
       - name: Upload rebuilt RP2040 Pico pack
         uses: actions/upload-artifact@v4
         with:
