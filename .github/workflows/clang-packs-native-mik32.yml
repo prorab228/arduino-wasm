@@ -32,8 +32,8 @@ jobs:
           mkdir -p /tmp/mik32-blink
           cat > /tmp/mik32-blink/mik32-blink.ino <<'INO'
           #include <Arduino.h>
-          void setup() { pinMode(LED_BUILTIN, OUTPUT); }
-          void loop() { digitalWrite(LED_BUILTIN, HIGH); delay(100); digitalWrite(LED_BUILTIN, LOW); delay(100); }
+          void setup() { pinMode(0, OUTPUT); }
+          void loop() { digitalWrite(0, HIGH); delay(100); digitalWrite(0, LOW); delay(100); }
           INO
           for board in aceUno8Mb aceUno16Mb aceUno32Mb aceNano elsomik start-mik32-v1; do
             echo "=== $board"
