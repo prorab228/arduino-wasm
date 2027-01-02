@@ -180,6 +180,30 @@ probe-запусках.
   `0x08000e41`. `flagsHash` с ABI-override'ами:
   `bbb9c42dfd2281dd11b10e55fc38c8866a119f29c869db410f3c63604b3f6734`.
 
+### Проверка (2027-01-02)
+
+- GitHub Actions: `clang-packs-native-mik32-pack` run **53278693281** — success,
+  artifact `clang-native-mik32-packs` id `18457718941` (29 336 070 B), 6 паков;
+  `clang-packs-native-rudiron-pack` run **53278865307** — success, artifact
+  `clang-native-rudiron-pack` id `18456834641` (3 323 853 B), 1 пак. Артефакты
+  скачаны через GitHub API; локальный `verify-native-packs.mjs` подтвердил
+  6/6 и 1/1, `flagsHash` совпал с локальными сборками (сжатый размер CI-паков
+  отличается: 4 833 001 B aceUno8Mb, 3 269 391 B Rudiron — Linux-исходники
+  без CRLF; ABI-хеши одинаковые).
+- Node-харнесс с настоящим `clang.wasm` 22.1.4 + ld.lld поверх CI-паков:
+  MIK32 aceUno8Mb → HEX 21308 B sha256
+  `5b5ed4fd9a3971e86d9dc26a5e105b50a90ef15a8fa99696250de03e3bfd573b`;
+  Rudiron → BIN 6808 B sha256
+  `dab8cbd85c67c94db342c4e230d25502b606203647ab575603a9103b3f5a4e36`.
+  Локальные Windows-паки дали те же HEX/BIN байт-в-байт.
+- **Chrome**, `full-worker.js` (тот же путь, что у RP2040/STM32, `mode:
+  generic-mik32`/`generic-rudiron`): оба билда `ok:true`, JS-packager
+  `aceUno8Mb.hex` 21308 B sha256 `5b5ed4fd…` и `rudiron.bin` 6808 B sha256
+  `dab8cbd8…`; `flagsHash` из `getPack` — `c5e494ca…` / `bbb9c42d…`.
+  ELF CI-паков отличается от локального по debug-info (пути сборки runner'а):
+  MIK32 44 588 B (CI) против 183 132 B (локально), Rudiron 843 672 B против
+  866 608 B. Итоговые HEX/BIN при этом совпадают байт-в-байт.
+
 ### Ограничения / что осталось
 
 - Паки — **compile-only core packs**: есть только ядро и вариант, без
